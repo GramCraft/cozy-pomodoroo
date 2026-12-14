@@ -1362,7 +1362,6 @@ footer {
 
     <footer>
       <span class="today-stats" id="today-stats" aria-live="polite"></span>
-      <div class="pips" id="pips" aria-label="Completed focus sessions"></div>
     </footer>
   </div>
 
@@ -1557,7 +1556,10 @@ function load() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
   catch { return {}; }
 }
-function todayKey() { return new Date().toISOString().slice(0, 10); }
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
 
 const saved = load();
 const state = {
@@ -2030,6 +2032,7 @@ document.addEventListener("keydown", unlockOnce);
 function toggleFocus() {
   closeSettings();
   closeScenes();
+  closeHelp();
   const on = el.body.classList.toggle("focus-mode");
   el.focusBtn.classList.toggle("active", on);
   el.focusBtn.setAttribute("aria-label", on ? "Exit focus mode" : "Enter focus mode");
@@ -2059,7 +2062,8 @@ document.addEventListener("keydown", event => {
   if (event.target instanceof Element && event.target.matches("input")) return;
   if (event.key === "?") { event.preventDefault(); openHelp(); }
   if (event.key.toLowerCase() === "d") { toggleFocus(); return; }
-  if (!el.backdrop.hidden || !el.scenesBackdrop.hidden) return;
+  const help = document.getElementById("help-backdrop");
+  if (!el.backdrop.hidden || !el.scenesBackdrop.hidden || (help && !help.hidden)) return;
   if (event.code === "Space") { event.preventDefault(); toggle(); }
   if (event.key.toLowerCase() === "r") { setMode(state.mode); showToast("fresh start"); }
   if (event.key.toLowerCase() === "c") openScenes();
