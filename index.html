@@ -48,7 +48,9 @@ body {
   overflow-x: hidden;
 }
 
-/* --- ambient background: a moon, a lamp glow, and drifting light --- */
+/* ============================================================
+   ambient background — one shared sky, vignette and faint grain
+   ============================================================ */
 .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 
 .sky::before {
@@ -58,9 +60,10 @@ body {
   width: min(46vh, 420px); aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 32%, var(--accent-2), var(--accent) 46%, transparent 72%);
-  opacity: .13;
+  opacity: var(--halo-opacity, .14);
   filter: blur(2px);
-  animation: breathe 12s ease-in-out infinite alternate;
+  animation: breathe 14s ease-in-out infinite alternate;
+  transition: opacity .9s ease;
 }
 .sky::after {
   content: "";
@@ -69,10 +72,12 @@ body {
   width: 70vw; height: 70vw;
   border-radius: 50%;
   background: radial-gradient(circle, var(--glow-b), transparent 65%);
-  opacity: .5;
+  opacity: var(--sky-glow, .5);
   filter: blur(40px);
   animation: drift 20s ease-in-out infinite alternate;
+  transition: opacity 1.5s ease;
 }
+body.is-running .sky::after { opacity: .74; }
 
 .glow {
   position: absolute;
@@ -81,512 +86,177 @@ body {
     radial-gradient(34% 32% at 20% 24%, var(--glow-a) 0%, transparent 70%),
     radial-gradient(30% 34% at 82% 76%, var(--glow-b) 0%, transparent 72%);
   filter: blur(34px);
+  opacity: .84;
   animation: drift 18s ease-in-out infinite alternate-reverse;
+  transition: opacity 1.5s ease;
 }
+body.is-running .glow { opacity: 1; }
 
 @keyframes drift {
   from { transform: translate3d(-2%, -1%, 0) scale(1); }
   to   { transform: translate3d(3%, 2%, 0) scale(1.08); }
 }
 @keyframes breathe {
-  from { transform: scale(.96); opacity: .10; }
-  to   { transform: scale(1.05); opacity: .17; }
+  from { transform: scale(.96); opacity: calc(var(--halo-opacity, .14) * .78); }
+  to   { transform: scale(1.05); opacity: var(--halo-opacity, .14); }
 }
-@keyframes twinkle {
-  from { opacity: .28; }
-  to   { opacity: .70; }
-}
-@keyframes drop-fall {
-  0%   { transform: translateY(-6vh); opacity: 0; }
-  15%  { opacity: .7; }
-  80%  { opacity: .5; }
-  100% { transform: translateY(125vh); opacity: 0; }
-}
-@keyframes tide {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-14px); }
-}
-@keyframes snow {
-  from { background-position: 20px 10px, 90px 80px; }
-  to   { background-position: 20px 120px, 90px 250px; }
-}
-@keyframes steam {
-  from { opacity: .40; transform: translateY(8px) scale(1); }
-  to   { opacity: .85; transform: translateY(-10px) scale(1.05); }
-}
-
-/* --- scene art: every place is built from a few distinct shapes --- */
-.art { position: absolute; inset: 0; z-index: 2; }
-.art::before, .art::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.piece { position: absolute; pointer-events: none; }
-
-@keyframes sway {
-  from { transform: rotate(-1.1deg); }
-  to   { transform: rotate(1.1deg); }
-}
+@keyframes twinkle { from { opacity: .38; } to { opacity: .82; } }
+@keyframes tide { from { transform: translateY(0); } to { transform: translateY(-12px); } }
 @keyframes flicker {
   0%, 44%, 52%, 100% { opacity: 1; }
-  46% { opacity: .62; }
-  49% { opacity: .9; }
+  46% { opacity: .68; }
+  49% { opacity: .92; }
 }
-@keyframes shimmer {
-  from { background-position: 0 0; }
-  to   { background-position: 0 54px; }
+@keyframes scene-drift {
+  from { transform: translate3d(-4px, 2px, 0); }
+  to   { transform: translate3d(6px, -5px, 0); }
 }
 
-/* the soft halo only belongs to the outdoor night scenes */
-body[data-scene="honey-lamp"] .sky::before,
-body[data-scene="rainy-window"] .sky::before,
-body[data-scene="cocoa-evening"] .sky::before,
-body[data-scene="matcha-cloud"] .sky::before,
-body[data-scene="rose-steam"] .sky::before,
-body[data-scene="lavender-haze"] .sky::before,
-body[data-scene="snow-lodge"] .sky::before,
-body[data-scene="forest-nook"] .sky::before,
-body[data-scene="neon-alley"] .sky::before,
-body[data-scene="sunlit-attic"] .sky::before { opacity: 0; }
-body[data-scene="midnight-mint"] .sky::before { opacity: .22; }
-body[data-scene="cairo-dusk"] .sky::before { opacity: .20; }
-body[data-scene="peach-terrace"] .sky::before { opacity: .30; }
-body[data-scene="ocean-cabin"] .sky::before { opacity: .20; top: -8vh; right: auto; left: 50vw; }
+/* --- the scene stage: four depth layers, crossfaded on change --- */
+.art { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.scene-layer { position: absolute; inset: 0; opacity: 1; transition: opacity .75s ease; }
+.scene-drift { position: absolute; inset: 0; animation: scene-drift 44s ease-in-out infinite alternate; }
+.layer {
+  position: absolute; inset: 0; pointer-events: none;
+  transform: translate3d(calc(var(--px, 0px) * var(--depth, 1)), calc(var(--py, 0px) * var(--depth, 1)), 0);
+  transition: transform .7s ease-out;
+}
+.layer-far     { --depth: .35; }
+.layer-mid     { --depth: .7; }
+.layer-near    { --depth: 1.15; }
+.layer-weather { --depth: 1.4; }
 
-/* mint room — a crisp moon, scattered stars, and a low horizon */
-body[data-scene="midnight-mint"] .art::before {
-  background-image:
-    radial-gradient(circle, rgba(233, 255, 244, .95) 1.5px, transparent 2px),
-    radial-gradient(circle, rgba(185, 255, 240, .70) 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(255, 255, 255, .85) 1px, transparent 1.5px);
-  background-size: 120px 120px, 190px 190px, 260px 260px;
-  background-position: 18px 26px, 88px 104px, 160px 60px;
-  animation: twinkle 7s ease-in-out infinite alternate;
+/* vignette and grain sit above the art but behind the interface */
+.scene-finish { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.scene-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 78% 74% at 50% 44%, transparent 42%, rgba(0, 0, 0, .34) 100%);
+  opacity: var(--vignette, .5);
+  transition: opacity .9s ease;
 }
-body[data-scene="midnight-mint"] .art::after {
-  inset: auto 0 0 0;
-  height: 27%;
-  background: linear-gradient(180deg, rgba(40, 130, 110, .06), rgba(16, 72, 64, .42));
-  clip-path: polygon(0 58%, 16% 34%, 34% 62%, 52% 26%, 72% 60%, 88% 32%, 100% 54%, 100% 100%, 0 100%);
+.scene-grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: var(--grain, .045);
+  mix-blend-mode: overlay;
 }
-body[data-scene="midnight-mint"] .p1 {
-  top: 9vh; right: 13vw;
-  width: min(20vh, 190px); aspect-ratio: 1;
+
+/* --- reusable scene primitives --- */
+.prim { position: absolute; display: block; left: var(--x, 0); top: var(--y, 0); width: var(--w, 10%); height: var(--h, 10%); }
+.round { border-radius: var(--radius, 50%); }
+
+.p-dots {
+  inset: 0; width: 100%; height: 100%;
+  background-image: var(--dots);
+  background-size: var(--dot-size, 130px 130px);
+  background-position: var(--dot-pos, 20px 30px);
+  animation: twinkle var(--twinkle, 9s) ease-in-out infinite alternate;
+}
+.p-orb {
+  border-radius: 50%; aspect-ratio: 1; height: auto;
+  background: radial-gradient(circle at 36% 32%, var(--c1), var(--c2) 62%, transparent 74%);
+  box-shadow: 0 0 var(--glow, 70px) var(--glow-c, var(--glow-a));
+}
+.p-patch {
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 32%, #f4fffa, #bde9d6 62%, #7cc7ac 100%);
-  box-shadow: 0 0 70px 16px rgba(150, 235, 205, .26);
+  background: radial-gradient(circle, var(--c1), transparent 70%);
+  filter: blur(var(--blur, 26px));
+  opacity: var(--o, .7);
 }
-
-/* honey nook — a hanging lamp spills a cone of warm light */
-body[data-scene="honey-lamp"] .art::before {
-  background-image: radial-gradient(circle, rgba(255, 220, 160, .20) 0 4px, transparent 5px);
-  background-size: 88px 88px;
-  background-position: 14px 32px;
-  animation: twinkle 9s ease-in-out infinite alternate;
+.p-shape { background: linear-gradient(180deg, var(--c1), var(--c2, var(--c1))); clip-path: var(--clip, none); opacity: var(--o, 1); }
+.p-flat { background: var(--c1); clip-path: var(--clip, none); opacity: var(--o, 1); }
+.p-beam {
+  background: linear-gradient(180deg, var(--c1), transparent 80%);
+  clip-path: var(--clip, polygon(44% 0, 56% 0, 100% 100%, 0 100%));
+  filter: blur(var(--blur, 4px));
 }
-body[data-scene="honey-lamp"] .art::after {
-  inset: auto 0 0 0;
-  height: 34%;
-  background: radial-gradient(ellipse 55% 100% at 24% 100%, rgba(255, 190, 110, .18), transparent 72%);
+.p-frame {
+  border: var(--frame, 8px) solid var(--c1);
+  border-radius: var(--radius, 8px);
+  background: linear-gradient(180deg, var(--c2), var(--c3));
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .35);
 }
-body[data-scene="honey-lamp"] .p1 {
-  top: 14vh; left: 10vw; width: 28vw; height: 86vh;
-  background: linear-gradient(180deg, rgba(255, 205, 130, .32), transparent 78%);
-  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
-}
-body[data-scene="honey-lamp"] .p2 {
-  top: 0; left: 24vw; width: 2px; height: 8vh;
-  background: rgba(255, 210, 150, .40);
-}
-body[data-scene="honey-lamp"] .p3 {
-  top: 7vh; left: 18vw; width: 12vw; height: 7vh;
-  background: linear-gradient(180deg, #7a5228, #402a14);
-  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
-  filter: drop-shadow(0 8px 18px rgba(255, 190, 110, .30));
-  transform-origin: 50% 0;
-  animation: sway 7s ease-in-out infinite alternate;
-}
-body[data-scene="honey-lamp"] .p4 {
-  top: 13.4vh; left: 23.2vw; width: 2.4vw; height: 2.4vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff4d6, #ffc46e 62%, transparent 72%);
-  box-shadow: 0 0 40px 12px rgba(255, 190, 100, .32);
-}
-
-/* rain window — a framed window with mullions, rain on the glass */
-body[data-scene="rainy-window"] .art::before {
-  background: linear-gradient(120deg, rgba(255, 255, 255, .045), transparent 42%);
-}
-body[data-scene="rainy-window"] .art::after {
-  background: radial-gradient(ellipse 60% 45% at 50% 62%, rgba(120, 180, 220, .14), transparent 72%);
-}
-body[data-scene="rainy-window"] .p1 {
-  left: 7vw; right: 7vw; top: 11vh; bottom: 13vh;
-  border: 10px solid rgba(200, 225, 240, .30);
-  border-radius: 8px;
-  background: linear-gradient(180deg, rgba(30, 60, 85, .28), rgba(12, 30, 48, .42));
-  box-shadow: inset 0 0 60px rgba(8, 22, 38, .50);
-}
-body[data-scene="rainy-window"] .p2 {
-  left: 7vw; right: 7vw; top: 11vh; bottom: 13vh;
+.p-cross {
   background:
-    linear-gradient(90deg, transparent calc(50% - 5px), rgba(200, 225, 240, .28) calc(50% - 5px), rgba(200, 225, 240, .28) calc(50% + 5px), transparent calc(50% + 5px)),
-    linear-gradient(0deg, transparent calc(44% - 5px), rgba(200, 225, 240, .28) calc(44% - 5px), rgba(200, 225, 240, .28) calc(44% + 5px), transparent calc(44% + 5px));
+    linear-gradient(90deg, transparent calc(var(--bx, 50%) - var(--bar, 4px)), var(--c1) calc(var(--bx, 50%) - var(--bar, 4px)), var(--c1) calc(var(--bx, 50%) + var(--bar, 4px)), transparent calc(var(--bx, 50%) + var(--bar, 4px))),
+    linear-gradient(0deg, transparent calc(var(--by, 50%) - var(--bar, 4px)), var(--c1) calc(var(--by, 50%) - var(--bar, 4px)), var(--c1) calc(var(--by, 50%) + var(--bar, 4px)), transparent calc(var(--by, 50%) + var(--bar, 4px)));
 }
-body[data-scene="rainy-window"] .p3 {
-  left: 4vw; right: 4vw; bottom: 10vh; height: 2.2vh;
-  border-radius: 4px;
-  background: linear-gradient(180deg, rgba(215, 235, 248, .34), rgba(150, 180, 200, .10));
+.p-water {
+  background: repeating-linear-gradient(0deg, transparent 0 var(--gap, 24px), var(--c1) var(--gap, 24px) calc(var(--gap, 24px) + 1px), transparent calc(var(--gap, 24px) + 1px) calc(var(--gap, 24px) * 2));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 68%);
+  mask-image: linear-gradient(180deg, transparent, #000 68%);
+  animation: tide 10s ease-in-out infinite alternate;
 }
-
-/* cocoa corner — a big mug with steam and a saucer */
-body[data-scene="cocoa-evening"] .art::before {
-  background:
-    radial-gradient(ellipse 34px 110px at 26% 60%, rgba(255, 225, 195, .15), transparent 72%),
-    radial-gradient(ellipse 40px 130px at 34% 54%, rgba(255, 225, 195, .11), transparent 72%);
-  filter: blur(12px);
-  animation: steam 9s ease-in-out infinite alternate;
-}
-body[data-scene="cocoa-evening"] .art::after {
-  inset: auto 0 0 0;
-  height: 28%;
-  background: radial-gradient(ellipse 60% 100% at 30% 100%, rgba(120, 70, 45, .30), transparent 70%);
-}
-body[data-scene="cocoa-evening"] .p1 {
-  left: 8vw; bottom: 11vh; width: 32vw; height: 5vh;
-  border-radius: 50%;
-  background: linear-gradient(180deg, rgba(240, 210, 180, .42), rgba(120, 75, 50, .32));
-}
-body[data-scene="cocoa-evening"] .p2 {
-  left: 31vw; bottom: 20vh; width: 10vw; height: 12vh;
-  border: 1.6vh solid #8a593c;
-  border-radius: 50%;
-  z-index: 0;
-}
-body[data-scene="cocoa-evening"] .p3 {
-  left: 11vw; bottom: 13vh; width: 22vw; height: 26vh;
-  border-radius: 8px 8px 42% 42% / 6px 6px 22% 22%;
-  background: linear-gradient(100deg, #7a4e34, #bb7d54 42%, #8a593c 76%, #5e3a27);
-  box-shadow: inset -8px 0 18px rgba(0, 0, 0, .18), 0 18px 30px rgba(0, 0, 0, .22);
-}
-body[data-scene="cocoa-evening"] .p4 {
-  left: 11vw; bottom: 36vh; width: 22vw; height: 4.5vh;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 40%, #5b3423, #2e1a12 75%);
-  box-shadow: inset 0 3px 8px rgba(0, 0, 0, .45);
-}
-
-/* matcha garden — pale sun over rolling green hills and tea rows */
-body[data-scene="matcha-cloud"] .art::before {
-  background:
-    radial-gradient(ellipse 180px 70px at 18% 76%, rgba(255, 255, 255, .40), transparent 72%),
-    radial-gradient(ellipse 220px 80px at 78% 62%, rgba(255, 255, 255, .32), transparent 72%);
-  filter: blur(16px);
-  animation: drift 22s ease-in-out infinite alternate;
-}
-body[data-scene="matcha-cloud"] .art::after {
-  inset: auto 0 0 0;
-  height: 42%;
-  background: linear-gradient(180deg, rgba(90, 150, 100, .28), rgba(42, 102, 68, .55));
-  clip-path: polygon(0 58%, 20% 30%, 45% 62%, 70% 26%, 100% 56%, 100% 100%, 0 100%);
-}
-body[data-scene="matcha-cloud"] .p1 {
-  top: 12vh; right: 16vw;
-  width: min(18vh, 170px); aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 240, .95), rgba(232, 246, 212, .55) 65%, transparent 72%);
-  box-shadow: 0 0 60px rgba(255, 255, 220, .45);
-}
-body[data-scene="matcha-cloud"] .p2 {
-  inset: auto 0 0 0;
-  height: 25%;
-  background:
-    repeating-linear-gradient(88deg, transparent 0 22px, rgba(32, 88, 56, .32) 22px 28px, transparent 28px 52px),
-    repeating-linear-gradient(88deg, transparent 0 20px, rgba(120, 175, 125, .22) 20px 24px, transparent 24px 44px);
+.p-rows {
+  background: repeating-linear-gradient(0deg, transparent 0 var(--gap, 18px), var(--c1) var(--gap, 18px) calc(var(--gap, 18px) + 2px), transparent calc(var(--gap, 18px) + 2px) calc(var(--gap, 18px) * 2));
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%);
   mask-image: linear-gradient(180deg, transparent, #000 45%);
 }
-
-/* rose bath — round blooms floating on still water */
-body[data-scene="rose-steam"] .art::before {
+.p-line { height: var(--h, 2px); background: linear-gradient(90deg, transparent, var(--c1) 30%, var(--c1) 70%, transparent); }
+.p-rail {
+  background: repeating-linear-gradient(90deg, transparent 0 var(--gap, 4vw), var(--c1) var(--gap, 4vw) calc(var(--gap, 4vw) + .8vw), transparent calc(var(--gap, 4vw) + .8vw) calc(var(--gap, 4vw) * 2));
+}
+.p-neon {
+  border: 3px solid var(--c1); border-radius: 10px;
+  box-shadow: 0 0 24px var(--c1), inset 0 0 18px var(--c1);
+  animation: flicker var(--flick, 7s) infinite;
+}
+.p-bloom {
+  aspect-ratio: 1; height: auto; border-radius: 50%;
+  opacity: var(--o, 1);
   background:
-    radial-gradient(circle at 22% 72%, rgba(255, 255, 255, .32) 0 22px, transparent 24px),
-    radial-gradient(circle at 74% 34%, rgba(255, 255, 255, .26) 0 30px, transparent 32px),
-    radial-gradient(circle at 50% 88%, rgba(255, 235, 240, .30) 0 38px, transparent 40px);
-  filter: blur(6px);
-  animation: steam 11s ease-in-out infinite alternate;
+    radial-gradient(circle at 50% 16%, var(--petal, rgba(255, 225, 232, .9)) 0 22%, transparent 23%),
+    radial-gradient(circle at 84% 50%, var(--petal, rgba(255, 225, 232, .85)) 0 22%, transparent 23%),
+    radial-gradient(circle at 50% 84%, var(--petal, rgba(255, 215, 225, .85)) 0 22%, transparent 23%),
+    radial-gradient(circle at 16% 50%, var(--petal, rgba(255, 225, 232, .85)) 0 22%, transparent 23%),
+    radial-gradient(circle at 50% 50%, var(--c1) 0 17%, transparent 18%);
+  filter: drop-shadow(0 10px 20px var(--glow-c, rgba(150, 70, 95, .22)));
 }
-body[data-scene="rose-steam"] .art::after {
-  inset: auto 0 0 0;
-  height: 28%;
-  background: linear-gradient(180deg, transparent, rgba(190, 110, 135, .22));
-}
-body[data-scene="rose-steam"] .p1,
-body[data-scene="rose-steam"] .p2 {
-  aspect-ratio: 1;
-  background:
-    radial-gradient(circle at 50% 16%, rgba(255, 220, 228, .90) 0 22%, transparent 23%),
-    radial-gradient(circle at 84% 50%, rgba(255, 225, 232, .85) 0 22%, transparent 23%),
-    radial-gradient(circle at 50% 84%, rgba(255, 215, 225, .85) 0 22%, transparent 23%),
-    radial-gradient(circle at 16% 50%, rgba(255, 225, 232, .85) 0 22%, transparent 23%),
-    radial-gradient(circle at 50% 50%, #c76f84 0 17%, transparent 18%);
-  filter: drop-shadow(0 10px 20px rgba(150, 70, 95, .22));
-}
-body[data-scene="rose-steam"] .p1 { left: 14vw; bottom: 14vh; width: 22vw; }
-body[data-scene="rose-steam"] .p2 { right: 16vw; bottom: 24vh; width: 14vw; opacity: .88; }
+.p-soft { filter: blur(var(--blur, 14px)); opacity: var(--o, .7); }
 
-/* desert camp — a low sun, layered dunes, and a little tent */
-body[data-scene="cairo-dusk"] .art::before {
-  background: radial-gradient(45% 30% at 62% 70%, rgba(255, 210, 130, .16), transparent 70%);
+/* --- particles: rain, snow, fireflies, dust, steam --- */
+.particle { position: absolute; top: -12%; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.particle.rain {
+  width: 1.5px; height: var(--h, 70px);
+  background: linear-gradient(180deg, transparent, rgba(215, 238, 255, .62));
+  animation: particle-fall var(--dur, 2s) linear var(--delay, 0s) infinite;
 }
-body[data-scene="cairo-dusk"] .art::after {
-  inset: auto 0 0 0;
-  height: 34%;
-  background: linear-gradient(180deg, rgba(40, 30, 22, .20), rgba(7, 26, 28, .62));
-  clip-path: polygon(0 64%, 18% 32%, 42% 68%, 68% 26%, 100% 60%, 100% 100%, 0 100%);
+.particle.snow {
+  width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  animation: particle-snow var(--dur, 4s) linear var(--delay, 0s) infinite;
 }
-body[data-scene="cairo-dusk"] .p1 {
-  right: 17vw; bottom: 23vh;
-  width: min(26vh, 240px); aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff0c2, #f0b35c 68%, #d98a3e);
-  box-shadow: 0 0 90px 20px rgba(255, 190, 100, .32);
+.particle.fireflies, .particle.dust {
+  width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
+  background: var(--c1, var(--accent-2));
+  box-shadow: 0 0 9px var(--c1, var(--accent));
+  animation: particle-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
 }
-body[data-scene="cairo-dusk"] .p2 {
-  left: 24vw; bottom: 11vh; width: 20vw; height: 16vh;
-  background: linear-gradient(180deg, #2b2320, #161211);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+.particle.steam {
+  width: var(--w, 40px); height: var(--h, 80px); border-radius: 50%;
+  background: radial-gradient(circle, var(--c1, rgba(255, 235, 210, .35)), transparent 70%);
+  filter: blur(12px);
+  animation: particle-steam var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
 }
-body[data-scene="cairo-dusk"] .p3 {
-  left: 45vw; bottom: 9vh; width: 6vw; height: 6vh;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 205, 115, .90), rgba(255, 140, 60, .30) 45%, transparent 70%);
-  animation: breathe 3s ease-in-out infinite alternate;
+@keyframes particle-fall {
+  0%   { transform: translate3d(0, -12vh, 0); opacity: 0; }
+  15%  { opacity: .75; }
+  85%  { opacity: .55; }
+  100% { transform: translate3d(var(--drift, 0px), 112vh, 0); opacity: 0; }
 }
-
-/* lavender field — rows of stalks under a soft sun */
-body[data-scene="lavender-haze"] .art::before {
-  background-image:
-    radial-gradient(circle, rgba(255, 255, 255, .45) 0 2px, transparent 3px),
-    radial-gradient(circle, rgba(150, 120, 215, .22) 0 5px, transparent 6px);
-  background-size: 140px 140px, 210px 210px;
-  background-position: 24px 32px, 96px 118px;
-  animation: twinkle 8s ease-in-out infinite alternate;
+@keyframes particle-snow {
+  0%   { transform: translate3d(0, -10vh, 0); opacity: 0; }
+  12%  { opacity: .85; }
+  88%  { opacity: .6; }
+  100% { transform: translate3d(var(--drift, 20px), 108vh, 0); opacity: 0; }
 }
-body[data-scene="lavender-haze"] .art::after {
-  inset: auto 0 0 0;
-  height: 36%;
-  background: linear-gradient(180deg, rgba(140, 110, 190, .16), rgba(95, 70, 150, .42));
-  clip-path: polygon(0 60%, 30% 30%, 62% 58%, 100% 28%, 100% 100%, 0 100%);
+@keyframes particle-float {
+  from { transform: translate3d(0, 16vh, 0) scale(.7); opacity: .25; }
+  to   { transform: translate3d(var(--drift, 18px), -22vh, 0) scale(1.15); opacity: .9; }
 }
-body[data-scene="lavender-haze"] .p1 {
-  inset: auto 0 0 0;
-  height: 40%;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 14px, rgba(105, 75, 165, .40) 14px 17px, transparent 17px 34px),
-    repeating-linear-gradient(90deg, transparent 0 20px, rgba(135, 105, 195, .28) 20px 24px, transparent 24px 46px);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 42%);
-  mask-image: linear-gradient(180deg, transparent, #000 42%);
-}
-body[data-scene="lavender-haze"] .p2 {
-  top: 14vh; left: 18vw;
-  width: min(16vh, 150px); aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 245, 235, .92), transparent 72%);
-  box-shadow: 0 0 50px rgba(255, 240, 225, .40);
-}
-
-/* ocean cabin — a horizon, moon reflection, and a tiny lit cabin */
-body[data-scene="ocean-cabin"] .art::before {
-  inset: auto 0 0 0;
-  height: 46%;
-  background: repeating-linear-gradient(0deg, transparent 0 24px, rgba(150, 235, 235, .09) 24px 25px, transparent 25px 48px);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%);
-  mask-image: linear-gradient(180deg, transparent, #000 70%);
-  animation: tide 9s ease-in-out infinite alternate;
-}
-body[data-scene="ocean-cabin"] .art::after {
-  inset: auto 0 0 0;
-  height: 46%;
-  background: linear-gradient(180deg, rgba(8, 45, 60, .24), rgba(4, 25, 38, .58));
-}
-body[data-scene="ocean-cabin"] .p1 {
-  left: 0; right: 0; top: 52%; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(160, 230, 230, .38) 30%, rgba(160, 230, 230, .38) 70%, transparent);
-}
-body[data-scene="ocean-cabin"] .p2 {
-  left: 50vw; top: 53%; width: 10vw; height: 42vh;
-  background: repeating-linear-gradient(0deg, rgba(170, 235, 235, .24) 0 2px, transparent 2px 9px);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
-  animation: shimmer 7s linear infinite;
-}
-body[data-scene="ocean-cabin"] .p3 {
-  left: 10vw; top: 40%; width: 18vw; height: 13vh;
-  background: #061e28;
-  clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%);
-}
-body[data-scene="ocean-cabin"] .p4 {
-  left: 16vw; top: 46%; width: 4vw; height: 4vh;
-  background: rgba(255, 205, 130, .80);
-  box-shadow: 0 0 24px rgba(255, 190, 110, .50);
-}
-
-/* peach terrace — a big sun and a balcony railing */
-body[data-scene="peach-terrace"] .art::before {
-  background:
-    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, .34) 0 26px, transparent 28px),
-    radial-gradient(circle at 74% 66%, rgba(255, 255, 255, .28) 0 34px, transparent 36px);
-  filter: blur(16px);
-  animation: steam 12s ease-in-out infinite alternate;
-}
-body[data-scene="peach-terrace"] .art::after {
-  inset: auto 0 0 0;
-  height: 24%;
-  background: linear-gradient(180deg, transparent, rgba(190, 110, 80, .22));
-}
-body[data-scene="peach-terrace"] .p1 {
-  top: 10vh; right: 14vw;
-  width: min(24vh, 220px); aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff3d8, #f6b98e 70%, transparent 72%);
-  box-shadow: 0 0 90px 18px rgba(255, 190, 140, .32);
-}
-body[data-scene="peach-terrace"] .p2 {
-  left: 0; right: 0; bottom: 18vh; height: 1.8vh;
-  background: linear-gradient(180deg, rgba(180, 110, 80, .60), rgba(150, 85, 60, .32));
-}
-body[data-scene="peach-terrace"] .p3 {
-  left: 0; right: 0; bottom: 0; height: 18vh;
-  background: repeating-linear-gradient(90deg, transparent 0 4vw, rgba(175, 105, 75, .40) 4vw 4.8vw, transparent 4.8vw 9vw);
-}
-
-/* snow lodge — a snowy roofline, warm window, and falling snow */
-body[data-scene="snow-lodge"] .art::before {
-  background-image:
-    radial-gradient(circle, rgba(255, 255, 255, .88) 0 2px, transparent 2.5px),
-    radial-gradient(circle, rgba(255, 255, 255, .62) 0 3px, transparent 3.5px);
-  background-size: 110px 110px, 170px 170px;
-  animation: snow 10s linear infinite;
-}
-body[data-scene="snow-lodge"] .art::after {
-  inset: auto 0 0 0;
-  height: 30%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(225, 238, 248, .78));
-  clip-path: polygon(0 62%, 22% 34%, 48% 66%, 72% 30%, 100% 58%, 100% 100%, 0 100%);
-}
-body[data-scene="snow-lodge"] .p1 {
-  right: 14vw; bottom: 16vh; width: 22vw; height: 22vh;
-  background: linear-gradient(180deg, #6b7a86, #43535f);
-  clip-path: polygon(10% 20%, 90% 20%, 100% 100%, 0 100%);
-}
-body[data-scene="snow-lodge"] .p2 {
-  right: 20vw; bottom: 22vh; width: 8vw; height: 9vh;
-  background: linear-gradient(135deg, #ffdf9a, #f0a94f);
-  box-shadow: 0 0 40px 10px rgba(255, 190, 100, .42);
-}
-body[data-scene="snow-lodge"] .p3 {
-  right: 20vw; bottom: 22vh; width: 8vw; height: 9vh;
-  background:
-    linear-gradient(90deg, transparent 48%, rgba(80, 60, 40, .72) 48% 52%, transparent 52%),
-    linear-gradient(0deg, transparent 48%, rgba(80, 60, 40, .72) 48% 52%, transparent 52%);
-}
-
-/* forest nook — tall trees and drifting fireflies */
-body[data-scene="forest-nook"] .art::before {
-  background-image:
-    radial-gradient(circle, rgba(230, 255, 170, .85) 0 2px, transparent 3px),
-    radial-gradient(circle, rgba(210, 255, 150, .55) 0 1.5px, transparent 2.5px);
-  background-size: 150px 150px, 90px 90px;
-  background-position: 30px 50px, 70px 20px;
-  animation: twinkle 6s ease-in-out infinite alternate;
-}
-body[data-scene="forest-nook"] .art::after {
-  inset: auto 0 0 0;
-  height: 22%;
-  background: linear-gradient(180deg, transparent, rgba(6, 30, 18, .58));
-}
-body[data-scene="forest-nook"] .p1 {
-  left: 8vw; bottom: 0; width: 4vw; height: 62vh;
-  background: linear-gradient(90deg, #081c12, #164029, #081c12);
-}
-body[data-scene="forest-nook"] .p2 {
-  left: 0; bottom: 48vh; width: 24vw; height: 42vh;
-  background: #0d2f1e;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-body[data-scene="forest-nook"] .p3 {
-  right: 10vw; bottom: 0; width: 3vw; height: 52vh;
-  background: linear-gradient(90deg, #081c12, #164029, #081c12);
-}
-body[data-scene="forest-nook"] .p4 {
-  right: 0; bottom: 44vh; width: 20vw; height: 38vh;
-  background: #0b2819;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-/* neon alley — glowing signs above a wet, reflective street */
-body[data-scene="neon-alley"] .art::before {
-  background: radial-gradient(ellipse 40% 60% at 78% 30%, rgba(130, 200, 255, .14), transparent 70%);
-  filter: blur(3px);
-  animation: twinkle 5s ease-in-out infinite alternate;
-}
-body[data-scene="neon-alley"] .art::after {
-  inset: auto 0 0 0;
-  height: 26%;
-  background:
-    linear-gradient(0deg, rgba(10, 5, 18, .58), transparent),
-    repeating-linear-gradient(90deg, transparent 0 7vw, rgba(230, 130, 220, .12) 7vw 8vw, transparent 8vw 15vw);
-}
-body[data-scene="neon-alley"] .p1 {
-  inset: 0 0 26% 0;
-  background: linear-gradient(90deg, rgba(40, 15, 55, .62), transparent 30%, transparent 70%, rgba(20, 15, 45, .62));
-}
-body[data-scene="neon-alley"] .p2 {
-  left: 12vw; top: 22vh; width: 10vw; height: 34vh;
-  border: 3px solid rgba(255, 140, 220, .88);
-  border-radius: 10px;
-  box-shadow: 0 0 24px rgba(255, 110, 210, .68), inset 0 0 18px rgba(255, 110, 210, .32);
-  animation: flicker 6s infinite;
-}
-body[data-scene="neon-alley"] .p3 {
-  right: 16vw; top: 16vh; width: 16vw; height: 8vh;
-  border: 3px solid rgba(130, 215, 255, .88);
-  border-radius: 10px;
-  box-shadow: 0 0 24px rgba(100, 190, 255, .68), inset 0 0 18px rgba(100, 190, 255, .32);
-  animation: flicker 8s infinite reverse;
-}
-
-/* sunlit attic — a window throws a dusty beam across the floor */
-body[data-scene="sunlit-attic"] .art::before {
-  background-image:
-    radial-gradient(circle, rgba(180, 140, 70, .24) 0 2px, transparent 3px),
-    radial-gradient(circle, rgba(180, 140, 70, .18) 0 1.5px, transparent 2.5px);
-  background-size: 120px 120px, 190px 190px;
-  background-position: 30px 40px, 90px 110px;
-  animation: twinkle 9s ease-in-out infinite alternate;
-}
-body[data-scene="sunlit-attic"] .art::after {
-  inset: auto 0 0 0;
-  height: 24%;
-  background: linear-gradient(180deg, rgba(190, 145, 70, .10), rgba(150, 105, 45, .30));
-}
-body[data-scene="sunlit-attic"] .p1 {
-  left: 12vw; top: 36vh; width: 46vw; height: 70vh;
-  background: linear-gradient(180deg, rgba(255, 240, 190, .48), rgba(255, 235, 170, .06));
-  clip-path: polygon(18% 0, 42% 0, 100% 100%, 0 100%);
-  filter: blur(6px);
-  animation: steam 14s ease-in-out infinite alternate;
-}
-body[data-scene="sunlit-attic"] .p2 {
-  left: 10vw; top: 10vh; width: 18vw; height: 30vh;
-  border: 8px solid rgba(150, 110, 60, .58);
-  border-radius: 4px;
-  background: linear-gradient(160deg, rgba(255, 250, 220, .88), rgba(255, 235, 175, .58));
-  box-shadow: 0 0 40px rgba(255, 225, 150, .42);
-}
-body[data-scene="sunlit-attic"] .p3 {
-  left: 10vw; top: 10vh; width: 18vw; height: 30vh;
-  background:
-    linear-gradient(90deg, transparent 48%, rgba(150, 110, 60, .58) 48% 52%, transparent 52%),
-    linear-gradient(0deg, transparent 48%, rgba(150, 110, 60, .58) 48% 52%, transparent 52%);
+@keyframes particle-steam {
+  from { transform: translate3d(0, 12vh, 0) scale(.9); opacity: .18; }
+  to   { transform: translate3d(var(--drift, -12px), -16vh, 0) scale(1.2); opacity: .7; }
 }
 
 /* ============================================================
@@ -1114,13 +784,21 @@ footer {
 }
 .scene-option:hover { transform: translateY(-2px); }
 .scene-option.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--chip)); }
-.scene-option .swatch {
+.mini-art {
+  position: relative;
   width: 30px; height: 30px;
   flex: 0 0 auto;
   border-radius: 10px;
-  background: var(--preview, var(--swatch));
+  overflow: hidden;
+  background: var(--preview);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--swatch) 18%, transparent);
+  --glow-c: color-mix(in srgb, var(--swatch) 45%, transparent);
 }
+.mini-art .scene-drift { animation: none; }
+.mini-art .layer { transform: none; transition: none; }
+.mini-art .particle { display: none; }
+.mini-art .p-dots { background-size: 12px 12px; }
+.mini-art .p-water, .mini-art .p-neon { animation: none; }
 .scene-option .txt { display: flex; flex-direction: column; min-width: 0; }
 .scene-option .name { font-size: .85rem; font-weight: 700; }
 .scene-option .hint { font-size: .7rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1286,9 +964,10 @@ footer {
 <body data-scene="cairo-dusk">
   <div class="sky" aria-hidden="true">
     <div class="glow"></div>
-    <div class="art">
-      <i class="piece p1"></i><i class="piece p2"></i><i class="piece p3"></i>
-      <i class="piece p4"></i><i class="piece p5"></i><i class="piece p6"></i>
+    <div class="art"></div>
+    <div class="scene-finish">
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
     </div>
   </div>
   <div class="focus-shade" aria-hidden="true"></div>
@@ -1454,21 +1133,248 @@ footer {
 <script>
 /* cozy pomodoro — all the little ticks and moods */
 
+function P(type, x, y, w, h, extra) { return Object.assign({ type, x, y, w, h }, extra || {}); }
+
+const DOTS = {
+  stars: {
+    dots: "radial-gradient(circle, rgba(233,255,244,.95) 1.5px, transparent 2px), radial-gradient(circle, rgba(185,255,240,.7) 1px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.85) 1px, transparent 1.5px)",
+    dotSize: "120px 120px, 190px 190px, 260px 260px", dotPos: "18px 26px, 88px 104px, 160px 60px", twinkle: "7s"
+  },
+  motes: {
+    dots: "radial-gradient(circle, rgba(255,220,160,.22) 0 4px, transparent 5px)",
+    dotSize: "88px 88px", dotPos: "14px 32px", twinkle: "9s"
+  },
+  lilac: {
+    dots: "radial-gradient(circle, rgba(255,255,255,.45) 0 2px, transparent 3px), radial-gradient(circle, rgba(150,120,215,.22) 0 5px, transparent 6px)",
+    dotSize: "140px 140px, 210px 210px", dotPos: "24px 32px, 96px 118px", twinkle: "8s"
+  },
+  snow: {
+    dots: "radial-gradient(circle, rgba(255,255,255,.88) 0 2px, transparent 2.5px), radial-gradient(circle, rgba(255,255,255,.62) 0 3px, transparent 3.5px)",
+    dotSize: "110px 110px, 170px 170px", twinkle: "10s"
+  },
+  fireflies: {
+    dots: "radial-gradient(circle, rgba(230,255,170,.85) 0 2px, transparent 3px), radial-gradient(circle, rgba(210,255,150,.55) 0 1.5px, transparent 2.5px)",
+    dotSize: "150px 150px, 90px 90px", dotPos: "30px 50px, 70px 20px", twinkle: "6s"
+  },
+  attic: {
+    dots: "radial-gradient(circle, rgba(180,140,70,.24) 0 2px, transparent 3px), radial-gradient(circle, rgba(180,140,70,.18) 0 1.5px, transparent 2.5px)",
+    dotSize: "120px 120px, 190px 190px", dotPos: "30px 40px, 90px 110px", twinkle: "9s"
+  }
+};
+
+const CLIP = {
+  hills: "polygon(0 58%, 20% 30%, 45% 62%, 70% 26%, 100% 56%, 100% 100%, 0 100%)",
+  tent: "polygon(50% 0, 100% 100%, 0 100%)",
+  cabin: "polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%)",
+  lodge: "polygon(10% 20%, 90% 20%, 100% 100%, 0 100%)",
+  shade: "polygon(38% 0, 62% 0, 100% 100%, 0 100%)"
+};
+
 const SCENES = [
-  { id: "midnight-mint", name: "mint room",     swatch: "#86e6bd", preview: "linear-gradient(135deg, #081415, #1a4a46 60%, #86e6bd)", hint: "cool and quiet" },
-  { id: "honey-lamp",    name: "honey nook",    swatch: "#ffc879", preview: "linear-gradient(135deg, #24170f, #7a4b21 60%, #ffc879)", hint: "warm and golden" },
-  { id: "rainy-window",  name: "rain window",     swatch: "#9ed8f5", preview: "linear-gradient(135deg, #0d1927, #2c5577 60%, #9ed8f5)", hint: "soft blue rain" },
-  { id: "cocoa-evening", name: "cocoa corner",    swatch: "#e6b48d", preview: "linear-gradient(135deg, #17100d, #4a3025 60%, #e6b48d)", hint: "slow and cozy" },
-  { id: "matcha-cloud",  name: "matcha garden",   swatch: "#4e9a70", preview: "linear-gradient(135deg, #eaf1e3, #a9cca7 60%, #4e9a70)", hint: "fresh and light" },
-  { id: "rose-steam",    name: "rose bath",     swatch: "#c76f84", preview: "linear-gradient(135deg, #f5e7e6, #dca8b3 60%, #c76f84)", hint: "soft and rosy" },
-  { id: "cairo-dusk",    name: "desert camp",     swatch: "#efc979", preview: "linear-gradient(135deg, #0a1e22, #1c5550 55%, #efc979)", hint: "golden night" },
-  { id: "lavender-haze", name: "lavender field", swatch: "#8569c4", preview: "linear-gradient(135deg, #e9e5f5, #ada2d5 60%, #8569c4)", hint: "dreamy and calm" },
-  { id: "ocean-cabin",   name: "ocean cabin",    swatch: "#6fd4d0", preview: "linear-gradient(135deg, #061a2b, #0d3c50 55%, #6fd4d0)", hint: "slow ripples at night" },
-  { id: "peach-terrace", name: "peach terrace",  swatch: "#e39170", preview: "linear-gradient(135deg, #f8ede3, #f3cfb8 55%, #e39170)", hint: "warm sun on the wall" },
-  { id: "snow-lodge",    name: "snow lodge",     swatch: "#6ba6cc", preview: "linear-gradient(135deg, #d9e9f2, #b9d4e6 55%, #6ba6cc)", hint: "soft snow, warm window" },
-  { id: "forest-nook",   name: "forest nook",    swatch: "#9bd67f", preview: "linear-gradient(135deg, #0b1a13, #173c29 55%, #9bd67f)", hint: "fireflies in the dark" },
-  { id: "neon-alley",    name: "neon alley",     swatch: "#e58fd6", preview: "linear-gradient(135deg, #120b1e, #2a1240 55%, #e58fd6)", hint: "pink and blue after dark" },
-  { id: "sunlit-attic",  name: "sunlit attic",   swatch: "#d9a441", preview: "linear-gradient(135deg, #fbf3d9, #f6dfa4 55%, #d9a441)", hint: "dust in a sunbeam" },
+  {
+    id: "midnight-mint", name: "mint room", swatch: "#86e6bd",
+    preview: "linear-gradient(135deg, #081415, #1a4a46 60%, #86e6bd)", hint: "cool and quiet", halo: .22,
+    layers: {
+      far: [P("dots", 0, 0, "100%", "100%", DOTS.stars), P("orb", "78%", "9%", "18%", null, { c1: "#f4fffa", c2: "#bde9d6", glow: "70px" })],
+      mid: [P("shape", 0, "66%", "100%", "34%", { c1: "rgba(40,130,110,.08)", c2: "rgba(16,72,64,.5)", clip: CLIP.hills })],
+      near: [], weather: []
+    }
+  },
+  {
+    id: "honey-lamp", name: "honey nook", swatch: "#ffc879",
+    preview: "linear-gradient(135deg, #24170f, #7a4b21 60%, #ffc879)", hint: "warm and golden", halo: 0,
+    layers: {
+      far: [P("dots", 0, 0, "100%", "100%", DOTS.motes)],
+      mid: [P("beam", "10%", "14%", "28%", "76%", { c1: "rgba(255,205,130,.32)" }), P("patch", 0, "68%", "70%", "32%", { c1: "rgba(255,190,110,.18)", blur: "20px" })],
+      near: [
+        P("flat", "24%", 0, "0.4%", "8%", { c1: "rgba(255,210,150,.4)" }),
+        P("shape", "18%", "7%", "12%", "7%", { c1: "#7a5228", c2: "#402a14", clip: CLIP.shade }),
+        P("orb", "22.4%", "13%", "3%", null, { c1: "#fff4d6", c2: "#ffc46e", glow: "40px" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "rainy-window", name: "rain window", swatch: "#9ed8f5",
+    preview: "linear-gradient(135deg, #0d1927, #2c5577 60%, #9ed8f5)", hint: "soft blue rain", halo: 0,
+    layers: {
+      far: [P("patch", "52%", "58%", "60%", "45%", { c1: "rgba(120,180,220,.14)", blur: "26px" })],
+      mid: [
+        P("frame", "7%", "11%", "86%", "76%", { frame: "8px", c1: "rgba(200,225,240,.22)", c2: "rgba(30,60,85,.28)", c3: "rgba(12,30,48,.42)" }),
+        P("cross", "7%", "11%", "86%", "76%", { bar: "2px", bx: "20%", by: "76%", c1: "rgba(200,225,240,.16)" }),
+        P("flat", "4%", "87%", "92%", "2.2%", { c1: "rgba(215,235,248,.34)" })
+      ],
+      near: [], weather: [P("weather", 0, 0, null, null, { kind: "rain" })]
+    }
+  },
+  {
+    id: "cocoa-evening", name: "cocoa corner", swatch: "#e6b48d",
+    preview: "linear-gradient(135deg, #17100d, #4a3025 60%, #e6b48d)", hint: "slow and cozy", halo: 0,
+    layers: {
+      far: [
+        P("patch", "20%", "20%", "34%", "55%", { c1: "rgba(255,225,195,.15)", blur: "12px" }),
+        P("patch", "30%", "15%", "40%", "60%", { c1: "rgba(255,225,195,.11)", blur: "12px" })
+      ],
+      mid: [
+        P("shape", "8%", "78%", "32%", "5%", { c1: "rgba(240,210,180,.42)", c2: "rgba(120,75,50,.32)", round: true, radius: "50%" }),
+        P("shape", "11%", "53%", "22%", "26%", { c1: "#7a4e34", c2: "#bb7d54", round: true, radius: "8px 8px 42% 42% / 6px 6px 22% 22%" }),
+        P("shape", "11%", "47%", "22%", "4.5%", { c1: "#5b3423", c2: "#2e1a12", round: true, radius: "50%" })
+      ],
+      near: [], weather: [P("weather", 0, 0, null, null, { kind: "steam" })]
+    }
+  },
+  {
+    id: "matcha-cloud", name: "matcha garden", swatch: "#4e9a70",
+    preview: "linear-gradient(135deg, #eaf1e3, #a9cca7 60%, #4e9a70)", hint: "fresh and light", halo: 0, light: true,
+    layers: {
+      far: [
+        P("orb", "82%", "8%", "14%", null, { c1: "rgba(255,255,240,.85)", c2: "rgba(232,246,212,.45)", glow: "50px" }),
+        P("patch", "14%", "70%", "30%", "14%", { c1: "rgba(255,255,255,.4)", blur: "16px" }),
+        P("patch", "70%", "58%", "34%", "14%", { c1: "rgba(255,255,255,.32)", blur: "16px" })
+      ],
+      mid: [P("shape", 0, "60%", "100%", "40%", { c1: "rgba(90,150,100,.22)", c2: "rgba(42,102,68,.5)", round: true, radius: "50% 50% 0 0 / 30% 30% 0 0" })],
+      near: [P("rows", 0, "75%", "100%", "25%", { c1: "rgba(32,88,56,.16)", gap: "18px" })], weather: []
+    }
+  },
+  {
+    id: "rose-steam", name: "rose bath", swatch: "#c76f84",
+    preview: "linear-gradient(135deg, #f5e7e6, #dca8b3 60%, #c76f84)", hint: "soft and rosy", halo: 0, light: true,
+    layers: {
+      far: [
+        P("patch", "20%", "66%", "24%", "24%", { c1: "rgba(255,255,255,.32)", blur: "6px" }),
+        P("patch", "72%", "30%", "28%", "28%", { c1: "rgba(255,255,255,.26)", blur: "6px" })
+      ],
+      mid: [P("shape", 0, "72%", "100%", "28%", { c1: "rgba(255,255,255,0)", c2: "rgba(190,110,135,.22)" })],
+      near: [
+        P("bloom", "14%", "70%", "22%", null, { c1: "#c76f84", petal: "rgba(255,220,228,.9)" }),
+        P("bloom", "78%", "62%", "12%", null, { c1: "#c76f84", petal: "rgba(255,225,232,.85)", o: ".88" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "cairo-dusk", name: "desert camp", swatch: "#efc979",
+    preview: "linear-gradient(135deg, #0a1e22, #1c5550 55%, #efc979)", hint: "golden night", halo: .2,
+    layers: {
+      far: [
+        P("patch", "52%", "56%", "46%", "34%", { c1: "rgba(255,210,130,.16)", blur: "26px" }),
+        P("orb", "72%", "52%", "18%", null, { c1: "#fff0c2", c2: "#d98a3e", glow: "80px" })
+      ],
+      mid: [P("shape", 0, "68%", "100%", "32%", { c1: "rgba(40,30,22,.18)", c2: "rgba(7,26,28,.6)", round: true, radius: "50% 50% 0 0 / 24% 24% 0 0" })],
+      near: [
+        P("shape", "24%", "73%", "20%", "16%", { c1: "#2b2320", c2: "#161211", clip: CLIP.tent }),
+        P("orb", "45%", "85%", "6%", null, { c1: "rgba(255,205,115,.9)", c2: "rgba(255,140,60,.3)", glow: "30px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "#ffe0a0" })]
+    }
+  },
+  {
+    id: "lavender-haze", name: "lavender field", swatch: "#8569c4",
+    preview: "linear-gradient(135deg, #e9e5f5, #ada2d5 60%, #8569c4)", hint: "dreamy and calm", halo: 0, light: true,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.lilac),
+        P("orb", "18%", "14%", "16%", null, { c1: "rgba(255,245,235,.92)", c2: "rgba(255,245,235,.2)", glow: "50px" })
+      ],
+      mid: [P("shape", 0, "66%", "100%", "34%", { c1: "rgba(140,110,190,.16)", c2: "rgba(95,70,150,.42)", round: true, radius: "50% 50% 0 0 / 26% 26% 0 0" })],
+      near: [P("rows", 0, "62%", "100%", "38%", { c1: "rgba(105,75,165,.18)", gap: "14px" })], weather: []
+    }
+  },
+  {
+    id: "ocean-cabin", name: "ocean cabin", swatch: "#6fd4d0",
+    preview: "linear-gradient(135deg, #061a2b, #0d3c50 55%, #6fd4d0)", hint: "slow ripples at night", halo: .2,
+    layers: {
+      far: [
+        P("line", 0, "52%", "100%", "2px", { c1: "rgba(160,230,230,.38)" }),
+        P("orb", "50%", "10%", "12%", null, { c1: "rgba(220,255,255,.85)", c2: "rgba(120,200,220,.4)", glow: "60px" })
+      ],
+      mid: [
+        P("water", 0, "54%", "100%", "46%", { c1: "rgba(150,235,235,.09)", gap: "24px" }),
+        P("shape", 0, "54%", "100%", "46%", { c1: "rgba(8,45,60,.24)", c2: "rgba(4,25,38,.58)" })
+      ],
+      near: [
+        P("shape", "10%", "40%", "18%", "13%", { c1: "#061e28", c2: "#061e28", clip: CLIP.cabin }),
+        P("orb", "16%", "46%", "4%", null, { c1: "rgba(255,205,130,.9)", c2: "rgba(255,180,90,.5)", glow: "24px" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "peach-terrace", name: "peach terrace", swatch: "#e39170",
+    preview: "linear-gradient(135deg, #f8ede3, #f3cfb8 55%, #e39170)", hint: "warm sun on the wall", halo: .3, light: true,
+    layers: {
+      far: [
+        P("orb", "72%", "10%", "20%", null, { c1: "#fff3d8", c2: "#f6b98e", glow: "80px" }),
+        P("patch", "20%", "28%", "26%", "26%", { c1: "rgba(255,255,255,.34)", blur: "16px" }),
+        P("patch", "70%", "62%", "30%", "30%", { c1: "rgba(255,255,255,.28)", blur: "16px" })
+      ],
+      mid: [P("rail", 0, "82%", "100%", "18%", { c1: "rgba(175,105,75,.4)", gap: "4vw" })],
+      near: [P("shape", 0, "82%", "100%", "18%", { c1: "rgba(190,110,80,.22)", c2: "rgba(150,85,60,.3)" })], weather: []
+    }
+  },
+  {
+    id: "snow-lodge", name: "snow lodge", swatch: "#6ba6cc",
+    preview: "linear-gradient(135deg, #d9e9f2, #b9d4e6 55%, #6ba6cc)", hint: "soft snow, warm window", halo: 0, light: true,
+    layers: {
+      far: [P("dots", 0, 0, "100%", "100%", DOTS.snow)],
+      mid: [
+        P("shape", 0, "72%", "100%", "28%", { c1: "rgba(255,255,255,.45)", c2: "rgba(225,238,248,.72)", round: true, radius: "50% 50% 0 0 / 26% 26% 0 0" }),
+        P("shape", "66%", "64%", "18%", "18%", { c1: "#5d6b76", c2: "#3f4f5b", clip: CLIP.lodge, o: ".78" }),
+        P("orb", "69%", "70%", "6%", null, { c1: "#ffd98f", c2: "#e8a558", glow: "30px" }),
+        P("cross", "69%", "70%", "6%", "7%", { bar: "2px", c1: "rgba(80,60,40,.5)" })
+      ],
+      near: [], weather: [P("weather", 0, 0, null, null, { kind: "snow" })]
+    }
+  },
+  {
+    id: "forest-nook", name: "forest nook", swatch: "#9bd67f",
+    preview: "linear-gradient(135deg, #0b1a13, #173c29 55%, #9bd67f)", hint: "fireflies in the dark", halo: 0,
+    layers: {
+      far: [P("dots", 0, 0, "100%", "100%", DOTS.fireflies)],
+      mid: [
+        P("shape", "7%", "42%", "2.5%", "58%", { c1: "#081c12", c2: "#164029", o: ".85" }),
+        P("flat", 0, "10%", "18%", "34%", { c1: "#0d2f1e", clip: CLIP.tent, o: ".85" }),
+        P("shape", "88%", "46%", "2.5%", "54%", { c1: "#081c12", c2: "#164029", o: ".85" }),
+        P("flat", "82%", "16%", "18%", "32%", { c1: "#0b2819", clip: CLIP.tent, o: ".85" })
+      ],
+      near: [P("shape", 0, "78%", "100%", "22%", { c1: "rgba(6,30,18,0)", c2: "rgba(6,30,18,.58)" })],
+      weather: [P("weather", 0, 0, null, null, { kind: "fireflies", c1: "#d9f2b0" })]
+    }
+  },
+  {
+    id: "neon-alley", name: "neon alley", swatch: "#e58fd6",
+    preview: "linear-gradient(135deg, #120b1e, #2a1240 55%, #e58fd6)", hint: "pink and blue after dark", halo: 0,
+    layers: {
+      far: [
+        P("patch", "60%", "16%", "40%", "60%", { c1: "rgba(130,200,255,.14)", blur: "3px" }),
+        P("shape", 0, 0, "34%", "74%", { c1: "rgba(40,15,55,.5)", c2: "rgba(40,15,55,0)" }),
+        P("shape", "66%", 0, "34%", "74%", { c1: "rgba(20,15,45,.5)", c2: "rgba(20,15,45,0)" })
+      ],
+      mid: [
+        P("neon", "12%", "22%", "10%", "34%", { c1: "rgba(255,140,220,.88)", flick: "6s" }),
+        P("neon", "68%", "16%", "16%", "8%", { c1: "rgba(130,215,255,.88)", flick: "8s" })
+      ],
+      near: [
+        P("shape", 0, "74%", "100%", "26%", { c1: "rgba(10,5,18,.58)", c2: "rgba(10,5,18,0)" }),
+        P("rail", 0, "74%", "100%", "26%", { c1: "rgba(230,130,220,.12)", gap: "7vw" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "sunlit-attic", name: "sunlit attic", swatch: "#d9a441",
+    preview: "linear-gradient(135deg, #fbf3d9, #f6dfa4 55%, #d9a441)", hint: "dust in a sunbeam", halo: 0, light: true,
+    layers: {
+      far: [P("dots", 0, 0, "100%", "100%", DOTS.attic)],
+      mid: [
+        P("beam", "14%", "34%", "40%", "58%", { c1: "rgba(255,240,190,.34)", blur: "6px" }),
+        P("frame", "10%", "10%", "14%", "24%", { frame: "6px", c1: "rgba(150,110,60,.5)", c2: "rgba(255,250,220,.82)", c3: "rgba(255,235,175,.52)" }),
+        P("cross", "10%", "10%", "14%", "24%", { bar: "3px", c1: "rgba(150,110,60,.5)" })
+      ],
+      near: [P("shape", 0, "76%", "100%", "24%", { c1: "rgba(190,145,70,.1)", c2: "rgba(150,105,45,.3)" })],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "rgba(200,160,80,.6)" })]
+    }
+  }
 ];
 
 const PRESETS = {
@@ -1648,16 +1554,62 @@ function importData(file) {
 
 /* ---------- scenes ---------- */
 
-function buildRain() {
-  for (let i = 0; i < 38; i++) {
-    const drop = document.createElement("span");
-    drop.className = "drop";
-    drop.style.left = (Math.random() * 100).toFixed(2) + "%";
-    drop.style.height = (40 + Math.random() * 60).toFixed(0) + "px";
-    drop.style.setProperty("--dur", (1.4 + Math.random() * 1.6).toFixed(2) + "s");
-    drop.style.setProperty("--delay", "-" + (Math.random() * 4).toFixed(2) + "s");
-    el.art.appendChild(drop);
+const WEATHER = {
+  rain:      { count: 30, duration: [1.4, 3.0], size: [40, 100] },
+  snow:      { count: 26, duration: [4, 8], size: [2, 5] },
+  fireflies: { count: 18, duration: [5, 10], size: [2, 4] },
+  dust:      { count: 18, duration: [6, 12], size: [2, 3] },
+  steam:     { count: 8,  duration: [6, 11], size: [30, 70] }
+};
+
+function varName(name) { return name.replace(/[A-Z]/g, c => "-" + c.toLowerCase()); }
+
+function makeWeather(kind, color) {
+  const cfg = WEATHER[kind];
+  const frag = document.createDocumentFragment();
+  if (!cfg) return frag;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < cfg.count; i++) {
+    const p = document.createElement("span");
+    p.className = "particle " + kind;
+    p.style.left = rand(0, 100).toFixed(2) + "%";
+    p.style.setProperty("--dur", rand(cfg.duration[0], cfg.duration[1]).toFixed(2) + "s");
+    p.style.setProperty("--delay", "-" + rand(0, 6).toFixed(2) + "s");
+    p.style.setProperty("--h", rand(cfg.size[0], cfg.size[1]).toFixed(0) + "px");
+    p.style.setProperty("--s", rand(cfg.size[0], cfg.size[1]).toFixed(1) + "px");
+    p.style.setProperty("--drift", rand(-24, 24).toFixed(0) + "px");
+    if (color) p.style.setProperty("--c1", color);
+    frag.appendChild(p);
   }
+  return frag;
+}
+
+function makePrim(spec, mini) {
+  if (spec.type === "weather") {
+    return mini ? document.createDocumentFragment() : makeWeather(spec.kind, spec.c1);
+  }
+  const node = document.createElement("span");
+  node.className = "prim p-" + spec.type + (spec.round ? " round" : "");
+  const values = {
+    x: spec.x, y: spec.y, w: spec.w, h: spec.h,
+    c1: spec.c1, c2: spec.c2, c3: spec.c3, clip: spec.clip, blur: spec.blur,
+    o: spec.o, glow: spec.glow, frame: spec.frame, radius: spec.radius,
+    bar: spec.bar, bx: spec.bx, by: spec.by, gap: spec.gap, petal: spec.petal, flick: spec.flick,
+    dots: spec.dots, dotSize: spec.dotSize, dotPos: spec.dotPos, twinkle: spec.twinkle
+  };
+  Object.entries(values).forEach(([key, value]) => {
+    if (value != null) node.style.setProperty("--" + varName(key), String(value));
+  });
+  return node;
+}
+
+function buildComposition(scene, host, mini) {
+  ["far", "mid", "near", "weather"].forEach(name => {
+    const layer = document.createElement("div");
+    layer.className = "layer layer-" + name;
+    (scene.layers[name] || []).forEach(spec => layer.appendChild(makePrim(spec, mini)));
+    host.appendChild(layer);
+  });
 }
 
 function buildScenes() {
@@ -1669,11 +1621,27 @@ function buildScenes() {
     option.dataset.scene = scene.id;
     option.style.setProperty("--swatch", scene.swatch);
     option.style.setProperty("--preview", scene.preview);
-    option.innerHTML =
-      '<span class="swatch" aria-hidden="true"></span>' +
-      '<span class="txt"><span class="name">' + scene.name + '</span>' +
-      '<span class="hint">' + scene.hint + '</span></span>' +
-      '<span class="tick" aria-hidden="true">✓</span>';
+
+    const art = document.createElement("span");
+    art.className = "mini-art";
+    art.setAttribute("aria-hidden", "true");
+    const drift = document.createElement("span");
+    drift.className = "scene-drift";
+    buildComposition(scene, drift, true);
+    art.appendChild(drift);
+    option.appendChild(art);
+
+    const txt = document.createElement("span");
+    txt.className = "txt";
+    txt.innerHTML = '<span class="name">' + scene.name + '</span><span class="hint">' + scene.hint + '</span>';
+    option.appendChild(txt);
+
+    const tick = document.createElement("span");
+    tick.className = "tick";
+    tick.setAttribute("aria-hidden", "true");
+    tick.textContent = "✓";
+    option.appendChild(tick);
+
     option.addEventListener("click", () => chooseScene(scene.id));
     el.sceneGrid.appendChild(option);
   });
@@ -1687,13 +1655,39 @@ function highlightScene(id) {
   });
 }
 
-function applyScene(id) {
+function applyScene(id, animate = true) {
   const scene = SCENES.find(s => s.id === id);
   if (!scene) return;
   state.scene = id;
   el.body.dataset.scene = id;
+  el.body.style.setProperty("--halo-opacity", String(scene.halo || 0));
+  el.body.style.setProperty("--vignette", scene.light ? ".22" : ".5");
   el.scenePillName.textContent = scene.name;
   highlightScene(id);
+
+  const existing = [...el.art.querySelectorAll(".scene-layer")];
+  const previous = existing.pop();
+  existing.forEach(layer => layer.remove());
+  const incoming = document.createElement("div");
+  incoming.className = "scene-layer";
+  const drift = document.createElement("div");
+  drift.className = "scene-drift";
+  buildComposition(scene, drift, false);
+  incoming.appendChild(drift);
+
+  if (!animate || !previous) {
+    if (previous) previous.remove();
+    incoming.style.opacity = "1";
+    el.art.appendChild(incoming);
+  } else {
+    incoming.style.opacity = "0";
+    el.art.appendChild(incoming);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      incoming.style.opacity = "1";
+      previous.style.opacity = "0";
+    }));
+    setTimeout(() => previous.remove(), 850);
+  }
   persist();
 }
 
@@ -1762,6 +1756,7 @@ function start() {
   state.endAt = Date.now() + state.remaining * 1000;
   state.running = true;
   state.ticker = setInterval(tick, 250);
+  el.body.classList.add("is-running");
   render();
 }
 
@@ -1776,6 +1771,7 @@ function stop() {
   state.running = false;
   clearInterval(state.ticker);
   state.ticker = null;
+  el.body.classList.remove("is-running");
 }
 
 function toggle() { state.running ? pause() : start(); }
@@ -1963,9 +1959,8 @@ function saveSettings() {
 
 /* ---------- wire it up ---------- */
 
-buildRain();
 buildScenes();
-applyScene(state.scene);
+applyScene(state.scene, false);
 el.body.dataset.ring = state.ringShape;
 syncRingButtons();
 syncPresets();
@@ -2056,6 +2051,20 @@ document.addEventListener("fullscreenchange", () => {
   el.fullscreenBtn.setAttribute("aria-label", on ? "Exit fullscreen" : "Enter fullscreen");
   el.fullscreenBtn.title = on ? "Exit fullscreen" : "Fullscreen";
 });
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let parallaxFrame = 0;
+  document.addEventListener("pointermove", event => {
+    if (parallaxFrame) return;
+    parallaxFrame = requestAnimationFrame(() => {
+      const x = (event.clientX / window.innerWidth - .5) * 14;
+      const y = (event.clientY / window.innerHeight - .5) * 10;
+      el.art.style.setProperty("--px", x.toFixed(2) + "px");
+      el.art.style.setProperty("--py", y.toFixed(2) + "px");
+      parallaxFrame = 0;
+    });
+  });
+}
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") { closeSettings(); closeScenes(); closeHelp(); return; }
