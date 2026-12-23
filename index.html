@@ -206,7 +206,7 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
 
 /* --- reusable scene primitives --- */
 .prim { position: absolute; display: block; left: var(--x, 0); top: var(--y, 0); width: var(--w, 10%); height: var(--h, 10%); }
-.round { border-radius: var(--radius, 50%); }
+.round { border-radius: var(--prim-radius, 50%); }
 
 .p-dots {
   background-image: var(--dots);
@@ -234,7 +234,7 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
 }
 .p-frame {
   border: var(--frame, 8px) solid var(--c1);
-  border-radius: var(--radius, 8px);
+  border-radius: var(--prim-radius, 8px);
   background: linear-gradient(180deg, var(--c2), var(--c3));
   box-shadow: inset 0 0 60px rgba(0, 0, 0, .35);
 }
@@ -314,6 +314,33 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
   opacity: var(--o, .5);
   -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 0 52%, transparent 82%);
   mask-image: radial-gradient(ellipse at 50% 42%, #000 0 52%, transparent 82%);
+}
+.p-sweep {
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--c1), transparent 84%);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+  filter: blur(var(--blur, 5px));
+  mix-blend-mode: screen;
+  opacity: var(--o, .8);
+  animation: sweep var(--dur, 14s) ease-in-out infinite alternate;
+}
+@keyframes sweep {
+  from { transform: rotate(-16deg) scaleX(.9); }
+  to   { transform: rotate(10deg) scaleX(1.1); }
+}
+.p-meteor {
+  height: var(--h, 2px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--c1), transparent);
+  filter: blur(.4px);
+  opacity: 0;
+  animation: meteor var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+@keyframes meteor {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  4%   { opacity: .95; }
+  16%  { transform: translate3d(-38vw, 20vh, 0); opacity: 0; }
+  100% { transform: translate3d(-38vw, 20vh, 0); opacity: 0; }
 }
 
 /* --- particles: rain, snow, fireflies, dust, steam --- */
@@ -587,6 +614,168 @@ body[data-scene="mihrab-niche"] {
   --glow-a: rgba(230, 185, 95, .28); --glow-b: rgba(70, 130, 160, .22);
   --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 18, .50);
   --on-accent: #2a2008;
+}
+body[data-scene="book-nook"] {
+  --bg: linear-gradient(150deg, #0d1a14 0%, #1d3a2c 55%, #0a1410 100%);
+  --ink: #f4ecdd; --muted: #b3a98f;
+  --panel: rgba(18, 33, 26, .82); --line: rgba(232, 176, 106, .16);
+  --accent: #e8b06a; --accent-2: #f6d9a4; --track: rgba(240, 200, 145, .10);
+  --glow-a: rgba(232, 176, 106, .28); --glow-b: rgba(120, 160, 120, .18);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 6, .46);
+  --on-accent: #2a1c0c;
+}
+body[data-scene="kitchen-morning"] {
+  --bg: linear-gradient(150deg, #fbf3e2 0%, #f6dfae 52%, #fdf7ea 100%);
+  --ink: #453724; --muted: #6f5c3d;
+  --panel: rgba(255, 252, 244, .75); --line: rgba(150, 110, 50, .13);
+  --accent: #e0a93f; --accent-2: #b97f22; --accent-text: #96661a; --track: rgba(180, 140, 50, .12);
+  --glow-a: rgba(250, 210, 120, .36); --glow-b: rgba(200, 220, 170, .26);
+  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 90, 30, .16);
+  --on-accent: #2c1e08;
+}
+body[data-scene="hearthside"] {
+  --bg: linear-gradient(150deg, #140f0c 0%, #2c1d15 55%, #120c0a 100%);
+  --ink: #f8e9da; --muted: #c0a28c;
+  --panel: rgba(37, 24, 18, .84); --line: rgba(255, 154, 92, .16);
+  --accent: #ff9a5c; --accent-2: #ffd0a0; --track: rgba(255, 170, 110, .10);
+  --glow-a: rgba(255, 140, 70, .30); --glow-b: rgba(150, 70, 40, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(12, 4, 0, .50);
+  --on-accent: #2b1106;
+}
+body[data-scene="bamboo-grove"] {
+  --bg: linear-gradient(155deg, #0b1a10 0%, #1d3f22 52%, #091408 100%);
+  --ink: #eef7e4; --muted: #a4b899;
+  --panel: rgba(16, 36, 20, .82); --line: rgba(159, 214, 138, .15);
+  --accent: #9fd68a; --accent-2: #d8e8a8; --track: rgba(180, 230, 160, .10);
+  --glow-a: rgba(140, 210, 120, .26); --glow-b: rgba(220, 200, 120, .18);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 12, 4, .46);
+  --on-accent: #10240a;
+}
+body[data-scene="mushroom-hollow"] {
+  --bg: linear-gradient(155deg, #0a1610 0%, #1b2f1e 55%, #081210 100%);
+  --ink: #f1efe0; --muted: #a8b39a;
+  --panel: rgba(16, 30, 20, .84); --line: rgba(217, 123, 108, .16);
+  --accent: #d97b6c; --accent-2: #e8c9a0; --track: rgba(220, 150, 130, .10);
+  --glow-a: rgba(210, 120, 100, .24); --glow-b: rgba(170, 220, 130, .18);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 6, .48);
+  --on-accent: #2a0f0a;
+}
+body[data-scene="cherry-courtyard"] {
+  --bg: linear-gradient(150deg, #fbf1ee 0%, #f4d7dc 52%, #fdf6f2 100%);
+  --ink: #45323a; --muted: #7a5a63;
+  --panel: rgba(255, 250, 250, .74); --line: rgba(160, 90, 110, .13);
+  --accent: #e8a0b4; --accent-2: #c2708a; --accent-text: #a85873; --track: rgba(190, 120, 140, .12);
+  --glow-a: rgba(245, 180, 195, .36); --glow-b: rgba(220, 200, 230, .26);
+  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 60, 80, .16);
+  --on-accent: #2c121a;
+}
+body[data-scene="lighthouse-cove"] {
+  --bg: linear-gradient(155deg, #061820 0%, #0d3540 52%, #04121a 100%);
+  --ink: #eef7f4; --muted: #9cb8b4;
+  --panel: rgba(8, 30, 34, .84); --line: rgba(244, 208, 138, .15);
+  --accent: #f4d08a; --accent-2: #9fe8d8; --track: rgba(240, 215, 160, .10);
+  --glow-a: rgba(240, 200, 120, .28); --glow-b: rgba(80, 180, 180, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 14, .50);
+  --on-accent: #2a2008;
+}
+body[data-scene="hot-spring"] {
+  --bg: linear-gradient(155deg, #0a1a18 0%, #1c3a34 52%, #081412 100%);
+  --ink: #eef8f2; --muted: #a2b8ae;
+  --panel: rgba(12, 32, 28, .84); --line: rgba(143, 216, 200, .16);
+  --accent: #8fd8c8; --accent-2: #f0dfb8; --track: rgba(160, 225, 210, .10);
+  --glow-a: rgba(120, 210, 190, .26); --glow-b: rgba(220, 190, 130, .18);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 8, .48);
+  --on-accent: #0a2620;
+}
+body[data-scene="rain-pier"] {
+  --bg: linear-gradient(155deg, #0a141c 0%, #1c3444 55%, #081018 100%);
+  --ink: #ecf4fa; --muted: #a0b4c2;
+  --panel: rgba(12, 26, 36, .84); --line: rgba(143, 182, 204, .16);
+  --accent: #8fb6cc; --accent-2: #e8d8a8; --track: rgba(160, 195, 215, .10);
+  --glow-a: rgba(120, 170, 200, .26); --glow-b: rgba(220, 190, 120, .16);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 14, .50);
+  --on-accent: #10222c;
+}
+body[data-scene="meteor-night"] {
+  --bg: linear-gradient(160deg, #0a0d1e 0%, #1a2246 52%, #070a16 100%);
+  --ink: #eef0ff; --muted: #a2a8c8;
+  --panel: rgba(14, 18, 38, .84); --line: rgba(185, 198, 255, .16);
+  --accent: #b9c6ff; --accent-2: #f0e0b0; --track: rgba(190, 200, 255, .10);
+  --glow-a: rgba(150, 165, 255, .26); --glow-b: rgba(220, 190, 130, .16);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 4, 18, .52);
+  --on-accent: #141828;
+}
+body[data-scene="moonrise-field"] {
+  --bg: linear-gradient(160deg, #0c1424 0%, #22304a 55%, #0a1018 100%);
+  --ink: #f6f0dd; --muted: #b0b4a8;
+  --panel: rgba(16, 24, 36, .84); --line: rgba(240, 223, 168, .15);
+  --accent: #f0dfa8; --accent-2: #c8d8e8; --track: rgba(240, 225, 180, .10);
+  --glow-a: rgba(235, 215, 160, .28); --glow-b: rgba(120, 140, 190, .20);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 14, .50);
+  --on-accent: #2a2410;
+}
+body[data-scene="sleepy-village"] {
+  --bg: linear-gradient(160deg, #0a1220 0%, #1e2c40 55%, #081018 100%);
+  --ink: #f2ead8; --muted: #a8b0b8;
+  --panel: rgba(14, 22, 34, .84); --line: rgba(244, 192, 122, .14);
+  --accent: #f4c07a; --accent-2: #9fc4e0; --track: rgba(240, 200, 140, .10);
+  --glow-a: rgba(240, 180, 100, .24); --glow-b: rgba(90, 140, 190, .20);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 14, .50);
+  --on-accent: #2a1a08;
+}
+body[data-scene="rooftop-dusk"] {
+  --bg: linear-gradient(150deg, #2a1630 0%, #6b3048 45%, #1a1024 100%);
+  --ink: #fbeadb; --muted: #c8a0a8;
+  --panel: rgba(38, 20, 40, .84); --line: rgba(242, 160, 122, .16);
+  --accent: #f2a07a; --accent-2: #e8c0e0; --track: rgba(245, 180, 150, .10);
+  --glow-a: rgba(240, 150, 110, .28); --glow-b: rgba(150, 90, 160, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(16, 4, 20, .50);
+  --on-accent: #2c140c;
+}
+body[data-scene="subway-platform"] {
+  --bg: linear-gradient(155deg, #0a1618 0%, #123036 52%, #071214 100%);
+  --ink: #eef6f2; --muted: #9cb4ae;
+  --panel: rgba(10, 26, 28, .84); --line: rgba(127, 212, 216, .16);
+  --accent: #7fd4d8; --accent-2: #ffcf8a; --track: rgba(140, 220, 220, .10);
+  --glow-a: rgba(110, 210, 210, .26); --glow-b: rgba(230, 180, 120, .18);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 10, .52);
+  --on-accent: #06262a;
+}
+body[data-scene="cafe-terrace"] {
+  --bg: linear-gradient(150deg, #1a1426 0%, #3a2a44 52%, #140f1e 100%);
+  --ink: #fbf0e2; --muted: #c0a8b0;
+  --panel: rgba(28, 22, 36, .84); --line: rgba(255, 207, 138, .16);
+  --accent: #ffcf8a; --accent-2: #f0a0b8; --track: rgba(255, 215, 160, .10);
+  --glow-a: rgba(250, 190, 110, .28); --glow-b: rgba(200, 120, 160, .20);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(10, 4, 16, .50);
+  --on-accent: #2a1a08;
+}
+body[data-scene="masjid-courtyard"] {
+  --bg: linear-gradient(155deg, #081020 0%, #182a44 52%, #070d1a 100%);
+  --ink: #f5eeda; --muted: #b4ac96;
+  --panel: rgba(14, 22, 36, .86); --line: rgba(216, 184, 106, .16);
+  --accent: #d8b86a; --accent-2: #9fd0c8; --track: rgba(230, 200, 130, .10);
+  --glow-a: rgba(220, 185, 100, .28); --glow-b: rgba(80, 140, 170, .20);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 16, .50);
+  --on-accent: #2a2008;
+}
+body[data-scene="quran-desk"] {
+  --bg: linear-gradient(150deg, #14100a 0%, #33260f 52%, #100c07 100%);
+  --ink: #f7eedb; --muted: #c4b193;
+  --panel: rgba(30, 24, 14, .84); --line: rgba(230, 192, 122, .16);
+  --accent: #e6c07a; --accent-2: #f6e2b0; --track: rgba(240, 210, 150, .10);
+  --glow-a: rgba(230, 190, 110, .28); --glow-b: rgba(170, 130, 70, .20);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(10, 6, 0, .50);
+  --on-accent: #2a1e08;
+}
+body[data-scene="tea-room"] {
+  --bg: linear-gradient(150deg, #f4efdf 0%, #e2e6cf 52%, #f7f4e8 100%);
+  --ink: #35382a; --muted: #5f6350;
+  --panel: rgba(255, 255, 248, .74); --line: rgba(90, 110, 60, .13);
+  --accent: #a8c49a; --accent-2: #6f8f5e; --accent-text: #567a48; --track: rgba(120, 150, 90, .12);
+  --glow-a: rgba(190, 215, 160, .34); --glow-b: rgba(225, 205, 160, .26);
+  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(70, 85, 50, .16);
+  --on-accent: #17240f;
 }
 
 /* ============================================================
@@ -1000,7 +1189,7 @@ footer {
   color: var(--muted);
 }
 
-.scenes-sheet .scene-grid { margin-top: 20px; }
+.scenes-sheet .scene-groups { margin-top: 20px; }
 .scene-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .scene-option {
   display: flex;
@@ -1591,6 +1780,109 @@ body.has-new .more-grid [data-action="help"]::after {
   .settings-tabs .tab { padding: 8px 10px; font-size: .72rem; }
 }
 
+/* ============================================================
+   v1.5 — little worlds: scene families, idea catcher, heatmap
+   ============================================================ */
+
+/* --- scene families --- */
+.scene-filter { overflow-x: auto; scrollbar-width: none; }
+.scene-filter::-webkit-scrollbar { display: none; }
+.scene-filter .tab { flex: 0 0 auto; }
+.scene-filter .tab .count { margin-left: 4px; opacity: .6; font-variant-numeric: tabular-nums; }
+
+.scene-groups { margin-top: 18px; display: flex; flex-direction: column; gap: 20px; }
+.scene-group[hidden] { display: none; }
+.scene-group-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; padding: 0 2px; min-width: 0; }
+.scene-group-head .name { flex: 0 0 auto; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text, var(--accent)); }
+.scene-group-head .tagline { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .68rem; font-weight: 600; color: var(--muted); }
+.scene-group-head .count { flex: 0 0 auto; margin-left: auto; font-size: .62rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scene-group .scene-grid { margin-top: 0; }
+.mini-art *, .mini-art *::before, .mini-art *::after { animation: none !important; transition: none !important; }
+
+/* --- the timer itself is the play button --- */
+.timer { cursor: pointer; }
+.timer:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+body.focus-mode .timer::after {
+  content: "tap to start";
+  position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%);
+  font-size: .64rem; font-weight: 700; letter-spacing: .08em;
+  color: var(--muted); opacity: .65; white-space: nowrap;
+}
+body.focus-mode.is-running .timer::after { content: "tap to pause"; }
+
+/* --- +5 minutes --- */
+.extend-btn { width: auto; min-width: 44px; padding: 0 11px; font-size: .74rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* --- pips pop when a session lands --- */
+@keyframes pip-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.pip.done { animation: pip-pop .45s var(--ease); }
+
+/* --- idea catcher --- */
+.idea-btn { position: relative; }
+.idea-btn .badge { top: -6px; right: -6px; }
+.caught-ideas { width: min(100%, 420px); animation: pop .3s var(--ease); }
+.caught-card {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 11px 13px;
+  border-radius: 18px;
+  border: 1px dashed var(--line);
+  background: var(--chip);
+}
+.caught-head {
+  display: flex; align-items: center; gap: 7px;
+  font-size: .64rem; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.caught-item { display: flex; align-items: center; gap: 9px; font-size: .8rem; font-weight: 600; }
+.caught-item .text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caught-item.done .text { text-decoration: line-through; opacity: .5; }
+.caught-more {
+  align-self: flex-start;
+  border: 0; background: transparent; padding: 2px 0;
+  color: var(--accent-text, var(--accent));
+  font: inherit; font-size: .7rem; font-weight: 800; cursor: pointer;
+}
+.caught-more:hover { text-decoration: underline; }
+.check {
+  flex: 0 0 auto;
+  width: 20px; height: 20px;
+  display: grid; place-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  color: transparent;
+  font: inherit; font-size: .7rem; font-weight: 800;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.check[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.check:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.caught-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  font-size: .8rem; font-weight: 600;
+}
+.caught-row.done { opacity: .55; }
+.caught-row.done .text { text-decoration: line-through; }
+.caught-row .text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caught-row .when { flex: 0 0 auto; font-size: .6rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* --- five-week heatmap --- */
+.heatmap-wrap { margin-top: 14px; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--chip); overflow-x: auto; }
+.heatmap { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 12px); gap: 4px; width: max-content; }
+.heat-cell { width: 12px; height: 12px; border-radius: 4px; background: var(--track); }
+.heat-cell.l1 { background: color-mix(in srgb, var(--accent) 32%, var(--track)); }
+.heat-cell.l2 { background: color-mix(in srgb, var(--accent) 62%, var(--track)); }
+.heat-cell.l3 { background: var(--accent); box-shadow: 0 0 8px var(--glow-a); }
+.heat-cell.blank { background: transparent; }
+.heat-cell.today { outline: 1.5px solid var(--accent); outline-offset: 1px; }
+.heatmap-legend { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 8px; font-size: .62rem; font-weight: 700; color: var(--muted); }
+.heatmap-legend .heat-cell { width: 9px; height: 9px; }
+
 @media (forced-colors: active) {
   .ring-track { stroke: CanvasText; }
   .ring-progress { stroke: Highlight; }
@@ -1612,7 +1904,8 @@ body.is-hidden .particle {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  .particle { opacity: .45 !important; }
+  /* particles only exist mid-animation, so freeze them out entirely */
+  .particle { display: none !important; }
   .p-ring { opacity: .35 !important; }
 }
 </style>
@@ -1690,6 +1983,7 @@ body.is-hidden .particle {
             <input id="task" type="text" maxlength="60" placeholder="what are you focusing on?" aria-label="What are you focusing on?" autocomplete="off" />
           </label>
           <button id="task-estimate" class="estimate-btn" type="button" title="Estimated pomodoros for this task — click to change">🍅 0/4</button>
+          <button id="idea-btn" class="estimate-btn idea-btn" type="button" aria-label="Catch an idea" title="Catch an idea (i)">💡<span class="badge" id="idea-badge" hidden>0</span></button>
         </div>
 
         <div class="controls">
@@ -1697,6 +1991,7 @@ body.is-hidden .particle {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6"/></svg>
           </button>
           <button id="start" class="primary-btn" type="button">start focus <span aria-hidden="true">→</span></button>
+          <button id="extend" class="icon-btn extend-btn" type="button" aria-label="Add five minutes" title="Add five minutes (+)">+5</button>
           <button id="skip" class="icon-btn" type="button" aria-label="Skip session" title="Skip">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 9 7-9 7V5Zm12 0v14"/></svg>
           </button>
@@ -1707,6 +2002,7 @@ body.is-hidden .particle {
           <span class="idea-text" id="break-idea-text"></span>
           <button id="break-idea-next" class="icon-btn" type="button" aria-label="Another break idea" title="Another idea (b)">↻</button>
         </div>
+        <div class="caught-ideas" id="caught-ideas" hidden></div>
       </div>
     </main>
 
@@ -1820,6 +2116,10 @@ body.is-hidden .particle {
             <button type="button" data-sound-style="soft" aria-pressed="false">soft</button>
             <button type="button" data-sound-style="wood" aria-pressed="false">wood</button>
           </div>
+        </div>
+        <div class="row">
+          <label class="label" for="chime-volume">chime volume<span class="sub">how loud the ending sounds</span></label>
+          <input id="chime-volume" class="volume-slider" type="range" min="0" max="100" />
         </div>
         <div class="row">
           <span class="label">ambience<span class="sub">a gentle background soundscape</span></span>
@@ -1971,10 +2271,33 @@ body.is-hidden .particle {
       </div>
       <div class="segment scene-filter" role="group" aria-label="Filter scenes">
         <button type="button" data-scene-filter="all" class="active" aria-pressed="true">all</button>
-        <button type="button" data-scene-filter="dark" aria-pressed="false">dark</button>
-        <button type="button" data-scene-filter="light" aria-pressed="false">light</button>
+        <button type="button" data-scene-filter="recent" aria-pressed="false">recent</button>
+        <button type="button" data-scene-filter="home" aria-pressed="false">home</button>
+        <button type="button" data-scene-filter="nature" aria-pressed="false">nature</button>
+        <button type="button" data-scene-filter="water" aria-pressed="false">water</button>
+        <button type="button" data-scene-filter="night" aria-pressed="false">night</button>
+        <button type="button" data-scene-filter="city" aria-pressed="false">city</button>
+        <button type="button" data-scene-filter="quiet" aria-pressed="false">quiet</button>
       </div>
-      <div class="scene-grid" id="scene-grid" role="group" aria-label="Color scenes"></div>
+      <div class="scene-groups" id="scene-groups"></div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="ideas-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ideas-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="ideas-title">idea catcher</h2>
+          <p>catch it now · read it on the break</p>
+        </div>
+        <button id="close-ideas" class="icon-btn" type="button" aria-label="Close idea catcher">×</button>
+      </div>
+      <div class="idea-add">
+        <input id="catch-input" type="text" maxlength="60" placeholder="what just crossed your mind?" aria-label="New idea" autocomplete="off" />
+        <button id="catch-add" class="secondary-btn" type="button">catch</button>
+      </div>
+      <div class="idea-list" id="caught-list" aria-label="Caught ideas"></div>
+      <button id="caught-clear" class="primary-btn compact idea-reset" type="button">clear done</button>
     </div>
   </div>
 
@@ -1991,6 +2314,11 @@ body.is-hidden .particle {
       <div class="goal-progress" id="goal-progress"></div>
       <span class="group-label" id="log-label" hidden>today's moments</span>
       <div class="session-log" id="session-log" aria-label="Completed focus sessions today"></div>
+      <span class="group-label">last 5 weeks</span>
+      <div class="heatmap-wrap">
+        <div class="heatmap" id="history-heatmap" role="img" aria-label="Focus sessions over the last five weeks"></div>
+        <div class="heatmap-legend" aria-hidden="true">less<span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span>more</div>
+      </div>
       <span class="group-label">last 7 days</span>
       <div class="history-chart" id="history-chart" aria-label="Focus minutes over the last 7 days"></div>
     </div>
@@ -2030,7 +2358,7 @@ body.is-hidden .particle {
         <button type="button" data-action="history"><span aria-hidden="true">📈</span>history</button>
         <button type="button" data-action="focus"><span aria-hidden="true">◎</span>focus mode</button>
         <button type="button" data-action="fullscreen"><span aria-hidden="true">⛶</span>fullscreen</button>
-        <button type="button" data-action="help"><span aria-hidden="true">?</span>shortcuts</button>
+        <button type="button" data-action="help"><span aria-hidden="true">?</span>shortcuts<span class="sr-only" id="help-new" hidden>new</span></button>
       </div>
     </div>
   </div>
@@ -2067,6 +2395,8 @@ body.is-hidden .particle {
           <div class="row"><span class="label">h<span class="sub">open history</span></span></div>
           <div class="row"><span class="label">p<span class="sub">open prayer times</span></span></div>
           <div class="row"><span class="label">b<span class="sub">another break idea</span></span></div>
+          <div class="row"><span class="label">i<span class="sub">catch an idea</span></span></div>
+          <div class="row"><span class="label">+ / -<span class="sub">add or trim 5 minutes</span></span></div>
           <div class="row"><span class="label">1 2 3<span class="sub">focus · short · long break</span></span></div>
           <div class="row"><span class="label">t<span class="sub">jump to your task</span></span></div>
           <div class="row"><span class="label">? (shift + /)<span class="sub">show this help</span></span></div>
@@ -2076,18 +2406,18 @@ body.is-hidden .particle {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div class="hero-copy"><strong>sakeenah · سكينة</strong><span>prayer times · break rituals · calmer settings</span></div>
-          <span class="version-pill">v1.4</span>
+          <div class="hero-copy"><strong>little worlds</strong><span>new scenes · caught ideas · softer edges</span></div>
+          <span class="version-pill">v1.5</span>
         </div>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕌</span><div>prayer times<em>online when connected, offline otherwise</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌙</span><div>next prayer countdown<em>12-hour clock beside your daily stats</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏸️</span><div>pause at prayer<em>the timer stops at the adhan, opt-in</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📍</span><div>city picks a method<em>then tune any prayer to your mosque</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">☕</span><div>break ideas<em>24 activities, tag &amp; edit them</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🗂️</span><div>settings tabs<em>rhythm, sound, breaks, prayer, data</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕯️</span><div>mihrab niche<em>a new scene for quiet evenings</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>little polish<em>honest minutes, DST, focus &amp; version pill fixes</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌍</span><div>18 new scenes<em>six families, thirty-nine little worlds</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>scene families<em>home, nature, water, night, city, quiet</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">💡</span><div>idea catcher<em>catch it now, read it on the break</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏱️</span><div>tap the timer<em>start &amp; pause without hunting for buttons</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">➕</span><div>five more minutes<em>stretch or trim any session</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🔊</span><div>chime volume<em>your ending sound, your level</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📊</span><div>five-week heatmap<em>your rhythm at a glance</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🧹</span><div>little fixes<em>task count, break fallback, prayer accuracy, tabs</em></div></div>
         </div>
       </div>
     </div>
@@ -2157,12 +2487,15 @@ const CLIP = {
   awning: "polygon(0 0, 100% 0, 92% 100%, 8% 100%)",
   dune: "polygon(0 62%, 28% 26%, 58% 58%, 82% 32%, 100% 58%, 100% 100%, 0 100%)",
   kelp: "polygon(42% 100%, 58% 100%, 66% 62%, 52% 30%, 64% 0, 36% 0, 48% 30%, 34% 62%)",
-  arch: "polygon(50% 0, 66% 2%, 82% 10%, 93% 24%, 98% 42%, 100% 60%, 100% 100%, 0 100%, 0 60%, 2% 42%, 7% 24%, 18% 10%, 34% 2%)"
+  arch: "polygon(50% 0, 66% 2%, 82% 10%, 93% 24%, 98% 42%, 100% 60%, 100% 100%, 0 100%, 0 60%, 2% 42%, 7% 24%, 18% 10%, 34% 2%)",
+  leaf: "polygon(0 50%, 52% 0, 100% 42%, 48% 100%)",
+  grass: "polygon(44% 100%, 56% 100%, 62% 55%, 50% 28%, 58% 0, 42% 0, 50% 28%, 38% 55%)",
+  tower: "polygon(38% 0, 62% 0, 72% 100%, 28% 100%)"
 };
 
 const SCENES = [
   {
-    id: "midnight-mint", name: "mint room", swatch: "#86e6bd", ambience: "wind",
+    id: "midnight-mint", category: "home", name: "mint room", swatch: "#86e6bd", ambience: "wind",
     preview: "linear-gradient(135deg, #081415, #1a4a46 60%, #86e6bd)", hint: "cool and quiet", halo: .22,
     layers: {
       far: [
@@ -2175,7 +2508,7 @@ const SCENES = [
     }
   },
   {
-    id: "honey-lamp", name: "honey nook", swatch: "#ffc879", ambience: "fire",
+    id: "honey-lamp", category: "home", name: "honey nook", swatch: "#ffc879", ambience: "fire",
     preview: "linear-gradient(135deg, #24170f, #7a4b21 60%, #ffc879)", hint: "warm and golden", halo: .12,
     layers: {
       far: [P("dots", 0, 0, "100%", "100%", DOTS.motes)],
@@ -2194,7 +2527,7 @@ const SCENES = [
     }
   },
   {
-    id: "rainy-window", name: "rain window", swatch: "#9ed8f5", ambience: "rain",
+    id: "rainy-window", category: "water", name: "rain window", swatch: "#9ed8f5", ambience: "rain",
     preview: "linear-gradient(135deg, #0d1927, #2c5577 60%, #9ed8f5)", hint: "soft blue rain", halo: 0,
     layers: {
       far: [
@@ -2211,7 +2544,7 @@ const SCENES = [
     }
   },
   {
-    id: "cocoa-evening", name: "cocoa corner", swatch: "#e6b48d", ambience: "fire",
+    id: "cocoa-evening", category: "home", name: "cocoa corner", swatch: "#e6b48d", ambience: "fire",
     preview: "linear-gradient(135deg, #17100d, #4a3025 60%, #e6b48d)", hint: "slow and cozy", halo: .1,
     layers: {
       far: [
@@ -2229,7 +2562,7 @@ const SCENES = [
     }
   },
   {
-    id: "matcha-cloud", name: "matcha garden", swatch: "#4e9a70", ambience: "wind",
+    id: "matcha-cloud", category: "nature", name: "matcha garden", swatch: "#4e9a70", ambience: "wind",
     preview: "linear-gradient(135deg, #eaf1e3, #a9cca7 60%, #4e9a70)", hint: "fresh and light", halo: .1, light: true,
     layers: {
       far: [
@@ -2248,7 +2581,7 @@ const SCENES = [
     }
   },
   {
-    id: "rose-steam", name: "rose bath", swatch: "#c76f84", ambience: "rain",
+    id: "rose-steam", category: "water", name: "rose bath", swatch: "#c76f84", ambience: "rain",
     preview: "linear-gradient(135deg, #f5e7e6, #dca8b3 60%, #c76f84)", hint: "soft and rosy", halo: .1, light: true,
     layers: {
       far: [
@@ -2267,7 +2600,7 @@ const SCENES = [
     }
   },
   {
-    id: "cairo-dusk", name: "desert camp", swatch: "#efc979", ambience: "fire",
+    id: "cairo-dusk", category: "night", name: "desert camp", swatch: "#efc979", ambience: "fire",
     preview: "linear-gradient(135deg, #0a1e22, #1c5550 55%, #efc979)", hint: "golden night", halo: .2,
     layers: {
       far: [
@@ -2290,7 +2623,7 @@ const SCENES = [
     }
   },
   {
-    id: "lavender-haze", name: "lavender field", swatch: "#8569c4", ambience: "wind",
+    id: "lavender-haze", category: "nature", name: "lavender field", swatch: "#8569c4", ambience: "wind",
     preview: "linear-gradient(135deg, #e9e5f5, #ada2d5 60%, #8569c4)", hint: "dreamy and calm", halo: .1, light: true,
     layers: {
       far: [
@@ -2309,7 +2642,7 @@ const SCENES = [
     }
   },
   {
-    id: "ocean-cabin", name: "ocean cabin", swatch: "#6fd4d0", ambience: "waves",
+    id: "ocean-cabin", category: "water", name: "ocean cabin", swatch: "#6fd4d0", ambience: "waves",
     preview: "linear-gradient(135deg, #061a2b, #0d3c50 55%, #6fd4d0)", hint: "slow ripples at night", halo: .2,
     layers: {
       far: [
@@ -2330,7 +2663,7 @@ const SCENES = [
     }
   },
   {
-    id: "peach-terrace", name: "peach terrace", swatch: "#e39170", ambience: "wind",
+    id: "peach-terrace", category: "home", name: "peach terrace", swatch: "#e39170", ambience: "wind",
     preview: "linear-gradient(135deg, #f8ede3, #f3cfb8 55%, #e39170)", hint: "warm sun on the wall", halo: .3, light: true,
     layers: {
       far: [
@@ -2350,7 +2683,7 @@ const SCENES = [
     }
   },
   {
-    id: "snow-lodge", name: "snow lodge", swatch: "#6ba6cc", ambience: "wind",
+    id: "snow-lodge", category: "nature", name: "snow lodge", swatch: "#6ba6cc", ambience: "wind",
     preview: "linear-gradient(135deg, #d9e9f2, #b9d4e6 55%, #6ba6cc)", hint: "soft snow, warm window", halo: .1, light: true,
     layers: {
       far: [
@@ -2373,7 +2706,7 @@ const SCENES = [
     }
   },
   {
-    id: "forest-nook", name: "forest nook", swatch: "#9bd67f", ambience: "wind",
+    id: "forest-nook", category: "nature", name: "forest nook", swatch: "#9bd67f", ambience: "wind",
     preview: "linear-gradient(135deg, #0b1a13, #173c29 55%, #9bd67f)", hint: "fireflies in the dark", halo: .08,
     layers: {
       far: [
@@ -2396,7 +2729,7 @@ const SCENES = [
     }
   },
   {
-    id: "neon-alley", name: "neon alley", swatch: "#e58fd6", ambience: "rain",
+    id: "neon-alley", category: "city", name: "neon alley", swatch: "#e58fd6", ambience: "rain",
     preview: "linear-gradient(135deg, #120b1e, #2a1240 55%, #e58fd6)", hint: "pink and blue after dark", halo: .08,
     layers: {
       far: [
@@ -2419,7 +2752,7 @@ const SCENES = [
     }
   },
   {
-    id: "sunlit-attic", name: "sunlit attic", swatch: "#d9a441", ambience: "fire",
+    id: "sunlit-attic", category: "home", name: "sunlit attic", swatch: "#d9a441", ambience: "fire",
     preview: "linear-gradient(135deg, #fbf3d9, #f6dfa4 55%, #d9a441)", hint: "dust in a sunbeam", halo: .14, light: true,
     layers: {
       far: [P("dots", 0, 0, "100%", "100%", DOTS.attic)],
@@ -2436,7 +2769,7 @@ const SCENES = [
   },
 
   {
-    id: "aurora-glade", name: "aurora glade", swatch: "#8ce8c8", ambience: "wind",
+    id: "aurora-glade", category: "night", name: "aurora glade", swatch: "#8ce8c8", ambience: "wind",
     preview: "linear-gradient(135deg, #07121f, #123044 55%, #8ce8c8)", hint: "ribbons over the pines", halo: .24,
     layers: {
       far: [
@@ -2461,7 +2794,7 @@ const SCENES = [
     }
   },
   {
-    id: "night-train", name: "night train", swatch: "#f4c07a", ambience: "wind",
+    id: "night-train", category: "city", name: "night train", swatch: "#f4c07a", ambience: "wind",
     preview: "linear-gradient(135deg, #0a1420, #1b2c44 55%, #f4c07a)", hint: "window seat, passing lights", halo: .18,
     layers: {
       far: [
@@ -2484,7 +2817,7 @@ const SCENES = [
     }
   },
   {
-    id: "lantern-market", name: "lantern market", swatch: "#ffb56b", ambience: "fire",
+    id: "lantern-market", category: "city", name: "lantern market", swatch: "#ffb56b", ambience: "fire",
     preview: "linear-gradient(135deg, #1a0d12, #3d1a22 55%, #ffb56b)", hint: "paper lanterns after dark", halo: .22,
     layers: {
       far: [
@@ -2512,7 +2845,7 @@ const SCENES = [
     }
   },
   {
-    id: "kelp-reef", name: "kelp reef", swatch: "#7ce0d8", ambience: "waves",
+    id: "kelp-reef", category: "water", name: "kelp reef", swatch: "#7ce0d8", ambience: "waves",
     preview: "linear-gradient(135deg, #041c26, #0b4350 55%, #7ce0d8)", hint: "slow underwater light", halo: .18,
     layers: {
       far: [
@@ -2534,7 +2867,7 @@ const SCENES = [
     }
   },
   {
-    id: "autumn-park", name: "autumn park", swatch: "#c77b45", ambience: "wind",
+    id: "autumn-park", category: "nature", name: "autumn park", swatch: "#c77b45", ambience: "wind",
     preview: "linear-gradient(135deg, #f8eedf, #eccfa8 55%, #c77b45)", hint: "leaves on a quiet path", halo: .24, light: true,
     layers: {
       far: [
@@ -2557,7 +2890,7 @@ const SCENES = [
     }
   },
   {
-    id: "zen-koi", name: "koi pond", swatch: "#5d9c83", ambience: "waves",
+    id: "zen-koi", category: "water", name: "koi pond", swatch: "#5d9c83", ambience: "waves",
     preview: "linear-gradient(135deg, #eef2e8, #d5e5d8 55%, #5d9c83)", hint: "ripples and still stones", halo: .1, light: true,
     layers: {
       far: [
@@ -2581,7 +2914,7 @@ const SCENES = [
     }
   },
   {
-    id: "mihrab-niche", name: "mihrab niche", swatch: "#e8c578", ambience: "wind",
+    id: "mihrab-niche", category: "quiet", name: "mihrab niche", swatch: "#e8c578", ambience: "wind",
     preview: "linear-gradient(135deg, #0a1220, #1f3049 55%, #e8c578)", hint: "a quiet place to pray", halo: .18,
     layers: {
       far: [
@@ -2602,8 +2935,502 @@ const SCENES = [
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "50%", c1: "rgba(255,225,160,.7)" })]
     }
+  },
+  {
+    id: "book-nook", category: "home", name: "book nook", swatch: "#e8b06a", ambience: "fire",
+    preview: "linear-gradient(135deg, #0d1a14, #2c4a36 60%, #e8b06a)", hint: "one more chapter", halo: .12,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.motes),
+        P("patch", "58%", "18%", "34%", "40%", { c1: "rgba(232,176,106,.18)", blur: "26px" })
+      ],
+      mid: [
+        P("flat", "66%", "26%", "0.5%", "44%", { c1: "rgba(40,30,18,.7)" }),
+        P("shape", "59%", "22%", "16%", "9%", { c1: "#c99a5c", c2: "#7a5530", clip: CLIP.shade }),
+        P("orb", "65.7%", "30%", "4%", null, { c1: "#ffe9c0", c2: "#e8a95a", glow: "44px" }),
+        P("flat", "8%", "58%", "44%", "1.4%", { c1: "rgba(200,160,100,.28)" }),
+        P("flat", "8%", "70%", "44%", "1.4%", { c1: "rgba(200,160,100,.22)" }),
+        P("flat", "11%", "52%", "2.6%", "6%", { c1: "#7a4a3a" }),
+        P("flat", "14%", "53%", "2.2%", "5%", { c1: "#4a6a52" }),
+        P("flat", "17%", "52.5%", "3%", "5.5%", { c1: "#a87a4a" }),
+        P("flat", "21%", "64%", "2.4%", "6%", { c1: "#5a7a62" }),
+        P("flat", "24%", "65%", "3.2%", "5%", { c1: "#8a5a3a" }),
+        P("shape", "10%", "74%", "38%", "18%", { c1: "#3a2a20", c2: "#241812", round: true, radius: "44% 44% 18% 18% / 60% 60% 16% 16%" })
+      ],
+      near: [
+        P("shape", 0, "88%", "100%", "12%", { c1: "rgba(20,12,8,.5)", c2: "rgba(10,6,4,.8)" }),
+        P("flat", "56%", "88%", "12%", "3%", { c1: "#5a3a28", round: true, radius: "3px" }),
+        P("flat", "57.5%", "84.6%", "9%", "3%", { c1: "#7a5038", round: true, radius: "3px" }),
+        P("flat", "68%", "86%", "5%", "3.6%", { c1: "#e8dcc8", round: true, radius: "0 0 40% 40%" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "30%", c1: "rgba(255,220,160,.7)" })]
+    }
+  },
+  {
+    id: "kitchen-morning", category: "home", name: "kitchen morning", swatch: "#e0a93f", ambience: "wind",
+    preview: "linear-gradient(135deg, #fbf3e2, #f2cf8a 60%, #e0a93f)", hint: "the kettle is on", halo: .18, light: true,
+    layers: {
+      far: [
+        P("orb", "72%", "8%", "16%", null, { c1: "#fff8e0", c2: "#f2cf8a", glow: "70px" }),
+        P("patch", "18%", "20%", "30%", "22%", { c1: "rgba(255,255,255,.45)", blur: "22px" })
+      ],
+      mid: [
+        P("frame", "58%", "10%", "30%", "34%", { frame: "7px", c1: "rgba(150,110,50,.35)", c2: "rgba(255,248,220,.85)", c3: "rgba(240,210,150,.5)" }),
+        P("cross", "58%", "10%", "30%", "34%", { bar: "2px", c1: "rgba(150,110,50,.35)" }),
+        P("beam", "52%", "16%", "34%", "58%", { c1: "rgba(255,230,160,.28)", clip: "polygon(46% 0, 66% 0, 100% 100%, 0 100%)", blur: "8px" }),
+        P("flat", 0, "70%", "100%", "3%", { c1: "rgba(150,110,50,.22)" }),
+        P("shape", "22%", "59%", "14%", "14%", { c1: "#e8dcc0", c2: "#b8a888", round: true, radius: "40% 40% 30% 30% / 60% 60% 20% 20%" }),
+        P("flat", "18%", "61%", "3%", "2%", { c1: "#b8a888", round: true, radius: "50%" }),
+        P("flat", "24%", "63%", "8%", "0.8%", { c1: "rgba(255,255,255,.5)" })
+      ],
+      near: [
+        P("shape", 0, "73%", "100%", "27%", { c1: "#d8c8a0", c2: "#b8a478" }),
+        P("flat", "10%", "76%", "22%", "4%", { c1: "rgba(120,90,40,.12)", round: true, radius: "50%" }),
+        P("bloom", "8%", "10%", "8%", null, { c1: "#a8c49a", petal: "rgba(150,190,130,.8)", o: ".85" }),
+        P("flat", "11.5%", "8%", "0.4%", "6%", { c1: "rgba(90,120,70,.4)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "22%", w: "14%", y: "54%" })]
+    }
+  },
+  {
+    id: "hearthside", category: "home", name: "hearthside", swatch: "#ff9a5c", ambience: "fire",
+    preview: "linear-gradient(135deg, #140f0c, #4a2a1a 60%, #ff9a5c)", hint: "just watch the fire", halo: .1,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.motes),
+        P("patch", "28%", "42%", "44%", "40%", { c1: "rgba(255,150,80,.18)", blur: "34px" })
+      ],
+      mid: [
+        P("shape", "26%", "38%", "48%", "50%", { c1: "rgba(70,55,45,.85)", c2: "rgba(40,30,24,.9)", clip: "polygon(0 18%, 12% 0, 88% 0, 100% 18%, 100% 100%, 0 100%)" }),
+        P("shape", "33%", "50%", "34%", "38%", { c1: "rgba(20,12,8,.9)", c2: "rgba(10,6,4,.95)", round: true, radius: "40% 40% 6% 6% / 30% 30% 6% 6%" }),
+        P("patch", "40%", "62%", "20%", "22%", { c1: "rgba(255,170,90,.4)", blur: "20px" }),
+        P("orb", "44%", "78%", "10%", null, { c1: "rgba(255,220,150,.95)", c2: "rgba(255,140,60,.5)", glow: "46px" }),
+        P("shape", "42%", "70%", "4%", "18%", { c1: "rgba(255,150,70,.7)", c2: "rgba(255,90,40,.2)", clip: "polygon(50% 0, 72% 40%, 60% 100%, 40% 100%, 28% 40%)" }),
+        P("shape", "50%", "72%", "3.4%", "15%", { c1: "rgba(255,180,90,.6)", c2: "rgba(255,110,50,.2)", clip: "polygon(50% 0, 70% 45%, 60% 100%, 40% 100%, 30% 45%)" }),
+        P("flat", "24%", "36%", "52%", "1.6%", { c1: "rgba(120,90,65,.6)" }),
+        P("flat", "30%", "31%", "3%", "5%", { c1: "rgba(180,150,110,.5)", round: true, radius: "2px" }),
+        P("flat", "62%", "32%", "4%", "4%", { c1: "rgba(160,130,100,.5)", round: true, radius: "50%" })
+      ],
+      near: [
+        P("shape", 0, "86%", "100%", "14%", { c1: "rgba(40,24,16,.6)", c2: "rgba(20,12,8,.85)" }),
+        P("flat", "10%", "78%", "22%", "7%", { c1: "rgba(90,40,30,.5)", round: true, radius: "50%" }),
+        P("flat", "66%", "88%", "8%", "4%", { c1: "#c8b8a0", round: true, radius: "0 0 40% 40%" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "embers", x: "42%", w: "14%", y: "72%", c1: "#ffb56b" })]
+    }
+  },
+  {
+    id: "bamboo-grove", category: "nature", name: "bamboo grove", swatch: "#9fd68a", ambience: "wind",
+    preview: "linear-gradient(135deg, #0b1a10, #2c5a30 60%, #9fd68a)", hint: "green and tall", halo: .14,
+    layers: {
+      far: [
+        P("beam", "14%", 0, "20%", "100%", { c1: "rgba(220,240,170,.16)", clip: "polygon(30% 0, 62% 0, 100% 100%, 0 100%)", blur: "16px" }),
+        P("beam", "60%", 0, "24%", "100%", { c1: "rgba(220,240,170,.12)", clip: "polygon(36% 0, 66% 0, 100% 100%, 0 100%)", blur: "20px" }),
+        P("patch", "10%", "30%", "60%", "40%", { c1: "rgba(170,220,150,.1)", blur: "34px" })
+      ],
+      mid: [
+        P("flat", "8%", 0, "1.2%", "100%", { c1: "rgba(50,110,60,.55)" }),
+        P("flat", "16%", 0, "2%", "100%", { c1: "rgba(60,130,70,.5)" }),
+        P("flat", "30%", 0, "1.4%", "100%", { c1: "rgba(40,100,50,.5)" }),
+        P("flat", "46%", 0, "2.4%", "100%", { c1: "rgba(70,140,80,.45)" }),
+        P("flat", "62%", 0, "1.2%", "100%", { c1: "rgba(45,105,55,.5)" }),
+        P("flat", "76%", 0, "2.2%", "100%", { c1: "rgba(60,130,70,.48)" }),
+        P("flat", "90%", 0, "1.6%", "100%", { c1: "rgba(40,95,50,.55)" })
+      ],
+      near: [
+        P("flat", 0, 0, "3.4%", "100%", { c1: "rgba(14,40,18,.85)" }),
+        P("flat", "94%", 0, "4%", "100%", { c1: "rgba(14,40,18,.85)" }),
+        P("flat", "4%", "36%", "8%", "2.4%", { c1: "rgba(70,140,80,.5)", clip: CLIP.leaf }),
+        P("flat", "86%", "52%", "7%", "2.2%", { c1: "rgba(60,130,70,.45)", clip: CLIP.leaf }),
+        P("shape", 0, "90%", "100%", "10%", { c1: "rgba(10,30,14,.4)", c2: "rgba(6,20,10,.7)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "leaves", c1: "rgba(140,200,110,.8)" })]
+    }
+  },
+  {
+    id: "mushroom-hollow", category: "nature", name: "mushroom hollow", swatch: "#d97b6c", ambience: "wind",
+    preview: "linear-gradient(135deg, #0a1610, #2c3a22 60%, #d97b6c)", hint: "something tiny down here", halo: .1,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.fireflies),
+        P("patch", "30%", "44%", "44%", "34%", { c1: "rgba(200,230,150,.1)", blur: "40px" })
+      ],
+      mid: [
+        P("shape", "6%", "70%", "60%", "16%", { c1: "#2a2218", c2: "#17120c", round: true, radius: "40% 50% 30% 30% / 60% 60% 20% 20%" }),
+        P("shape", "18%", "56%", "4%", "8%", { c1: "#e8dcc0", c2: "#c8b898", round: true, radius: "30% 30% 10% 10%" }),
+        P("shape", "14%", "52%", "12%", "5%", { c1: "#d97b6c", c2: "#a85a4c", round: true, radius: "50% 50% 12% 12%" }),
+        P("shape", "42%", "62%", "3%", "6%", { c1: "#e8dcc0", c2: "#c8b898", round: true, radius: "30% 30% 10% 10%" }),
+        P("shape", "39%", "59%", "9%", "4%", { c1: "#c86a5c", c2: "#8a4a3e", round: true, radius: "50% 50% 12% 12%" }),
+        P("shape", "60%", "68%", "2.4%", "4.6%", { c1: "#e8dcc0", c2: "#c8b898", round: true, radius: "30% 30% 10% 10%" }),
+        P("shape", "57.5%", "65.5%", "7.4%", "3.4%", { c1: "#d97b6c", c2: "#a85a4c", round: true, radius: "50% 50% 12% 12%" })
+      ],
+      near: [
+        P("shape", 0, "82%", "100%", "18%", { c1: "rgba(24,34,20,.6)", c2: "rgba(10,18,10,.85)" }),
+        P("shape", "70%", "74%", "30%", "22%", { c1: "rgba(30,44,24,.55)", c2: "rgba(14,24,12,.8)", round: true, radius: "60% 40% 0 0 / 80% 60% 0 0" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "fireflies", y: "50%", c1: "#d9f2b0" })]
+    }
+  },
+  {
+    id: "cherry-courtyard", category: "nature", name: "cherry courtyard", swatch: "#e8a0b4", ambience: "wind",
+    preview: "linear-gradient(135deg, #fbf1ee, #f0c8d0 60%, #e8a0b4)", hint: "petal season", halo: .2, light: true,
+    layers: {
+      far: [
+        P("orb", "76%", "10%", "18%", null, { c1: "#fff6e8", c2: "#f0c8d0", glow: "70px" }),
+        P("patch", "12%", "18%", "30%", "20%", { c1: "rgba(255,255,255,.5)", blur: "24px" })
+      ],
+      mid: [
+        P("shape", "18%", "46%", "4%", "42%", { c1: "#6b4a3a", c2: "#4a3026" }),
+        P("flat", "12%", "42%", "22%", "2%", { c1: "rgba(90,60,45,.55)" }),
+        P("flat", "22%", "34%", "18%", "1.6%", { c1: "rgba(90,60,45,.45)" }),
+        P("bloom", "4%", "22%", "20%", null, { c1: "#d888a0", petal: "rgba(255,220,230,.92)", o: ".9" }),
+        P("bloom", "18%", "14%", "16%", null, { c1: "#e8a0b4", petal: "rgba(255,230,238,.9)", o: ".85" }),
+        P("bloom", "28%", "24%", "12%", null, { c1: "#d888a0", petal: "rgba(255,215,228,.85)", o: ".8" }),
+        P("shape", "30%", "78%", "40%", "22%", { c1: "rgba(200,190,175,.5)", c2: "rgba(170,160,145,.35)", round: true, radius: "60% 40% 0 0 / 40% 30% 0 0" })
+      ],
+      near: [
+        P("flat", "8%", "58%", "1%", "30%", { c1: "rgba(80,55,40,.5)" }),
+        P("flat", "8%", "56%", "8%", "1%", { c1: "rgba(80,55,40,.5)" }),
+        P("orb", "14%", "55%", "2.4%", null, { c1: "rgba(255,236,190,.9)", c2: "rgba(240,180,120,.3)", glow: "20px" }),
+        P("shape", 0, "88%", "100%", "12%", { c1: "rgba(190,150,150,.14)", c2: "rgba(160,120,120,.3)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "petals", c1: "rgba(255,205,220,.9)" })]
+    }
+  },
+  {
+    id: "lighthouse-cove", category: "water", name: "lighthouse cove", swatch: "#f4d08a", ambience: "waves",
+    preview: "linear-gradient(135deg, #061820, #0d3540 55%, #f4d08a)", hint: "the light sweeps by", halo: .18,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "58%", { dots: "radial-gradient(circle, rgba(240,250,255,.6) 1px, transparent 1.8px)", dotSize: "150px 150px", dotPos: "24px 30px", twinkle: "9s" }),
+        P("orb", "16%", "10%", "10%", null, { c1: "rgba(240,248,255,.85)", c2: "rgba(160,200,210,.4)", glow: "46px" })
+      ],
+      mid: [
+        P("line", 0, "56%", "100%", "2px", { c1: "rgba(160,230,230,.3)" }),
+        P("water", 0, "57%", "100%", "43%", { c1: "rgba(150,235,235,.08)", gap: "26px" }),
+        P("shape", "70%", "30%", "7%", "28%", { c1: "#12262c", c2: "#0a1a20", clip: CLIP.tower }),
+        P("flat", "69%", "24.8%", "9%", "1.8%", { c1: "#0d2026" }),
+        P("flat", "69.6%", "26.4%", "7.8%", "3.6%", { c1: "rgba(255,236,190,.85)" }),
+        P("orb", "71.8%", "26.8%", "3.4%", null, { c1: "#fff6d8", c2: "#f4c06a", glow: "40px" }),
+        P("sweep", "73.2%", "27.8%", "60%", "7%", { c1: "rgba(255,230,160,.5)" }),
+        P("shape", 0, "66%", "100%", "34%", { c1: "rgba(8,28,36,.35)", c2: "rgba(4,16,22,.7)", clip: CLIP.dune })
+      ],
+      near: [
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(6,20,26,.6)", c2: "rgba(3,10,14,.9)" }),
+        P("shape", "76%", "76%", "24%", "12%", { c1: "rgba(20,34,36,.7)", c2: "rgba(8,16,18,.9)", round: true, radius: "50% 50% 0 0 / 70% 70% 0 0" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "hot-spring", category: "water", name: "hot spring", swatch: "#8fd8c8", ambience: "waves",
+    preview: "linear-gradient(135deg, #0a1a18, #1c4a42 55%, #8fd8c8)", hint: "warm water, cold air", halo: .16,
+    layers: {
+      far: [
+        P("patch", "20%", "40%", "60%", "44%", { c1: "rgba(160,230,210,.12)", blur: "40px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("shape", "12%", "62%", "76%", "24%", { c1: "rgba(120,140,130,.5)", c2: "rgba(60,80,74,.7)", round: true, radius: "50%" }),
+        P("shape", "18%", "66%", "64%", "16%", { c1: "rgba(80,170,160,.5)", c2: "rgba(30,90,90,.7)", round: true, radius: "50%" }),
+        P("water", "20%", "68%", "60%", "12%", { c1: "rgba(190,250,240,.16)", gap: "12px" }),
+        P("shape", "6%", "74%", "12%", "8%", { c1: "#5a6a62", c2: "#3a4842", round: true, radius: "50%" }),
+        P("shape", "82%", "72%", "14%", "10%", { c1: "#5a6a62", c2: "#3a4842", round: true, radius: "50%" }),
+        P("shape", "30%", "84%", "10%", "6%", { c1: "#4a5852", c2: "#2e3a36", round: true, radius: "50%" })
+      ],
+      near: [
+        P("shape", 0, "90%", "100%", "10%", { c1: "rgba(10,22,20,.5)", c2: "rgba(5,12,10,.8)" }),
+        P("shape", "72%", "84%", "28%", "16%", { c1: "rgba(30,46,42,.5)", c2: "rgba(12,22,20,.8)", round: true, radius: "60% 40% 0 0 / 80% 60% 0 0" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "20%", w: "60%", y: "62%" })]
+    }
+  },
+  {
+    id: "rain-pier", category: "water", name: "rain pier", swatch: "#8fb6cc", ambience: "rain",
+    preview: "linear-gradient(135deg, #0a141c, #1c3444 55%, #8fb6cc)", hint: "rain on the boards", halo: .1,
+    layers: {
+      far: [
+        P("dots", 0, "40%", "100%", "60%", { dots: "radial-gradient(circle, rgba(200,230,250,.4) 1px, transparent 1.8px)", dotSize: "120px 120px", dotPos: "30px 20px", twinkle: "8s" }),
+        P("patch", "40%", "46%", "40%", "20%", { c1: "rgba(180,210,230,.12)", blur: "26px" })
+      ],
+      mid: [
+        P("line", 0, "52%", "100%", "2px", { c1: "rgba(170,210,230,.28)" }),
+        P("water", 0, "54%", "100%", "46%", { c1: "rgba(160,210,230,.07)", gap: "22px" }),
+        P("shape", 0, "56%", "100%", "44%", { c1: "rgba(10,30,40,.3)", c2: "rgba(5,20,28,.6)" }),
+        P("flat", "20%", "66%", "60%", "4%", { c1: "rgba(110,90,70,.8)" }),
+        P("flat", "22%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.8)" }),
+        P("flat", "47%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.8)" }),
+        P("flat", "72%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.8)" }),
+        P("flat", "76%", "44%", "1%", "26%", { c1: "rgba(60,70,75,.9)" }),
+        P("orb", "74.6%", "40%", "3.8%", null, { c1: "rgba(255,230,170,.95)", c2: "rgba(240,170,90,.4)", glow: "36px" })
+      ],
+      near: [
+        P("rows", 0, "80%", "100%", "20%", { c1: "rgba(60,50,40,.35)", gap: "14px" }),
+        P("shape", 0, "92%", "100%", "8%", { c1: "rgba(10,16,20,.6)", c2: "rgba(5,8,10,.9)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "rain" })]
+    }
+  },
+  {
+    id: "meteor-night", category: "night", name: "meteor night", swatch: "#b9c6ff", ambience: "wind",
+    preview: "linear-gradient(135deg, #0a0d1e, #28305a 55%, #b9c6ff)", hint: "make a wish", halo: .2,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("patch", "60%", "10%", "34%", "26%", { c1: "rgba(140,150,255,.1)", blur: "30px" })
+      ],
+      mid: [
+        P("shape", 0, "70%", "100%", "30%", { c1: "rgba(16,24,48,.5)", c2: "rgba(6,10,24,.85)", clip: CLIP.hills }),
+        P("meteor", "60%", "18%", "16%", "2px", { c1: "rgba(220,230,255,.9)", dur: "9s", delay: "-2s" }),
+        P("meteor", "30%", "8%", "12%", "1.6px", { c1: "rgba(200,215,255,.8)", dur: "12s", delay: "-6s" }),
+        P("meteor", "76%", "32%", "10%", "1.4px", { c1: "rgba(255,240,200,.8)", dur: "14s", delay: "-10s" })
+      ],
+      near: [
+        P("flat", 0, "86%", "100%", "14%", { c1: "rgba(5,9,18,.85)" }),
+        P("kelp", "4%", "74%", "5%", "26%", { c1: "rgba(10,18,30,.9)", c2: "rgba(14,24,40,.8)", clip: CLIP.grass, dur: "7s" }),
+        P("kelp", "10%", "78%", "3.6%", "22%", { c1: "rgba(10,18,30,.85)", c2: "rgba(14,24,40,.7)", clip: CLIP.grass, dur: "9s", delay: "-3s" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "60%", c1: "rgba(200,210,255,.6)" })]
+    }
+  },
+  {
+    id: "moonrise-field", category: "night", name: "moonrise field", swatch: "#f0dfa8", ambience: "wind",
+    preview: "linear-gradient(135deg, #0c1424, #33405e 55%, #f0dfa8)", hint: "the moon is up", halo: .26,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("orb", "22%", "26%", "26%", null, { c1: "#fff6d8", c2: "#e8d8a0", glow: "100px" }),
+        P("patch", "8%", "40%", "52%", "30%", { c1: "rgba(240,225,170,.14)", blur: "36px" })
+      ],
+      mid: [
+        P("shape", 0, "62%", "100%", "38%", { c1: "rgba(30,40,60,.4)", c2: "rgba(10,16,30,.8)", clip: CLIP.hills }),
+        P("flat", 0, "64%", "100%", "36%", { c1: "rgba(14,22,38,.35)" })
+      ],
+      near: [
+        P("kelp", "6%", "66%", "6%", "34%", { c1: "rgba(8,14,24,.9)", c2: "rgba(12,20,34,.8)", clip: CLIP.grass, dur: "8s" }),
+        P("kelp", "14%", "72%", "4%", "28%", { c1: "rgba(8,14,24,.85)", c2: "rgba(12,20,34,.7)", clip: CLIP.grass, dur: "10s", delay: "-4s" }),
+        P("kelp", "80%", "68%", "5%", "32%", { c1: "rgba(8,14,24,.9)", c2: "rgba(12,20,34,.8)", clip: CLIP.grass, dur: "9s", delay: "-2s" }),
+        P("shape", 0, "88%", "100%", "12%", { c1: "rgba(6,10,18,.6)", c2: "rgba(3,6,12,.9)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "50%", c1: "rgba(240,225,170,.55)" })]
+    }
+  },
+  {
+    id: "sleepy-village", category: "night", name: "sleepy village", swatch: "#f4c07a", ambience: "wind",
+    preview: "linear-gradient(135deg, #0a1220, #22344c 55%, #f4c07a)", hint: "everyone's asleep", halo: .16,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "70%", DOTS.stars),
+        P("orb", "80%", "12%", "10%", null, { c1: "#f0f6ff", c2: "rgba(180,200,230,.4)", glow: "50px" })
+      ],
+      mid: [
+        P("shape", 0, "54%", "100%", "46%", { c1: "rgba(16,28,44,.5)", c2: "rgba(8,14,26,.85)", clip: CLIP.hills }),
+        P("shape", "10%", "60%", "14%", "16%", { c1: "#0e1a2a", c2: "#0a1220", clip: CLIP.cabin }),
+        P("orb", "16%", "66%", "2.6%", null, { c1: "rgba(255,210,130,.95)", c2: "rgba(240,170,80,.4)", glow: "18px" }),
+        P("shape", "28%", "64%", "10%", "12%", { c1: "#0d1828", c2: "#0a1220", clip: CLIP.cabin }),
+        P("orb", "32.6%", "68%", "2%", null, { c1: "rgba(255,210,130,.9)", c2: "rgba(240,170,80,.35)", glow: "14px" }),
+        P("shape", "52%", "58%", "16%", "18%", { c1: "#0e1a2a", c2: "#0a1220", clip: CLIP.cabin }),
+        P("orb", "59%", "64%", "3%", null, { c1: "rgba(255,210,130,.95)", c2: "rgba(240,170,80,.4)", glow: "20px" }),
+        P("shape", "74%", "63%", "11%", "13%", { c1: "#0d1828", c2: "#0a1220", clip: CLIP.cabin }),
+        P("orb", "78.6%", "67%", "2.2%", null, { c1: "rgba(255,210,130,.9)", c2: "rgba(240,170,80,.35)", glow: "16px" })
+      ],
+      near: [
+        P("shape", 0, "78%", "100%", "22%", { c1: "rgba(6,10,18,.6)", c2: "rgba(3,5,10,.9)" }),
+        P("shape", "90%", "64%", "10%", "30%", { c1: "#060c14", c2: "#0a1420", clip: CLIP.pine }),
+        P("shape", "2%", "70%", "8%", "24%", { c1: "#060c14", c2: "#0a1420", clip: CLIP.pine })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "60%", c1: "rgba(240,220,180,.4)" })]
+    }
+  },
+  {
+    id: "rooftop-dusk", category: "city", name: "rooftop dusk", swatch: "#f2a07a", ambience: "wind",
+    preview: "linear-gradient(135deg, #2a1630, #7a3a4e 55%, #f2a07a)", hint: "the city hums below", halo: .3,
+    layers: {
+      far: [
+        P("orb", "30%", "44%", "20%", null, { c1: "#ffe8c0", c2: "#f2a07a", glow: "90px" }),
+        P("patch", "10%", "40%", "50%", "26%", { c1: "rgba(255,190,150,.18)", blur: "34px" }),
+        P("dots", 0, 0, "100%", "60%", DOTS.bokeh)
+      ],
+      mid: [
+        P("flat", "4%", "58%", "10%", "26%", { c1: "rgba(20,12,28,.8)" }),
+        P("flat", "16%", "66%", "8%", "18%", { c1: "rgba(24,14,32,.8)" }),
+        P("flat", "26%", "60%", "6%", "24%", { c1: "rgba(20,12,28,.85)" }),
+        P("flat", "34%", "70%", "12%", "14%", { c1: "rgba(26,16,34,.8)" }),
+        P("flat", "48%", "62%", "7%", "22%", { c1: "rgba(20,12,28,.85)" }),
+        P("flat", "57%", "68%", "10%", "16%", { c1: "rgba(24,14,32,.8)" }),
+        P("flat", "70%", "56%", "8%", "28%", { c1: "rgba(20,12,28,.85)" }),
+        P("flat", "80%", "66%", "14%", "18%", { c1: "rgba(26,16,34,.8)" }),
+        P("orb", "52%", "68%", "1.4%", null, { c1: "rgba(255,220,160,.9)", c2: "rgba(240,170,90,.4)", glow: "10px" }),
+        P("orb", "74%", "62%", "1.2%", null, { c1: "rgba(255,220,160,.85)", c2: "rgba(240,170,90,.35)", glow: "8px" }),
+        P("flat", "8%", "52%", "0.4%", "8%", { c1: "rgba(20,12,28,.9)" }),
+        P("flat", "72%", "44%", "0.4%", "12%", { c1: "rgba(20,12,28,.9)" })
+      ],
+      near: [
+        P("flat", 0, "82%", "100%", "18%", { c1: "rgba(14,8,20,.85)" }),
+        P("line", 0, "82%", "100%", "2px", { c1: "rgba(242,160,122,.35)" }),
+        P("flat", "6%", "78%", "10%", "4%", { c1: "rgba(30,18,36,.8)", round: true, radius: "4px 4px 0 0" }),
+        P("flat", "86%", "76%", "1%", "6%", { c1: "rgba(30,18,36,.9)" }),
+        P("orb", "85.6%", "73%", "1.6%", null, { c1: "rgba(255,220,160,.8)", c2: "rgba(240,170,90,.3)", glow: "10px" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "subway-platform", category: "city", name: "subway platform", swatch: "#7fd4d8", ambience: "wind",
+    preview: "linear-gradient(135deg, #0a1618, #1c4a4e 55%, #7fd4d8)", hint: "the last train", halo: .12,
+    layers: {
+      far: [
+        P("rows", 0, 0, "100%", "62%", { c1: "rgba(140,220,220,.08)", gap: "26px" }),
+        P("patch", "30%", "10%", "40%", "40%", { c1: "rgba(160,240,240,.1)", blur: "30px" })
+      ],
+      mid: [
+        P("flat", "10%", "8%", "3%", "60%", { c1: "rgba(30,60,64,.9)" }),
+        P("flat", "42%", "6%", "3.4%", "62%", { c1: "rgba(30,60,64,.9)" }),
+        P("flat", "76%", "8%", "3%", "60%", { c1: "rgba(30,60,64,.9)" }),
+        P("flat", "10%", "8%", "3%", "1.6%", { c1: "rgba(255,207,138,.5)" }),
+        P("flat", "42%", "6%", "3.4%", "1.6%", { c1: "rgba(255,207,138,.5)" }),
+        P("flat", "76%", "8%", "3%", "1.6%", { c1: "rgba(255,207,138,.5)" }),
+        P("flat", "54%", "36%", "16%", "4%", { c1: "rgba(80,110,110,.8)", round: true, radius: "4px" }),
+        P("flat", "54%", "40%", "1.4%", "8%", { c1: "rgba(60,90,90,.8)" }),
+        P("flat", "68.6%", "40%", "1.4%", "8%", { c1: "rgba(60,90,90,.8)" }),
+        P("flat", 0, "66%", "100%", "1.4%", { c1: "rgba(255,207,138,.45)" })
+      ],
+      near: [
+        P("shape", 0, "68%", "100%", "32%", { c1: "rgba(16,30,32,.6)", c2: "rgba(6,12,14,.9)" }),
+        P("streak", "0%", "30%", "22%", "3px", { c1: "rgba(160,240,240,.9)", dur: "6s", delay: "-1s" }),
+        P("streak", "0%", "48%", "16%", "2px", { c1: "rgba(255,207,138,.8)", dur: "8s", delay: "-4s" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "cafe-terrace", category: "city", name: "cafe terrace", swatch: "#ffcf8a", ambience: "wind",
+    preview: "linear-gradient(135deg, #1a1426, #4a3044 55%, #ffcf8a)", hint: "sit for a minute", halo: .2,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.bokeh),
+        P("patch", "20%", "16%", "34%", "24%", { c1: "rgba(255,200,130,.14)", blur: "30px" })
+      ],
+      mid: [
+        P("line", "4%", "16%", "92%", "2px", { c1: "rgba(255,220,170,.4)" }),
+        P("orb", "12%", "14%", "2.6%", null, { c1: "#ffe8b8", c2: "#ffb86b", glow: "22px" }),
+        P("orb", "30%", "17%", "2.2%", null, { c1: "#ffe8b8", c2: "#ffb86b", glow: "18px" }),
+        P("orb", "50%", "15%", "2.6%", null, { c1: "#ffe8b8", c2: "#ffb86b", glow: "22px" }),
+        P("orb", "70%", "17.5%", "2%", null, { c1: "#ffe8b8", c2: "#ffb86b", glow: "16px" }),
+        P("orb", "88%", "14.5%", "2.4%", null, { c1: "#ffe8b8", c2: "#ffb86b", glow: "20px" }),
+        P("shape", "6%", "34%", "26%", "10%", { c1: "#4a2a34", c2: "#2a1620", clip: CLIP.awning, o: ".9" }),
+        P("shape", "64%", "32%", "28%", "11%", { c1: "#4a2a34", c2: "#2a1620", clip: CLIP.awning, o: ".9" }),
+        P("flat", "16%", "52%", "14%", "2%", { c1: "rgba(200,160,140,.6)", round: true, radius: "50%" }),
+        P("flat", "15%", "54%", "1.2%", "10%", { c1: "rgba(120,90,80,.7)" }),
+        P("flat", "30%", "54%", "1.2%", "10%", { c1: "rgba(120,90,80,.7)" }),
+        P("flat", "68%", "56%", "12%", "2%", { c1: "rgba(200,160,140,.55)", round: true, radius: "50%" }),
+        P("flat", "67%", "58%", "1.2%", "9%", { c1: "rgba(120,90,80,.7)" }),
+        P("flat", "80%", "58%", "1.2%", "9%", { c1: "rgba(120,90,80,.7)" })
+      ],
+      near: [
+        P("shape", 0, "88%", "100%", "12%", { c1: "rgba(26,16,30,.5)", c2: "rgba(12,7,16,.85)" }),
+        P("flat", "36%", "78%", "28%", "5%", { c1: "rgba(90,60,70,.55)", round: true, radius: "50%" }),
+        P("flat", "48%", "70%", "7%", "6%", { c1: "#e8d8c8", round: true, radius: "10% 10% 50% 50%" }),
+        P("flat", "49%", "69%", "5%", "1.2%", { c1: "rgba(120,80,60,.6)", round: true, radius: "50%" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "48%", w: "7%", y: "64%" })]
+    }
+  },
+  {
+    id: "masjid-courtyard", category: "quiet", name: "masjid courtyard", swatch: "#d8b86a", ambience: "wind",
+    preview: "linear-gradient(135deg, #081020, #22344e 55%, #d8b86a)", hint: "a place to breathe", halo: .18,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("patch", "32%", "20%", "40%", "40%", { c1: "rgba(216,184,106,.1)", blur: "40px" })
+      ],
+      mid: [
+        P("shape", "2%", "24%", "24%", "66%", { c1: "rgba(30,42,64,.4)", c2: "rgba(8,14,26,.8)", clip: CLIP.arch, o: ".9" }),
+        P("shape", "74%", "24%", "24%", "66%", { c1: "rgba(30,42,64,.4)", c2: "rgba(8,14,26,.8)", clip: CLIP.arch, o: ".9" }),
+        P("shape", "30%", "12%", "40%", "78%", { c1: "rgba(24,34,54,.25)", c2: "rgba(6,10,20,.6)", clip: CLIP.arch, o: ".85" }),
+        P("flat", "50%", "6%", "0.4%", "10%", { c1: "rgba(216,184,106,.4)" }),
+        P("orb", "48.4%", "16%", "3.2%", null, { c1: "#fff3cd", c2: "#eab54e", glow: "40px" }),
+        P("flat", "30%", "30%", "0.4%", "8%", { c1: "rgba(216,184,106,.35)" }),
+        P("orb", "28.6%", "37%", "2.4%", null, { c1: "#ffe8b0", c2: "#d8a848", glow: "26px" }),
+        P("flat", "69%", "26%", "0.4%", "8%", { c1: "rgba(216,184,106,.35)" }),
+        P("orb", "67.8%", "33%", "2.2%", null, { c1: "#ffe8b0", c2: "#d8a848", glow: "24px" }),
+        P("shape", "26%", "74%", "48%", "16%", { c1: "rgba(60,72,96,.4)", c2: "rgba(24,32,50,.6)", round: true, radius: "50%" }),
+        P("ring", "38%", "78%", "24%", null, { c1: "rgba(220,240,250,.35)", frame: "1.6px", dur: "9s" }),
+        P("water", "28%", "80%", "44%", "8%", { c1: "rgba(180,230,240,.12)", gap: "10px" })
+      ],
+      near: [
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(10,16,28,.55)", c2: "rgba(4,7,14,.9)" }),
+        P("shape", "0%", "70%", "16%", "30%", { c1: "rgba(8,12,22,.8)", c2: "rgba(4,6,12,.95)", clip: CLIP.arch, o: ".8" }),
+        P("shape", "84%", "70%", "16%", "30%", { c1: "rgba(8,12,22,.8)", c2: "rgba(4,6,12,.95)", clip: CLIP.arch, o: ".8" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "50%", c1: "rgba(255,225,160,.6)" })]
+    }
+  },
+  {
+    id: "quran-desk", category: "quiet", name: "quran desk", swatch: "#e6c07a", ambience: "wind",
+    preview: "linear-gradient(135deg, #14100a, #4a3618 55%, #e6c07a)", hint: "one ayah at a time", halo: .14,
+    layers: {
+      far: [
+        P("patch", "18%", "20%", "40%", "44%", { c1: "rgba(230,192,122,.14)", blur: "30px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("flat", "16%", "44%", "0.6%", "34%", { c1: "rgba(60,40,18,.8)" }),
+        P("shape", "10%", "38%", "14%", "7%", { c1: "#c99a5c", c2: "#7a5530", clip: CLIP.shade }),
+        P("orb", "15.8%", "44.5%", "4%", null, { c1: "#fff0c8", c2: "#e8b060", glow: "46px" }),
+        P("patch", "8%", "46%", "20%", "18%", { c1: "rgba(255,225,160,.16)", blur: "20px" }),
+        P("shape", "26%", "66%", "48%", "10%", { c1: "#3a2814", c2: "#1e140a" }),
+        P("flat", "34%", "58%", "16%", "9%", { c1: "#f0e6cc", clip: "polygon(0 100%, 48% 0, 52% 0, 100% 100%)" }),
+        P("flat", "50%", "58%", "16%", "9%", { c1: "#e8dcc0", clip: "polygon(0 100%, 48% 0, 52% 0, 100% 100%)" }),
+        P("flat", "49.7%", "58%", "0.6%", "9%", { c1: "rgba(120,90,50,.5)" })
+      ],
+      near: [
+        P("shape", 0, "74%", "100%", "26%", { c1: "rgba(40,28,14,.7)", c2: "rgba(18,12,6,.95)" }),
+        P("flat", "72%", "84%", "10%", "2.6%", { c1: "#c8a86a", round: true, radius: "50%" }),
+        P("flat", "70%", "82%", "7%", "4%", { c1: "#d8c8a8", round: true, radius: "0 0 40% 40%" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "8%", w: "24%", y: "40%", c1: "rgba(255,225,160,.65)" })]
+    }
+  },
+  {
+    id: "tea-room", category: "quiet", name: "tea room", swatch: "#a8c49a", ambience: "wind",
+    preview: "linear-gradient(135deg, #f4efdf, #dbe4c8 55%, #a8c49a)", hint: "the tea is ready", halo: .14, light: true,
+    layers: {
+      far: [
+        P("orb", "24%", "12%", "14%", null, { c1: "#fffdf0", c2: "#e2e6cf", glow: "60px" }),
+        P("patch", "10%", "20%", "36%", "26%", { c1: "rgba(255,255,255,.5)", blur: "24px" })
+      ],
+      mid: [
+        P("frame", "10%", "12%", "42%", "46%", { frame: "6px", c1: "rgba(120,110,80,.35)", c2: "rgba(255,255,245,.8)", c3: "rgba(230,235,210,.6)" }),
+        P("cross", "10%", "12%", "42%", "46%", { bar: "2px", bx: "50%", by: "60%", c1: "rgba(120,110,80,.3)" }),
+        P("bloom", "16%", "38%", "8%", null, { c1: "#a8c49a", petal: "rgba(190,215,170,.85)", o: ".8" }),
+        P("rows", "10%", "50%", "42%", "8%", { c1: "rgba(120,150,100,.18)", gap: "8px" }),
+        P("shape", "22%", "62%", "56%", "8%", { c1: "#a88a5a", c2: "#7a5f38", round: true, radius: "8px" }),
+        P("flat", "28%", "66%", "4%", "8%", { c1: "rgba(110,85,50,.8)" }),
+        P("flat", "66%", "66%", "4%", "8%", { c1: "rgba(110,85,50,.8)" }),
+        P("shape", "46%", "54%", "14%", "9%", { c1: "#d8e2c8", c2: "#a8b898", round: true, radius: "40% 40% 30% 30% / 60% 60% 20% 20%" }),
+        P("flat", "52%", "52%", "2%", "2%", { c1: "#c8d2b8", round: true, radius: "50%" }),
+        P("flat", "59%", "56%", "6%", "1.6%", { c1: "#b8c4a8", round: true, radius: "50%" }),
+        P("flat", "53.4%", "62.6%", "4%", "1.6%", { c1: "#c8d2b8", round: true, radius: "50%" })
+      ],
+      near: [
+        P("rows", 0, "80%", "100%", "20%", { c1: "rgba(170,150,100,.2)", gap: "16px" }),
+        P("shape", 0, "90%", "100%", "10%", { c1: "rgba(120,110,80,.12)", c2: "rgba(90,85,60,.28)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "52%", w: "8%", y: "50%" })]
+    }
   }
 ];
+
+const SCENE_CATEGORIES = [
+  { id: "home", tagline: "the lamp is on" },
+  { id: "nature", tagline: "step outside" },
+  { id: "water", tagline: "let it flow" },
+  { id: "night", tagline: "after dark" },
+  { id: "city", tagline: "out in the world" },
+  { id: "quiet", tagline: "breathe" },
+];
+const SCENE_FILTERS = ["all", "recent", ...SCENE_CATEGORIES.map(category => category.id)];
 
 const PRESETS = {
   "classic":   { focus: 25, short: 5,  long: 15, cycle: 4 },
@@ -2613,7 +3440,7 @@ const PRESETS = {
 };
 
 const STORE_KEY = "cozy-pomodoro-v1";
-const CURRENT_VERSION = "1.4";
+const CURRENT_VERSION = "1.5";
 const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
 const PRAYER_METHODS = {
@@ -2708,12 +3535,18 @@ const ADHKAR = [
   { ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ", en: "blessings on the Prophet ﷺ" },
 ];
 const CLOCK_SCENES = {
-  morning:  ["sunlit-attic", "peach-terrace", "matcha-cloud", "autumn-park"],
-  day:      ["matcha-cloud", "zen-koi", "lavender-haze", "autumn-park"],
-  evening:  ["cairo-dusk", "lantern-market", "peach-terrace", "autumn-park", "mihrab-niche"],
+  morning:  ["sunlit-attic", "peach-terrace", "matcha-cloud", "autumn-park",
+             "kitchen-morning", "cherry-courtyard", "bamboo-grove", "tea-room"],
+  day:      ["matcha-cloud", "zen-koi", "lavender-haze", "autumn-park",
+             "bamboo-grove", "cherry-courtyard", "tea-room", "book-nook"],
+  evening:  ["cairo-dusk", "lantern-market", "peach-terrace", "autumn-park", "mihrab-niche",
+             "rooftop-dusk", "cafe-terrace", "masjid-courtyard", "hearthside", "quran-desk"],
   night:    ["midnight-mint", "forest-nook", "aurora-glade", "night-train", "neon-alley",
              "ocean-cabin", "kelp-reef", "rainy-window", "honey-lamp", "cocoa-evening",
-             "snow-lodge", "rose-steam", "mihrab-niche"]
+             "snow-lodge", "rose-steam", "mihrab-niche", "book-nook", "hearthside",
+             "meteor-night", "moonrise-field", "sleepy-village", "subway-platform",
+             "lighthouse-cove", "hot-spring", "rain-pier", "mushroom-hollow",
+             "masjid-courtyard", "quran-desk", "tea-room"]
 };
 let appBooted = false;
 function ringLength() {
@@ -2746,7 +3579,7 @@ function syncRingPath() {
 const el = {
   body: document.body,
   art: document.querySelector(".art"),
-  sceneGrid: document.getElementById("scene-grid"),
+  sceneGroups: document.getElementById("scene-groups"),
   scenePill: document.getElementById("scene-pill"),
   scenePillName: document.getElementById("scene-pill-name"),
   modes: [...document.querySelectorAll(".mode")],
@@ -2756,6 +3589,7 @@ const el = {
   ringTrack: document.getElementById("ring-track"),
   start: document.getElementById("start"),
   reset: document.getElementById("reset"),
+  extend: document.getElementById("extend"),
   skip: document.getElementById("skip"),
   task: document.getElementById("task"),
   taskEstimate: document.getElementById("task-estimate"),
@@ -2766,6 +3600,7 @@ const el = {
   historyBtn: document.getElementById("history-btn"),
   historySummary: document.getElementById("history-summary"),
   historyChart: document.getElementById("history-chart"),
+  historyHeatmap: document.getElementById("history-heatmap"),
   logLabel: document.getElementById("log-label"),
   sessionLog: document.getElementById("session-log"),
   toast: document.getElementById("toast"),
@@ -2808,6 +3643,7 @@ const el = {
   dailyGoal: document.getElementById("daily-goal"),
   clearData: document.getElementById("clear-data"),
   sound: document.getElementById("sound-toggle"),
+  chimeVolume: document.getElementById("chime-volume"),
   soundButtons: [...document.querySelectorAll("[data-sound-style]")],
   ambience: document.getElementById("ambience-toggle"),
   ambienceKinds: [...document.querySelectorAll("[data-ambience-kind]")],
@@ -2831,6 +3667,14 @@ const el = {
   ideaInput: document.getElementById("idea-input"),
   ideaAdd: document.getElementById("idea-add"),
   ideaReset: document.getElementById("idea-reset"),
+  ideaBtn: document.getElementById("idea-btn"),
+  ideaBadge: document.getElementById("idea-badge"),
+  ideasBackdrop: document.getElementById("ideas-backdrop"),
+  closeIdeas: document.getElementById("close-ideas"),
+  catchInput: document.getElementById("catch-input"),
+  catchAdd: document.getElementById("catch-add"),
+  caughtList: document.getElementById("caught-list"),
+  caughtClear: document.getElementById("caught-clear"),
   prayerChip: document.getElementById("prayer-chip"),
   prayerChipName: document.getElementById("prayer-chip-name"),
   prayerChipCount: document.getElementById("prayer-chip-count"),
@@ -2853,6 +3697,7 @@ const el = {
   tuneInputs: [...document.querySelectorAll("[data-tune]")],
   sceneFilters: [...document.querySelectorAll("[data-scene-filter]")],
   breakIdea: document.getElementById("break-idea"),
+  caughtIdeas: document.getElementById("caught-ideas"),
   breakIdeaText: document.getElementById("break-idea-text"),
   breakIdeaNext: document.getElementById("break-idea-next"),
   bismillah: document.getElementById("bismillah"),
@@ -2902,9 +3747,12 @@ function syncSceneClock(force = false) {
   applyScene(candidates[Math.floor(Math.random() * candidates.length)] || pool[0]);
 }
 
-function randomScene(current) {
-  const ids = (appBooted && state.sceneClock ? clockPool() : SCENES.map(scene => scene.id))
-    .filter(id => id !== current);
+function randomScene(current, filter) {
+  let pool;
+  if (filter && filter !== "all" && filter !== "recent") pool = SCENES.filter(scene => scene.category === filter).map(scene => scene.id);
+  else if (filter === "recent") pool = state.recentScenes.slice();
+  else pool = appBooted && state.sceneClock ? clockPool() : SCENES.map(scene => scene.id);
+  const ids = pool.filter(id => id !== current);
   return ids.length ? ids[Math.floor(Math.random() * ids.length)] : (current || "cairo-dusk");
 }
 
@@ -3023,6 +3871,16 @@ function normalize(raw, defaultScene = "cairo-dusk") {
           size: ["short", "any", "long"].includes(entry.size) ? entry.size : "any",
         }))
     : DEFAULT_BREAK_IDEAS.map(([text, size], i) => ({ id: "d" + i, text, enabled: true, size }));
+  const caughtRaw = Array.isArray(s.ideas) ? s.ideas : [];
+  const ideas = caughtRaw
+    .filter(entry => entry && typeof entry.text === "string" && entry.text.trim())
+    .slice(0, 100)
+    .map((entry, i) => ({
+      id: typeof entry.id === "string" && entry.id ? entry.id.slice(0, 40) : "i" + i,
+      text: entry.text.trim().slice(0, 60),
+      at: Math.max(0, Math.round(Number(entry.at) || 0)),
+      done: entry.done === true,
+    }));
   return {
     scene: SCENES.some(scene => scene.id === s.scene) ? s.scene : defaultScene,
     durations,
@@ -3040,6 +3898,7 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     timer,
     sound: s.sound !== false,
     soundStyle: ["bell", "soft", "wood"].includes(s.soundStyle) ? s.soundStyle : "bell",
+    chimeVolume: clamp(s.chimeVolume, 70, 0, 100),
     ambience: s.ambience === true,
     ambienceKind: ["rain", "wind", "fire", "waves"].includes(s.ambienceKind) ? s.ambienceKind : "rain",
     ambienceVolume: clamp(s.ambienceVolume, 35, 0, 100),
@@ -3050,6 +3909,7 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     notify: s.notify === true,
     sceneAuto: s.sceneAuto === true,
     sceneClock: s.sceneClock === true,
+    sceneFilter: SCENE_FILTERS.includes(s.sceneFilter) ? s.sceneFilter : "all",
     focusMode: s.focusMode === true,
     ringShape: s.ringShape === "square" ? "square" : "circle",
     sakeenah: s.sakeenah !== false,
@@ -3057,6 +3917,7 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     prayer,
     breakIdeas,
     breakIdea: typeof s.breakIdea === "string" ? s.breakIdea.slice(0, 60) : "",
+    ideas,
     seenVersion: typeof s.seenVersion === "string" ? s.seenVersion : (s.seenWhatsNew === true ? "1.2" : ""),
   };
 }
@@ -3107,6 +3968,7 @@ function settingsPayload() {
     },
     sound: state.sound,
     soundStyle: state.soundStyle,
+    chimeVolume: state.chimeVolume,
     ambience: state.ambience,
     ambienceKind: state.ambienceKind,
     ambienceVolume: state.ambienceVolume,
@@ -3117,6 +3979,7 @@ function settingsPayload() {
     notify: state.notify,
     sceneAuto: state.sceneAuto,
     sceneClock: state.sceneClock,
+    sceneFilter: state.sceneFilter,
     focusMode: state.focusMode,
     ringShape: state.ringShape,
     seenVersion: state.seenVersion,
@@ -3130,13 +3993,15 @@ function settingsPayload() {
     prayer: state.prayer,
     breakIdeas: state.breakIdeas,
     breakIdea: state.breakIdea,
+    ideas: state.ideas,
     task: el.task ? el.task.value : "",
   };
 }
 
 let ready = false;
+let silent = false;
 function persist() {
-  if (!ready) return;
+  if (!ready || silent) return;
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({ ...settingsPayload(), _tab: TAB_ID }));
   } catch { /* private mode, no big deal */ }
@@ -3149,13 +4014,47 @@ function refreshDay() {
   }
 }
 
+function adoptSharedSettings(fresh) {
+  const oldScene = state.scene;
+  const oldFull = state.durations[state.mode];
+  ["scene", "durations", "beforeLong", "dailyGoal", "taskGoal", "sound", "soundStyle", "chimeVolume",
+    "ambience", "ambienceKind", "ambienceVolume", "ambienceFollow", "ambienceMatch", "wakeLock",
+    "auto", "notify", "sceneAuto", "sceneClock", "ringShape", "sakeenah", "prayer",
+    "breakIdeas", "ideas", "sceneFilter"].forEach(key => { state[key] = fresh[key]; });
+  if (!state.running) {
+    if (Math.abs(state.remaining - oldFull) < 1) state.remaining = state.durations[state.mode];
+    else state.remaining = Math.min(state.remaining, state.durations[state.mode]);
+  }
+  if (fresh.scene !== oldScene) {
+    silent = true;
+    try { applyScene(fresh.scene, true); } finally { silent = false; }
+  } else {
+    renderRecentScenes();
+    highlightScene(state.scene);
+  }
+  filterScenes(state.sceneFilter, false);
+  buildPips();
+  syncRingButtons();
+  syncRingPath();
+  syncSoundButtons();
+  syncAmbienceButtons();
+  syncPresets();
+  syncPrayerInputs();
+  syncSettingsControls();
+  renderIdeaBadge();
+  renderCaughtIdeas();
+  syncAmbience();
+  updateWakeLock();
+  render();
+}
+
 function exportData() {
   try {
     const data = {
       version: 2,
+      appVersion: CURRENT_VERSION,
       exportedAt: new Date().toISOString(),
       state: settingsPayload(),
-      task: el.task ? el.task.value : "",
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -3245,7 +4144,7 @@ function makePrim(spec, mini) {
   const values = {
     x: spec.x, y: spec.y, w: spec.w, h: spec.h,
     c1: spec.c1, c2: spec.c2, c3: spec.c3, clip: spec.clip, blur: spec.blur,
-    o: spec.o, glow: spec.glow, frame: spec.frame, radius: spec.radius,
+    o: spec.o, glow: spec.glow, frame: spec.frame, primRadius: spec.radius,
     bar: spec.bar, bx: spec.bx, by: spec.by, gap: spec.gap, petal: spec.petal, flick: spec.flick,
     dots: spec.dots, dotSize: spec.dotSize, dotPos: spec.dotPos, twinkle: spec.twinkle,
     dur: spec.dur, delay: spec.delay
@@ -3265,68 +4164,135 @@ function buildComposition(scene, host, mini) {
   });
 }
 
+function sceneOption(scene) {
+  const option = document.createElement("button");
+  option.type = "button";
+  option.className = "scene-option";
+  option.dataset.scene = scene.id;
+  option.style.setProperty("--swatch", scene.swatch);
+  option.style.setProperty("--preview", scene.preview);
+
+  const art = document.createElement("span");
+  art.className = "mini-art";
+  art.setAttribute("aria-hidden", "true");
+  const drift = document.createElement("span");
+  drift.className = "scene-drift";
+  buildComposition(scene, drift, true);
+  art.appendChild(drift);
+  option.appendChild(art);
+
+  const txt = document.createElement("span");
+  txt.className = "txt";
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = scene.name;
+  const hint = document.createElement("span");
+  hint.className = "hint";
+  hint.textContent = scene.hint;
+  txt.append(name, hint);
+  option.appendChild(txt);
+
+  const tick = document.createElement("span");
+  tick.className = "tick";
+  tick.setAttribute("aria-hidden", "true");
+  tick.textContent = "✓";
+  option.appendChild(tick);
+
+  option.addEventListener("click", () => chooseScene(scene.id));
+  return option;
+}
+
+function groupHead(name, tagline, count) {
+  const head = document.createElement("div");
+  head.className = "scene-group-head";
+  const title = document.createElement("span");
+  title.className = "name";
+  title.textContent = name;
+  const sub = document.createElement("span");
+  sub.className = "tagline";
+  sub.textContent = tagline;
+  const num = document.createElement("span");
+  num.className = "count";
+  num.textContent = count;
+  head.append(title, sub, num);
+  return head;
+}
+
+function sceneGroup(id, tagline, scenes) {
+  const section = document.createElement("section");
+  section.className = "scene-group";
+  section.dataset.group = id;
+  section.appendChild(groupHead(id, tagline, scenes.length));
+  const grid = document.createElement("div");
+  grid.className = "scene-grid";
+  scenes.forEach(scene => grid.appendChild(sceneOption(scene)));
+  section.appendChild(grid);
+  return section;
+}
+
 function buildScenes() {
-  el.sceneGrid.innerHTML = "";
-  SCENES.forEach(scene => {
-    const option = document.createElement("button");
-    option.type = "button";
-    option.className = "scene-option";
-    option.dataset.scene = scene.id;
-    option.dataset.light = scene.light ? "1" : "0";
-    option.style.setProperty("--swatch", scene.swatch);
-    option.style.setProperty("--preview", scene.preview);
+  if (!el.sceneGroups) return;
+  el.sceneGroups.innerHTML = "";
+  el.sceneGroups.appendChild(sceneGroup("recent", "the ones you keep coming back to", []));
+  SCENE_CATEGORIES.forEach(category => {
+    el.sceneGroups.appendChild(sceneGroup(
+      category.id,
+      category.tagline,
+      SCENES.filter(scene => scene.category === category.id)
+    ));
+  });
+  renderRecentScenes();
+  filterScenes(state.sceneFilter, false);
+}
 
-    const art = document.createElement("span");
-    art.className = "mini-art";
-    art.setAttribute("aria-hidden", "true");
-    const drift = document.createElement("span");
-    drift.className = "scene-drift";
-    buildComposition(scene, drift, true);
-    art.appendChild(drift);
-    option.appendChild(art);
+function renderRecentScenes() {
+  if (!el.sceneGroups) return;
+  const section = el.sceneGroups.querySelector('[data-group="recent"]');
+  if (!section) return;
+  const grid = section.querySelector(".scene-grid");
+  grid.innerHTML = "";
+  const ids = state.recentScenes.length ? state.recentScenes : SCENES.slice(0, 4).map(scene => scene.id);
+  ids.forEach(id => {
+    const scene = SCENES.find(entry => entry.id === id);
+    if (scene) grid.appendChild(sceneOption(scene));
+  });
+  const count = section.querySelector(".count");
+  if (count) count.textContent = ids.length;
+  syncSceneFilterCounts();
+}
 
-    const txt = document.createElement("span");
-    txt.className = "txt";
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = scene.name;
-    const hint = document.createElement("span");
-    hint.className = "hint";
-    hint.textContent = scene.hint;
-    txt.append(name, hint);
-    option.appendChild(txt);
-
-    const tick = document.createElement("span");
-    tick.className = "tick";
-    tick.setAttribute("aria-hidden", "true");
-    tick.textContent = "✓";
-    option.appendChild(tick);
-
-    option.addEventListener("click", () => chooseScene(scene.id));
-    el.sceneGrid.appendChild(option);
+function syncSceneFilterCounts() {
+  el.sceneFilters.forEach(button => {
+    const mode = button.dataset.sceneFilter;
+    const count = mode === "all" ? SCENES.length
+      : mode === "recent" ? (state.recentScenes.length || 4)
+        : SCENES.filter(scene => scene.category === mode).length;
+    button.textContent = mode + " ";
+    const span = document.createElement("span");
+    span.className = "count";
+    span.textContent = count;
+    button.appendChild(span);
   });
 }
 
 function highlightScene(id) {
-  [...el.sceneGrid.children].forEach(option => {
+  if (!el.sceneGroups) return;
+  el.sceneGroups.querySelectorAll(".scene-option").forEach(option => {
     const active = option.dataset.scene === id;
     option.classList.toggle("active", active);
     option.setAttribute("aria-pressed", String(active));
   });
 }
 
-function sortSceneOptions() {
-  const order = [...new Set([...state.recentScenes, ...SCENES.map(scene => scene.id)])];
-  order.forEach(id => {
-    const option = [...el.sceneGrid.children].find(node => node.dataset.scene === id);
-    if (option) el.sceneGrid.appendChild(option);
-  });
-}
-
-function filterScenes(mode) {
-  [...el.sceneGrid.children].forEach(option => {
-    option.hidden = mode !== "all" && option.dataset.light !== (mode === "light" ? "1" : "0");
-  });
+function filterScenes(mode, remember = true) {
+  if (!SCENE_FILTERS.includes(mode)) mode = "all";
+  state.sceneFilter = mode;
+  if (remember) persist();
+  if (el.sceneGroups) {
+    [...el.sceneGroups.children].forEach(section => {
+      section.hidden = mode !== "all" && section.dataset.group !== mode;
+    });
+  }
   el.sceneFilters.forEach(button => {
     const active = button.dataset.sceneFilter === mode;
     button.classList.toggle("active", active);
@@ -3349,7 +4315,7 @@ function applyScene(id, animate = true) {
   if (theme && el.themeMeta) el.themeMeta.setAttribute("content", theme[0]);
   lastFavicon = "";
   updateFavicon(formatTime(state.remaining));
-  sortSceneOptions();
+  renderRecentScenes();
   highlightScene(id);
 
   const sky = el.art.parentElement;
@@ -3419,6 +4385,8 @@ const acosd = x => rtd(Math.acos(x));
 const atand = x => rtd(Math.atan(x));
 
 const ideaBag = [];
+const prayerLocationCache = new Map();
+const prayerDataCache = new Map();
 let prayerFetching = false;
 let lastPrayerChip = "";
 let lastPrayerSheetKey = "";
@@ -3521,15 +4489,21 @@ function offlinePrayerTimes(loc, methodKey = state.prayer.method, madhab = state
 function prayerLocation(date = new Date()) {
   const p = state.prayer;
   if (p.lat == null || p.lon == null) return null;
+  const key = dateKeyFrom(date) + "|" + p.city + "|" + p.lat + "|" + p.lon + "|" + p.tzOffset;
+  const hit = prayerLocationCache.get(key);
+  if (hit) return hit;
   const city = PRAYER_CITIES.find(c => c.id === p.city);
   const noon = new Date(date);
   noon.setHours(12, 0, 0, 0);
-  return {
+  const loc = {
     lat: p.lat,
     lon: p.lon,
     offset: city ? tzOffsetMinutes(city.tz, noon) : (p.tzOffset != null ? p.tzOffset : -noon.getTimezoneOffset()),
     label: city ? city.name : "your place",
   };
+  if (prayerLocationCache.size > 8) prayerLocationCache.clear();
+  prayerLocationCache.set(key, loc);
+  return loc;
 }
 
 function prayerEpoch(hhmm, offsetMin, date = new Date()) {
@@ -3547,6 +4521,12 @@ function prayerCacheKey(loc) {
 function prayerData(date = new Date()) {
   const loc = prayerLocation(date);
   if (!loc) return null;
+  const cacheKey = dateKeyFrom(date) + "|" + loc.lat.toFixed(3) + "," + loc.lon.toFixed(3) + "," + loc.offset + "," + loc.label + "|" +
+    state.prayer.method + "|" + state.prayer.madhab + "|" +
+    PRAYER_ORDER.map(name => state.prayer.tune[name] || 0).join(",") + "|" +
+    (state.prayer.cache ? state.prayer.cache.at : 0);
+  const hit = prayerDataCache.get(cacheKey);
+  if (hit) return hit;
   const offline = offlinePrayerTimes(loc, undefined, undefined, date);
   const cache = state.prayer.cache;
   const cached = cache && cache.date === dateKeyFrom(date) && cache.key === prayerCacheKey(loc) ? cache : null;
@@ -3559,12 +4539,15 @@ function prayerData(date = new Date()) {
     const at = prayerEpoch(base[name], loc.offset, date);
     epoch[name] = at == null ? null : at + tune * 60000;
   });
-  return {
+  const result = {
     timings, epoch, label: loc.label,
     source: cached ? "cached" : "offline",
     cacheAt: cached ? cached.at : 0,
     method: (PRAYER_METHODS[state.prayer.method] || PRAYER_METHODS.mwl).name,
   };
+  if (prayerDataCache.size > 6) prayerDataCache.clear();
+  prayerDataCache.set(cacheKey, result);
+  return result;
 }
 
 function nextPrayerFor(data) {
@@ -3575,11 +4558,10 @@ function nextPrayerFor(data) {
     if (at && at > now) return { key, name: PRAYER_LABELS[key], at, clock: formatClock(data.timings[key]) };
   }
   const tomorrow = new Date(Date.now() + 86400000);
-  const loc = prayerLocation(tomorrow);
-  if (!loc) return null;
-  const off = offlinePrayerTimes(loc, undefined, undefined, tomorrow);
-  const at = prayerEpoch(off.fajr, loc.offset, tomorrow);
-  return at ? { key: "fajr", name: "Fajr", at, clock: formatClock(off.fajr), tomorrow: true } : null;
+  const tomorrowData = prayerData(tomorrow);
+  if (!tomorrowData) return null;
+  const at = tomorrowData.epoch.fajr;
+  return at ? { key: "fajr", name: "Fajr", at, clock: formatClock(tomorrowData.timings.fajr), tomorrow: true } : null;
 }
 
 function formatCountdown(ms) {
@@ -3661,13 +4643,6 @@ function detectLocation(manual = false) {
   }, () => {
     if (manual) showToast("couldn't detect · pick a city instead");
   }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 6 * 3600 * 1000 });
-}
-
-function maybeAutoDetect() {
-  if (!state.sakeenah || prayerLocation() || state.prayer.geoAsked) return;
-  state.prayer.geoAsked = true;
-  persist();
-  setTimeout(() => detectLocation(false), 1200);
 }
 
 function maybePrayerNudge() {
@@ -3845,7 +4820,8 @@ function syncPrayerInputs() {
 /* ---------- break ideas ---------- */
 
 function pickBreakIdea(size) {
-  const pool = state.breakIdeas.filter(idea => idea.enabled && (idea.size === "any" || idea.size === size));
+  let pool = state.breakIdeas.filter(idea => idea.enabled && (idea.size === "any" || idea.size === size));
+  if (!pool.length) pool = state.breakIdeas.filter(idea => idea.enabled);
   if (!pool.length) return "";
   for (let i = ideaBag.length - 1; i >= 0; i--) {
     if (!pool.some(idea => idea.id === ideaBag[i])) ideaBag.splice(i, 1);
@@ -3875,6 +4851,7 @@ function renderBreakIdea() {
   const show = !!state.breakIdea && state.mode !== "focus";
   el.breakIdea.hidden = !show;
   if (show) el.breakIdeaText.textContent = state.breakIdea;
+  renderCaughtIdeas();
 }
 
 function renderIdeaList(focusId = "", focusSelector = ".switch") {
@@ -3966,6 +4943,149 @@ function restoreDefaultIdeas() {
   showToast(added ? "defaults restored ✨" : "nothing to restore");
 }
 
+/* ---------- idea catcher: catch it now, read it on the break ---------- */
+
+let lastCaughtKey = "";
+
+function openIdeas() {
+  renderCaughtList();
+  openDialog(el.ideasBackdrop, el.ideaBtn);
+  setTimeout(() => el.catchInput && el.catchInput.focus(), 60);
+}
+function closeIdeas() { closeDialog(el.ideasBackdrop); }
+
+function renderIdeaBadge() {
+  const waiting = state.ideas.filter(idea => !idea.done).length;
+  if (el.ideaBadge) {
+    el.ideaBadge.hidden = waiting === 0;
+    el.ideaBadge.textContent = waiting > 9 ? "9+" : String(waiting);
+  }
+  if (el.ideaBtn) {
+    el.ideaBtn.setAttribute("aria-label", waiting ? "Catch an idea · " + waiting + " waiting" : "Catch an idea");
+  }
+}
+
+function toggleIdea(id, done) {
+  const idea = state.ideas.find(entry => entry.id === id);
+  if (!idea) return;
+  idea.done = done;
+  persist();
+  renderIdeaBadge();
+  renderCaughtList();
+  renderCaughtIdeas();
+}
+
+function removeIdea(id) {
+  state.ideas = state.ideas.filter(entry => entry.id !== id);
+  persist();
+  renderIdeaBadge();
+  renderCaughtList();
+  renderCaughtIdeas();
+}
+
+function addCaughtIdea(value) {
+  const text = String(value || "").trim().slice(0, 60);
+  if (!text) return;
+  state.ideas.unshift({
+    id: "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    text,
+    at: Date.now(),
+    done: false,
+  });
+  state.ideas = state.ideas.slice(0, 100);
+  persist();
+  renderIdeaBadge();
+  renderCaughtList();
+  renderCaughtIdeas();
+  showToast("caught ✨");
+}
+
+function ideaCheck(idea) {
+  const check = document.createElement("button");
+  check.type = "button";
+  check.className = "check";
+  check.setAttribute("role", "checkbox");
+  check.setAttribute("aria-checked", String(idea.done));
+  check.setAttribute("aria-label", (idea.done ? "Mark not done: " : "Mark done: ") + idea.text);
+  check.textContent = "✓";
+  check.addEventListener("click", () => toggleIdea(idea.id, !idea.done));
+  return check;
+}
+
+function renderCaughtList() {
+  if (!el.caughtList) return;
+  el.caughtList.innerHTML = "";
+  if (!state.ideas.length) {
+    const empty = document.createElement("p");
+    empty.className = "idea-empty";
+    empty.textContent = "nothing caught yet · jot anything here while you focus and it'll wait for your break";
+    el.caughtList.appendChild(empty);
+    return;
+  }
+  state.ideas.forEach(idea => {
+    const row = document.createElement("div");
+    row.className = "caught-row" + (idea.done ? " done" : "");
+    row.dataset.id = idea.id;
+    const text = document.createElement("span");
+    text.className = "text";
+    text.textContent = idea.text;
+    row.append(ideaCheck(idea), text);
+    if (idea.at) {
+      const when = document.createElement("span");
+      when.className = "when";
+      when.textContent = new Date(idea.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      row.appendChild(when);
+    }
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "idea-remove";
+    remove.textContent = "✕";
+    remove.setAttribute("aria-label", "Remove " + idea.text);
+    remove.addEventListener("click", () => removeIdea(idea.id));
+    row.appendChild(remove);
+    el.caughtList.appendChild(row);
+  });
+}
+
+function renderCaughtIdeas() {
+  if (!el.caughtIdeas) return;
+  const waiting = state.ideas.filter(idea => !idea.done);
+  const show = state.mode !== "focus" && waiting.length > 0;
+  const key = state.mode + "|" + waiting.map(idea => idea.id).join(",");
+  el.caughtIdeas.hidden = !show;
+  if (!show) { lastCaughtKey = ""; return; }
+  if (key === lastCaughtKey) return;
+  lastCaughtKey = key;
+  el.caughtIdeas.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "caught-card";
+  const head = document.createElement("div");
+  head.className = "caught-head";
+  const spark = document.createElement("span");
+  spark.setAttribute("aria-hidden", "true");
+  spark.textContent = "💡";
+  const headText = document.createElement("span");
+  headText.textContent = "caught while focusing";
+  head.append(spark, headText);
+  card.appendChild(head);
+  waiting.slice(0, 3).forEach(idea => {
+    const item = document.createElement("div");
+    item.className = "caught-item";
+    const text = document.createElement("span");
+    text.className = "text";
+    text.textContent = idea.text;
+    item.append(ideaCheck(idea), text);
+    card.appendChild(item);
+  });
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "caught-more";
+  more.textContent = waiting.length > 3 ? "review all " + waiting.length + " →" : "review all →";
+  more.addEventListener("click", openIdeas);
+  card.appendChild(more);
+  el.caughtIdeas.appendChild(card);
+}
+
 /* ---------- settings tabs + sakeenah touches ---------- */
 
 function syncSettingsTabs(name) {
@@ -3985,10 +5105,21 @@ function syncSettingsTabs(name) {
 function showBismillah() {
   if (!el.bismillah || !state.sakeenah) return;
   clearTimeout(bismillahTimer);
+  el.bismillah.textContent = "بِسْمِ اللَّهِ";
   el.bismillah.classList.remove("show");
   void el.bismillah.offsetWidth;
   requestAnimationFrame(() => el.bismillah.classList.add("show"));
   bismillahTimer = setTimeout(() => el.bismillah.classList.remove("show"), 2200);
+}
+
+function flashLine(text, ms = 3200) {
+  if (!el.bismillah || !text) return;
+  clearTimeout(bismillahTimer);
+  el.bismillah.textContent = text;
+  el.bismillah.classList.remove("show");
+  void el.bismillah.offsetWidth;
+  requestAnimationFrame(() => el.bismillah.classList.add("show"));
+  bismillahTimer = setTimeout(() => el.bismillah.classList.remove("show"), ms);
 }
 
 function adhkarFor(sessions) {
@@ -4011,6 +5142,7 @@ let lastFavicon = "";
 let lastStatsText = "";
 let lastMediaKey = "";
 let lastPlaybackState = "";
+let lastTaskValue = "";
 
 function announce(message) {
   if (!el.srStatus) return;
@@ -4086,14 +5218,17 @@ function syncMediaSession() {
 function renderEstimate() {
   if (!el.taskEstimate) return;
   const goal = state.taskGoal;
-  el.taskEstimate.textContent = goal ? "🍅 " + Math.min(state.taskDone, goal) + "/" + goal : "🍅 —";
+  const text = goal ? "🍅 " + Math.min(state.taskDone, goal) + "/" + goal : "🍅 —";
+  if (el.taskEstimate.textContent !== text) {
+    el.taskEstimate.textContent = text;
+    el.taskEstimate.title = goal
+      ? state.taskDone + " of " + goal + " estimated pomodoros done — click to change"
+      : "Estimated pomodoros for this task — click to set";
+    el.taskEstimate.setAttribute("aria-label", text +
+      (goal ? " estimated pomodoros done, click to change estimate" : " no estimate set, click to set estimate"));
+  }
   el.taskEstimate.classList.toggle("off", !goal);
   el.taskEstimate.classList.toggle("done", goal > 0 && state.taskDone >= goal);
-  el.taskEstimate.title = goal
-    ? state.taskDone + " of " + goal + " estimated pomodoros done — click to change"
-    : "Estimated pomodoros for this task — click to set";
-  el.taskEstimate.setAttribute("aria-label", el.taskEstimate.textContent +
-    (goal ? " estimated pomodoros done, click to change estimate" : " no estimate set, click to set estimate"));
 }
 
 function render() {
@@ -4119,7 +5254,7 @@ function render() {
     el.ring.style.strokeDasharray = ringLength();
     lastRingShape = state.ringShape;
   }
-  el.ring.style.strokeDashoffset = ringLength() * (1 - state.remaining / state.durations[state.mode]);
+  el.ring.style.strokeDashoffset = ringLength() * (1 - Math.min(1, state.remaining / state.durations[state.mode]));
 
   const verb = state.running ? "pause" : (state.remaining < state.durations[state.mode] ? "resume" : "start");
   const what = state.mode === "focus" ? "focus" : "break";
@@ -4218,6 +5353,18 @@ function resetTimer() {
   render();
 }
 
+function extendSession(minutes) {
+  const delta = Math.round(minutes * 60);
+  if (!delta) return;
+  const next = Math.max(60, state.remaining + delta);
+  if (next === state.remaining) return;
+  state.remaining = next;
+  if (state.running) state.endAt = Date.now() + state.remaining * 1000;
+  persist();
+  render();
+  showToast((delta > 0 ? "+" : "−") + Math.abs(minutes) + " min · " + formatTime(state.remaining));
+}
+
 function pulseTimer() {
   const timer = el.timer;
   if (!timer) return;
@@ -4244,8 +5391,19 @@ function notifyComplete(wasFocus, message) {
   } catch { /* notifications are optional */ }
 }
 
+function claimFinish() {
+  try {
+    const key = STORE_KEY + "-finish";
+    const last = Number(localStorage.getItem(key) || 0);
+    if (Date.now() - last < 2500) return false;
+    localStorage.setItem(key, String(Date.now()));
+    return true;
+  } catch { return true; }
+}
+
 function finish(countSession = true, skipped = false, quiet = false, creditAt = null) {
   refreshDay();
+  const ownsFinish = !skipped && !quiet && claimFinish();
   let goalReached = false;
   let goalHit = false;
   const finishedMode = state.mode;
@@ -4298,8 +5456,7 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
     persist();
   }
   if (!skipped && !quiet) {
-    chime(wasFocus);
-    pulseTimer();
+    if (ownsFinish) { chime(wasFocus); pulseTimer(); }
     if (state.sceneAuto) applyScene(randomScene(state.scene));
     else if (state.sceneClock) syncSceneClock();
   }
@@ -4324,7 +5481,8 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   const finalMessage = holdPrayer ? message + " · " + holdPrayer.name + " soon 🕌" : message;
   showToast(quiet ? quietMessage : finalMessage);
   announce(quiet ? quietMessage : finalMessage);
-  if (!skipped && !quiet) notifyComplete(wasFocus, finalMessage);
+  if (wasFocus && !skipped && !quiet && adhkar && !state.running) flashLine(adhkar, 3400);
+  if (ownsFinish) notifyComplete(wasFocus, finalMessage);
 }
 
 function skip() { finish(false, true); }
@@ -4373,20 +5531,22 @@ function chime(isFocus) {
   const ctx = state.audio;
   if (ctx.state === "suspended") ctx.resume();
   const at = ctx.currentTime + 0.02;
+  const vol = Math.max(0, Math.min(1, state.chimeVolume / 100));
+  if (vol <= 0) return;
 
   if (state.soundStyle === "wood") {
     const notes = isFocus ? [392, 523.25] : [523.25, 392];
-    notes.forEach((freq, i) => tone(freq, at + i * 0.16, 0.18, 0.16, "triangle", 0.005));
+    notes.forEach((freq, i) => tone(freq, at + i * 0.16, 0.18, 0.16 * vol, "triangle", 0.005));
     return;
   }
   if (state.soundStyle === "soft") {
     const notes = isFocus ? [440, 659.25] : [659.25, 440];
-    notes.forEach((freq, i) => tone(freq, at + i * 0.28, 1.5, 0.11, "sine", 0.09));
+    notes.forEach((freq, i) => tone(freq, at + i * 0.28, 1.5, 0.11 * vol, "sine", 0.09));
     return;
   }
   const notes = isFocus ? [523.25, 659.25, 783.99, 1046.5] : [783.99, 659.25, 523.25];
   notes.forEach((freq, i) => {
-    tone(freq, at + i * 0.14, isFocus ? 1.1 : 0.85, i === notes.length - 1 ? 0.18 : 0.14, "sine", 0.025, 2.01);
+    tone(freq, at + i * 0.14, isFocus ? 1.1 : 0.85, (i === notes.length - 1 ? 0.18 : 0.14) * vol, "sine", 0.025, 2.01);
   });
 }
 
@@ -4545,8 +5705,41 @@ function dateKeyOffset(daysAgo) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 
+function renderHeatmap() {
+  if (!el.historyHeatmap) return;
+  el.historyHeatmap.innerHTML = "";
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const days = [];
+  for (let i = 34; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    days.push(d);
+  }
+  // pad the first column so weekdays line up as rows
+  for (let i = 0; i < days[0].getDay(); i++) {
+    const blank = document.createElement("span");
+    blank.className = "heat-cell blank";
+    el.historyHeatmap.appendChild(blank);
+  }
+  const max = Math.max(1, ...Object.values(state.history).map(entry => entry.sessions));
+  days.forEach(d => {
+    const key = dateKeyFrom(d);
+    const entry = state.history[key] || { sessions: 0, focusSeconds: 0 };
+    const ratio = entry.sessions / max;
+    const level = entry.sessions === 0 ? 0 : ratio > .66 ? 3 : ratio > .33 ? 2 : 1;
+    const cell = document.createElement("span");
+    cell.className = "heat-cell" + (level ? " l" + level : "") + (key === todayKey() ? " today" : "");
+    cell.title = d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) +
+      " · " + entry.sessions + " session" + (entry.sessions === 1 ? "" : "s") +
+      " · " + Math.round(entry.focusSeconds / 60) + " min";
+    el.historyHeatmap.appendChild(cell);
+  });
+}
+
 function renderHistory() {
   refreshDay();
+  renderHeatmap();
   const days = [];
   for (let i = 6; i >= 0; i--) {
     const key = dateKeyOffset(i);
@@ -4649,6 +5842,7 @@ function renderHistory() {
         item.title = "Restore “" + entry.task + "” to the task box";
         item.addEventListener("click", () => {
           el.task.value = entry.task;
+          lastTaskValue = entry.task;
           state.taskGoal = entry.goal || 0;
           state.taskDone = entry.done || 0;
           state.taskCelebrated = state.taskGoal > 0 && state.taskDone >= state.taskGoal;
@@ -4753,7 +5947,7 @@ function buttonLabel(key) {
 
 let focusReturn = null;
 function allSheets() {
-  return [el.backdrop, el.scenesBackdrop, el.historyBackdrop, el.moreBackdrop, el.helpBackdrop, el.prayerBackdrop].filter(Boolean);
+  return [el.backdrop, el.scenesBackdrop, el.historyBackdrop, el.moreBackdrop, el.helpBackdrop, el.prayerBackdrop, el.ideasBackdrop].filter(Boolean);
 }
 function openSheets() {
   return allSheets().filter(b => !b.hidden);
@@ -4808,6 +6002,8 @@ function syncChangelogBadge() {
   const unseen = state.seenVersion !== CURRENT_VERSION;
   el.body.classList.toggle("has-new", unseen);
   if (el.menuBadge) el.menuBadge.hidden = !unseen;
+  const helpNew = document.getElementById("help-new");
+  if (helpNew) helpNew.hidden = !unseen;
 }
 
 function syncHelpTab(tab) {
@@ -4820,7 +6016,7 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.4 · sakeenah" : "keyboard friends";
+  el.helpSubtitle.textContent = isNew ? "v1.5 · little worlds" : "keyboard friends";
   if (isNew && state.seenVersion !== CURRENT_VERSION) {
     state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
@@ -4833,20 +6029,27 @@ function openHelp(tab) {
   openDialog(el.helpBackdrop, el.menuBtn);
 }
 function closeHelp() { closeDialog(el.helpBackdrop); }
-function openScenes() { highlightScene(state.scene); openDialog(el.scenesBackdrop, el.scenePill); }
+function openScenes() {
+  if (!el.sceneGroups.children.length) buildScenes();
+  renderRecentScenes();
+  highlightScene(state.scene);
+  filterScenes(state.sceneFilter, false);
+  openDialog(el.scenesBackdrop, el.scenePill);
+}
 function closeScenes() { closeDialog(el.scenesBackdrop); }
 function openHistory() { renderHistory(); openDialog(el.historyBackdrop, el.historyBtn); }
 function closeHistory() { closeDialog(el.historyBackdrop); }
 function openMore() { openDialog(el.moreBackdrop, el.moreBtn); }
 function closeMore() { closeDialog(el.moreBackdrop); }
 
-function openSettings() {
+function syncSettingsControls() {
   el.focusMin.value = state.durations.focus / 60;
   el.shortMin.value = state.durations.short / 60;
   el.longMin.value = state.durations.long / 60;
   el.cycleCount.value = state.beforeLong;
   el.dailyGoal.value = state.dailyGoal;
   el.sound.setAttribute("aria-checked", String(state.sound));
+  el.chimeVolume.value = state.chimeVolume;
   el.auto.setAttribute("aria-checked", String(state.auto));
   el.notify.setAttribute("aria-checked", String(state.notify));
   el.sceneAuto.setAttribute("aria-checked", String(state.sceneAuto));
@@ -4862,6 +6065,10 @@ function openSettings() {
   syncPresets();
   el.sakeenah.setAttribute("aria-checked", String(state.sakeenah));
   syncPrayerInputs();
+}
+
+function openSettings() {
+  syncSettingsControls();
   syncSettingsTabs(state.settingsTab);
   openDialog(el.backdrop, el.settingsBtn);
 }
@@ -4921,7 +6128,6 @@ function setFocusMode(active, moveFocus = false) {
 
 /* ---------- wire it up ---------- */
 
-buildScenes();
 applyScene(state.scene, false);
 setFocusMode(state.focusMode);
 syncChangelogBadge();
@@ -4931,6 +6137,7 @@ syncAmbienceButtons();
 syncPresets();
 buildPrayerOptions();
 el.task.value = saved.task || "";
+lastTaskValue = el.task.value;
 if (clean.timer.running) {
   state.remaining = Math.max(0, (clean.timer.endAt - Date.now()) / 1000);
   if (state.remaining <= 0) {
@@ -4940,13 +6147,13 @@ if (clean.timer.running) {
 }
 buildPips();
 render();
+renderIdeaBadge();
 ready = true;
 syncSceneClock();
 el.ambienceVolume.value = state.ambienceVolume;
 syncPrayerInputs();
 renderPrayer();
 setInterval(prayerHeartbeat, 15000);
-maybeAutoDetect();
 const bootLocation = prayerLocation();
 if (navigator.onLine && state.prayer.source !== "offline" && bootLocation &&
     (!state.prayer.cache || state.prayer.cache.date !== todayKey() || state.prayer.cache.key !== prayerCacheKey(bootLocation))) {
@@ -4963,6 +6170,19 @@ if (clean.timer.running && !state.pendingFinish && Date.now() < clean.timer.endA
 }
 
 el.start.addEventListener("click", toggle);
+el.extend.addEventListener("click", () => extendSession(5));
+if (el.timer) {
+  el.timer.setAttribute("role", "button");
+  el.timer.tabIndex = 0;
+  el.timer.setAttribute("aria-label", "Start or pause timer");
+  el.timer.addEventListener("click", toggle);
+  el.timer.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    event.stopPropagation();
+    toggle();
+  });
+}
 el.reset.addEventListener("click", () => { resetTimer(); showToast("fresh start"); });
 el.skip.addEventListener("click", skip);
 el.modes.forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
@@ -4977,11 +6197,25 @@ document.querySelector(".modes").addEventListener("keydown", event => {
   next.focus();
 });
 el.task.addEventListener("input", () => {
-  state.taskDone = 0;
-  state.taskCelebrated = false;
+  const value = el.task.value;
+  const prev = lastTaskValue;
+  lastTaskValue = value;
+  // keep the count through small edits (typing, backspacing); reset on a real task change
+  const smallEdit = value.startsWith(prev) || prev.startsWith(value);
+  if (!smallEdit || !value.trim()) {
+    state.taskDone = 0;
+    state.taskCelebrated = false;
+  }
   lastTitle = "";
   persist();
   render();
+});
+el.task.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  if (state.running) return;
+  if (state.mode !== "focus") setMode("focus");
+  start();
 });
 el.taskEstimate.addEventListener("click", () => {
   state.taskGoal = state.taskGoal >= 8 ? 0 : state.taskGoal + 1;
@@ -5014,7 +6248,7 @@ if (el.importFile) el.importFile.addEventListener("change", (e) => {
   e.target.value = "";
 });
 el.scenePill.addEventListener("click", openScenes);
-el.shuffleScene.addEventListener("click", () => chooseScene(randomScene(state.scene)));
+el.shuffleScene.addEventListener("click", () => chooseScene(randomScene(state.scene, state.sceneFilter)));
 el.historyBtn.addEventListener("click", openHistory);
 el.closeHistory.addEventListener("click", closeHistory);
 el.historyBackdrop.addEventListener("click", event => { if (event.target === el.historyBackdrop) closeHistory(); });
@@ -5053,6 +6287,11 @@ el.soundButtons.forEach(button => button.addEventListener("click", () => {
   unlockAudio();
   chime(true);
 }));
+el.chimeVolume.addEventListener("input", () => {
+  state.chimeVolume = clamp(el.chimeVolume.value, 70, 0, 100);
+  persist();
+});
+el.chimeVolume.addEventListener("change", () => { unlockAudio(); chime(true); });
 el.auto.addEventListener("click", () => {
   state.auto = !state.auto;
   el.auto.setAttribute("aria-checked", String(state.auto));
@@ -5168,6 +6407,29 @@ el.ideaInput.addEventListener("keydown", event => {
 });
 el.ideaReset.addEventListener("click", restoreDefaultIdeas);
 el.breakIdeaNext.addEventListener("click", () => newBreakIdea());
+el.ideaBtn.addEventListener("click", openIdeas);
+el.closeIdeas.addEventListener("click", closeIdeas);
+el.ideasBackdrop.addEventListener("click", event => { if (event.target === el.ideasBackdrop) closeIdeas(); });
+el.catchAdd.addEventListener("click", () => {
+  addCaughtIdea(el.catchInput.value);
+  el.catchInput.value = "";
+  el.catchInput.focus();
+});
+el.catchInput.addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  addCaughtIdea(el.catchInput.value);
+  el.catchInput.value = "";
+});
+el.caughtClear.addEventListener("click", () => {
+  const done = state.ideas.filter(idea => idea.done).length;
+  state.ideas = state.ideas.filter(idea => !idea.done);
+  persist();
+  renderIdeaBadge();
+  renderCaughtList();
+  renderCaughtIdeas();
+  showToast(done ? "cleared " + done + " done idea" + (done === 1 ? "" : "s") : "nothing done yet");
+});
 el.prayerChip.addEventListener("click", openPrayer);
 el.closePrayer.addEventListener("click", closePrayer);
 el.prayerBackdrop.addEventListener("click", event => { if (event.target === el.prayerBackdrop) closePrayer(); });
@@ -5367,6 +6629,9 @@ document.addEventListener("keydown", event => {
   if (key === "1") { setMode("focus"); return; }
   if (key === "2") { setMode("short"); return; }
   if (key === "3") { setMode("long"); return; }
+  if (key === "i") { openIdeas(); return; }
+  if (key === "+" || key === "=") { extendSession(5); return; }
+  if (key === "-" || key === "_") { extendSession(-5); return; }
   if (key === "t") {
     event.preventDefault();
     if (el.body.classList.contains("focus-mode")) setFocusMode(false);
@@ -5431,8 +6696,8 @@ window.addEventListener("storage", event => {
       fresh.sessionLog.forEach(entry => { if (!seen.has(entry.at)) state.sessionLog.push(entry); });
       state.sessionLog.sort((a, b) => b.at - a.at);
       state.sessionLog = state.sessionLog.slice(0, 400);
-      render();
     }
+    adoptSharedSettings(fresh);
   }
 });
 
