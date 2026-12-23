@@ -104,9 +104,13 @@ body.is-running .sky::after { opacity: .74; }
   filter: blur(34px);
   opacity: .84;
   animation: drift 18s ease-in-out infinite alternate-reverse;
-  transition: opacity 1.5s ease;
+  transition: opacity 1.5s ease, filter 2s ease;
 }
 body.is-running .glow { opacity: 1; }
+/* the last minute of a focus session warms up gently */
+body.is-ending .glow { opacity: 1; filter: blur(40px) saturate(1.25); }
+body.is-ending .sky::after { opacity: .88; }
+body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
 
 @keyframes drift {
   from { transform: translate3d(-2%, -1%, 0) scale(1); }
@@ -304,7 +308,13 @@ body.is-running .glow { opacity: 1; }
 }
 
 /* --- particles: rain, snow, fireflies, dust, steam --- */
-.particle { position: absolute; top: -12%; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.particle {
+  position: absolute;
+  top: var(--top, -12%);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
 .particle.rain {
   width: 1.5px; height: var(--h, 70px);
   background: linear-gradient(180deg, transparent, rgba(215, 238, 255, .62));
@@ -316,12 +326,14 @@ body.is-running .glow { opacity: 1; }
   animation: particle-snow var(--dur, 4s) linear var(--delay, 0s) infinite;
 }
 .particle.fireflies, .particle.dust {
+  --top: 68%;
   width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
   background: var(--c1, var(--accent-2));
   box-shadow: 0 0 9px var(--c1, var(--accent));
   animation: particle-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 .particle.steam {
+  --top: 56%;
   width: var(--w, 40px); height: var(--h, 80px); border-radius: 50%;
   background: radial-gradient(circle, var(--c1, rgba(255, 235, 210, .35)), transparent 70%);
   filter: blur(12px);
@@ -366,12 +378,12 @@ body.is-running .glow { opacity: 1; }
   100% { transform: translate3d(var(--drift, 20px), 108vh, 0); opacity: 0; }
 }
 @keyframes particle-float {
-  from { transform: translate3d(0, 16vh, 0) scale(.7); opacity: .25; }
-  to   { transform: translate3d(var(--drift, 18px), -22vh, 0) scale(1.15); opacity: .9; }
+  from { transform: translate3d(0, 10vh, 0) scale(.7); opacity: .25; }
+  to   { transform: translate3d(var(--drift, 18px), -18vh, 0) scale(1.15); opacity: .9; }
 }
 @keyframes particle-steam {
-  from { transform: translate3d(0, 12vh, 0) scale(.9); opacity: .18; }
-  to   { transform: translate3d(var(--drift, -12px), -16vh, 0) scale(1.2); opacity: .7; }
+  from { transform: translate3d(0, 6vh, 0) scale(.9); opacity: .18; }
+  to   { transform: translate3d(var(--drift, -12px), -18vh, 0) scale(1.2); opacity: .7; }
 }
 
 /* ============================================================
@@ -418,7 +430,7 @@ body[data-scene="matcha-cloud"] {
   --bg: linear-gradient(150deg, #eaf1e3 0%, #d3e4cb 52%, #f4f5e9 100%);
   --ink: #22372a; --muted: #4a614f;
   --panel: rgba(255, 255, 255, .72); --line: rgba(42, 82, 54, .12);
-  --accent: #4e9a70; --accent-2: #2f6f4e; --track: rgba(50, 110, 70, .12);
+  --accent: #4e9a70; --accent-2: #2f6f4e; --accent-text: #2f6f4e; --track: rgba(50, 110, 70, .12);
   --glow-a: rgba(150, 205, 155, .34); --glow-b: rgba(224, 214, 150, .28);
   --chip: rgba(255, 255, 255, .58); --shadow: 0 30px 80px rgba(60, 90, 60, .18);
   --on-accent: #102419;
@@ -427,7 +439,7 @@ body[data-scene="rose-steam"] {
   --bg: linear-gradient(150deg, #f5e7e6 0%, #e7c7cd 52%, #f9eff1 100%);
   --ink: #403037; --muted: #6d4e58;
   --panel: rgba(255, 250, 250, .74); --line: rgba(120, 70, 80, .12);
-  --accent: #c76f84; --accent-2: #9c4f66; --track: rgba(160, 90, 110, .12);
+  --accent: #c76f84; --accent-2: #9c4f66; --accent-text: #9c4f66; --track: rgba(160, 90, 110, .12);
   --glow-a: rgba(230, 160, 175, .36); --glow-b: rgba(200, 180, 210, .28);
   --chip: rgba(255, 255, 255, .58); --shadow: 0 30px 80px rgba(110, 60, 75, .18);
   --on-accent: #2c121a;
@@ -445,7 +457,7 @@ body[data-scene="lavender-haze"] {
   --bg: linear-gradient(150deg, #e9e5f5 0%, #cec6e8 52%, #f3f0fa 100%);
   --ink: #332d48; --muted: #574e73;
   --panel: rgba(255, 255, 255, .72); --line: rgba(80, 65, 125, .13);
-  --accent: #7858bc; --accent-2: #6246a3; --track: rgba(110, 85, 170, .12);
+  --accent: #7858bc; --accent-2: #6246a3; --accent-text: #6246a3; --track: rgba(110, 85, 170, .12);
   --glow-a: rgba(178, 156, 230, .36); --glow-b: rgba(200, 200, 245, .30);
   --chip: rgba(255, 255, 255, .58); --shadow: 0 30px 80px rgba(70, 55, 110, .18);
   --on-accent: #ffffff;
@@ -463,7 +475,7 @@ body[data-scene="peach-terrace"] {
   --bg: linear-gradient(150deg, #f8ede3 0%, #f3cfb8 52%, #f9eade 100%);
   --ink: #4a332c; --muted: #785447;
   --panel: rgba(255, 250, 246, .74); --line: rgba(150, 90, 60, .13);
-  --accent: #e39170; --accent-2: #c96a4f; --track: rgba(190, 110, 80, .12);
+  --accent: #e39170; --accent-2: #c96a4f; --accent-text: #b0553c; --track: rgba(190, 110, 80, .12);
   --glow-a: rgba(245, 175, 140, .34); --glow-b: rgba(220, 150, 170, .26);
   --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(130, 70, 50, .16);
   --on-accent: #2b170e;
@@ -472,7 +484,7 @@ body[data-scene="snow-lodge"] {
   --bg: linear-gradient(155deg, #d9e9f2 0%, #b9d4e6 50%, #eaf3f8 100%);
   --ink: #24384a; --muted: #486275;
   --panel: rgba(255, 255, 255, .74); --line: rgba(50, 90, 120, .13);
-  --accent: #6ba6cc; --accent-2: #3d7fa8; --track: rgba(90, 150, 190, .12);
+  --accent: #6ba6cc; --accent-2: #3d7fa8; --accent-text: #34739c; --track: rgba(90, 150, 190, .12);
   --glow-a: rgba(150, 205, 235, .34); --glow-b: rgba(235, 180, 120, .22);
   --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(60, 95, 125, .16);
   --on-accent: #0e2333;
@@ -499,7 +511,7 @@ body[data-scene="sunlit-attic"] {
   --bg: linear-gradient(150deg, #fbf3d9 0%, #f6dfa4 52%, #fff7e2 100%);
   --ink: #4a3b1f; --muted: #6e5c35;
   --panel: rgba(255, 252, 240, .74); --line: rgba(140, 105, 40, .13);
-  --accent: #d9a441; --accent-2: #b97c22; --track: rgba(180, 140, 50, .12);
+  --accent: #d9a441; --accent-2: #b97c22; --accent-text: #9e6719; --track: rgba(180, 140, 50, .12);
   --glow-a: rgba(250, 215, 130, .36); --glow-b: rgba(230, 190, 110, .26);
   --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 90, 30, .16);
   --on-accent: #2c1e08;
@@ -544,7 +556,7 @@ body[data-scene="autumn-park"] {
   --bg: linear-gradient(150deg, #f8eedf 0%, #eccfa8 52%, #faf1e2 100%);
   --ink: #3e2b1e; --muted: #7d604c;
   --panel: rgba(255, 250, 242, .76); --line: rgba(150, 90, 50, .13);
-  --accent: #c77b45; --accent-2: #9e4f2e; --track: rgba(180, 110, 65, .12);
+  --accent: #c77b45; --accent-2: #9e4f2e; --accent-text: #9e4f2e; --track: rgba(180, 110, 65, .12);
   --glow-a: rgba(240, 180, 115, .34); --glow-b: rgba(205, 130, 85, .24);
   --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 70, 35, .16);
   --on-accent: #2b170c;
@@ -553,7 +565,7 @@ body[data-scene="zen-koi"] {
   --bg: linear-gradient(150deg, #eef2e8 0%, #d5e5d8 52%, #f4f5ec 100%);
   --ink: #22392f; --muted: #557266;
   --panel: rgba(255, 255, 252, .76); --line: rgba(60, 110, 88, .13);
-  --accent: #5d9c83; --accent-2: #3d7a63; --track: rgba(80, 140, 115, .12);
+  --accent: #5d9c83; --accent-2: #3d7a63; --accent-text: #3d7a63; --track: rgba(80, 140, 115, .12);
   --glow-a: rgba(150, 205, 180, .32); --glow-b: rgba(190, 215, 195, .26);
   --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(50, 85, 65, .16);
   --on-accent: #ffffff;
@@ -612,7 +624,7 @@ body[data-scene="zen-koi"] {
   cursor: pointer;
   transition: color .3s, border-color .3s, transform .25s var(--ease);
 }
-.scene-pill:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-2px); }
+.scene-pill:hover { color: var(--accent-text, var(--accent)); border-color: var(--accent); transform: translateY(-2px); }
 .scene-pill .dot {
   width: 9px; height: 9px; border-radius: 50%;
   background: var(--accent);
@@ -631,7 +643,7 @@ body[data-scene="zen-koi"] {
   transition: color .25s, transform .25s var(--ease), border-color .25s;
 }
 .icon-btn:hover { color: var(--ink); transform: translateY(-2px); border-color: var(--accent); }
-.icon-btn.active { color: var(--accent); border-color: var(--accent); }
+.icon-btn.active { color: var(--accent-text, var(--accent)); border-color: var(--accent); }
 .icon-btn:focus-visible, .mode:focus-visible, .scene-pill:focus-visible,
 .segment button:focus-visible, .presets button:focus-visible, .scene-option:focus-visible,
 .primary-btn:focus-visible, .secondary-btn:focus-visible, .switch:focus-visible {
@@ -866,7 +878,7 @@ footer {
   font: inherit; font-size: .72rem; font-weight: 700; color: var(--ink); opacity: .85;
   cursor: pointer; transition: opacity .25s, color .25s, background .25s;
 }
-.today-stats:hover { opacity: 1; color: var(--accent); background: var(--chip); }
+.today-stats:hover { opacity: 1; color: var(--accent-text, var(--accent)); background: var(--chip); }
 .today-stats:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .today-stats svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -924,8 +936,9 @@ footer {
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
 }
+.group-label[hidden] { display: none; }
 .group-label:first-of-type { margin-top: 8px; }
 .rows {
   background: var(--chip);
@@ -1217,7 +1230,7 @@ footer {
 .day.empty .bar { background: var(--track); box-shadow: none; }
 .day .val { font-size: .66rem; font-weight: 700; color: var(--muted); }
 .day .lbl { font-size: .68rem; font-weight: 700; color: var(--muted); }
-.day.today .lbl { color: var(--accent); }
+.day.today .lbl { color: var(--accent-text, var(--accent)); }
 
 .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px; }
 .more-grid button {
@@ -1353,7 +1366,7 @@ body.has-new .more-grid [data-action="help"]::after {
   display: flex; justify-content: space-between; gap: 8px;
   font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: 7px;
 }
-.goal-progress .goal-head strong { color: var(--accent); }
+.goal-progress .goal-head strong { color: var(--accent-text, var(--accent)); }
 .goal-track {
   height: 8px; border-radius: 999px; background: var(--track); overflow: hidden;
 }
@@ -1363,6 +1376,30 @@ body.has-new .more-grid [data-action="help"]::after {
   box-shadow: 0 0 12px var(--glow-a);
   transition: width .5s var(--ease);
 }
+
+.sheet:focus { outline: none; }
+.session-log { display: flex; flex-direction: column; gap: 8px; }
+.session-log:empty { display: none; }
+.session-log .log-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 10px 13px; border-radius: 13px;
+  border: 1px solid var(--line); background: var(--chip);
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  transition: border-color .25s, transform .25s var(--ease);
+}
+.session-log .log-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+.session-log .log-item.plain { cursor: default; }
+.session-log .log-item.plain:hover { border-color: var(--line); transform: none; }
+.session-log .log-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.session-log .log-time {
+  flex: 0 0 auto; font-size: .7rem; font-weight: 700;
+  color: var(--accent-text, var(--accent)); font-variant-numeric: tabular-nums;
+}
+.session-log .log-task {
+  flex: 1; min-width: 0; font-size: .82rem; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.session-log .log-mins { flex: 0 0 auto; font-size: .7rem; font-weight: 700; color: var(--muted); }
 
 @media (forced-colors: active) {
   .ring-track { stroke: CanvasText; }
@@ -1385,6 +1422,8 @@ body.is-hidden .particle {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .particle { opacity: .45 !important; }
+  .p-ring { opacity: .35 !important; }
 }
 </style>
 </head>
@@ -1435,14 +1474,14 @@ body.is-hidden .particle {
 
     <main>
       <div class="stage stage-top">
-        <div class="modes" role="tablist" aria-label="Timer mode">
-          <button class="mode active" type="button" role="tab" aria-selected="true" aria-controls="timer-panel" data-mode="focus">focus</button>
-          <button class="mode" type="button" role="tab" aria-selected="false" aria-controls="timer-panel" data-mode="short">short break</button>
-          <button class="mode" type="button" role="tab" aria-selected="false" aria-controls="timer-panel" data-mode="long">long break</button>
+        <div class="modes" role="group" aria-label="Timer mode">
+          <button class="mode active" type="button" aria-pressed="true" data-mode="focus">focus</button>
+          <button class="mode" type="button" aria-pressed="false" data-mode="short">short break</button>
+          <button class="mode" type="button" aria-pressed="false" data-mode="long">long break</button>
         </div>
       </div>
 
-      <div class="timer" id="timer-panel" role="tabpanel" aria-label="Timer">
+      <div class="timer" id="timer-panel" aria-label="Timer">
         <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
           <path class="ring-track" id="ring-track" />
           <path class="ring-progress" id="ring" />
@@ -1488,7 +1527,7 @@ body.is-hidden .particle {
       <div class="sheet-head">
         <div>
           <h2 id="sheet-title">settings</h2>
-          <p>make this place yours</p>
+          <p>make this place yours · changes apply instantly</p>
         </div>
         <button id="close-settings" class="icon-btn" type="button" aria-label="Close settings">×</button>
       </div>
@@ -1553,6 +1592,7 @@ body.is-hidden .particle {
             <button type="button" data-ambience-kind="rain" class="active" aria-pressed="true">rain</button>
             <button type="button" data-ambience-kind="wind" aria-pressed="false">wind</button>
             <button type="button" data-ambience-kind="fire" aria-pressed="false">fire</button>
+            <button type="button" data-ambience-kind="waves" aria-pressed="false">waves</button>
           </div>
         </div>
         <div class="row">
@@ -1583,6 +1623,10 @@ body.is-hidden .particle {
           <span class="label">scene shuffle<span class="sub">a fresh mood every session</span></span>
           <button id="scene-auto-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Change scene each session"></button>
         </div>
+        <div class="row">
+          <span class="label">scene follows the clock<span class="sub">morning light, evening fires, quiet nights</span></span>
+          <button id="scene-clock-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Scene follows the clock"></button>
+        </div>
       </div>
 
       <span class="group-label">data</span>
@@ -1602,7 +1646,7 @@ body.is-hidden .particle {
         </div>
       </div>
 
-      <button id="save" class="primary-btn wide" type="button">save &amp; close</button>
+      <button id="save" class="primary-btn wide" type="button">done ✨</button>
     </div>
   </div>
 
@@ -1635,6 +1679,8 @@ body.is-hidden .particle {
       </div>
       <div class="history-summary" id="history-summary"></div>
       <div class="goal-progress" id="goal-progress"></div>
+      <span class="group-label" id="log-label" hidden>today's moments</span>
+      <div class="session-log" id="session-log" aria-label="Completed focus sessions today"></div>
       <span class="group-label">last 7 days</span>
       <div class="history-chart" id="history-chart" aria-label="Focus minutes over the last 7 days"></div>
     </div>
@@ -1690,6 +1736,8 @@ body.is-hidden .particle {
           <div class="row"><span class="label">c<span class="sub">open scenes</span></span></div>
           <div class="row"><span class="label">s<span class="sub">open settings</span></span></div>
           <div class="row"><span class="label">h<span class="sub">open history</span></span></div>
+          <div class="row"><span class="label">1 2 3<span class="sub">focus · short · long break</span></span></div>
+          <div class="row"><span class="label">t<span class="sub">jump to your task</span></span></div>
           <div class="row"><span class="label">? (shift + /)<span class="sub">show this help</span></span></div>
           <div class="row"><span class="label">esc<span class="sub">close sheets</span></span></div>
         </div>
@@ -1697,16 +1745,16 @@ body.is-hidden .particle {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div><strong>the cozy upgrade</strong><span>20 worlds · calmer timer · better focus</span></div>
-          <span class="version-pill">v1.2</span>
+          <div><strong>the mindful rhythm</strong><span>honest timer · warmer scenes · little rituals</span></div>
+          <span class="version-pill">v1.3</span>
         </div>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌍</span><div>6 new scenes<em>aurora · train · lanterns · reef · autumn · koi</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎨</span><div>all 20 scenes refreshed<em>fresh motion, depth, smooth fades</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏱️</span><div>clean centered timer<em>no clutter, just the focus</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎧</span><div>scene-matched ambience<em>rain · wind · fire + wake lock</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⌨️</span><div>new shortcuts<em>x skip · m mute · f fullscreen</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>little fixes<em>mobile buttons, rhythm, contrast</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕯️</span><div>scenes come alive<em>steam, fireflies &amp; dust where they belong</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏳</span><div>no lost sessions<em>overnight finishes, resets &amp; cycles fixed</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📝</span><div>today's moments<em>your focus log lives in history</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌊</span><div>waves soundscape<em>a fourth synth for the water scenes</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌅</span><div>scene follows the clock<em>recent moods close at hand</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>little polish<em>final-minute glow, contrast, shortcuts</em></div></div>
         </div>
       </div>
     </div>
@@ -1843,7 +1891,7 @@ const SCENES = [
         P("shape", "11%", "47%", "22%", "4.5%", { c1: "#5b3423", c2: "#2e1a12", round: true, radius: "50%" }),
         P("flat", "14%", "54%", "16%", "1%", { c1: "rgba(255,235,215,.25)" })
       ],
-      near: [], weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "11%", w: "22%" })]
+      near: [], weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "11%", w: "22%", y: "52%" })]
     }
   },
   {
@@ -1881,7 +1929,7 @@ const SCENES = [
         P("bloom", "14%", "70%", "22%", null, { c1: "#c76f84", petal: "rgba(255,220,228,.9)" }),
         P("bloom", "78%", "62%", "12%", null, { c1: "#c76f84", petal: "rgba(255,225,232,.85)", o: ".88" })
       ],
-      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "18%", w: "64%" })]
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "18%", w: "64%", y: "70%" })]
     }
   },
   {
@@ -1903,7 +1951,7 @@ const SCENES = [
       ],
       weather: [
         P("weather", 0, 0, null, null, { kind: "embers", x: "43%", w: "10%", y: "90%", c1: "#ffb56b" }),
-        P("weather", 0, 0, null, null, { kind: "dust", c1: "#ffe0a0" })
+        P("weather", 0, 0, null, null, { kind: "dust", y: "55%", c1: "#ffe0a0" })
       ]
     }
   },
@@ -1927,7 +1975,7 @@ const SCENES = [
     }
   },
   {
-    id: "ocean-cabin", name: "ocean cabin", swatch: "#6fd4d0", ambience: "rain",
+    id: "ocean-cabin", name: "ocean cabin", swatch: "#6fd4d0", ambience: "waves",
     preview: "linear-gradient(135deg, #061a2b, #0d3c50 55%, #6fd4d0)", hint: "slow ripples at night", halo: .2,
     layers: {
       far: [
@@ -1986,7 +2034,7 @@ const SCENES = [
       near: [],
       weather: [
         P("weather", 0, 0, null, null, { kind: "snow" }),
-        P("weather", 0, 0, null, null, { kind: "steam", x: "77%", w: "5%" })
+        P("weather", 0, 0, null, null, { kind: "steam", x: "77%", w: "5%", y: "62%" })
       ]
     }
   },
@@ -2010,7 +2058,7 @@ const SCENES = [
         P("flat", "93%", "60%", "9%", "40%", { c1: "#05140d", clip: CLIP.pine, o: ".85" }),
         P("shape", 0, "78%", "100%", "22%", { c1: "rgba(6,30,18,0)", c2: "rgba(6,30,18,.58)" })
       ],
-      weather: [P("weather", 0, 0, null, null, { kind: "fireflies", c1: "#d9f2b0" })]
+      weather: [P("weather", 0, 0, null, null, { kind: "fireflies", y: "60%", c1: "#d9f2b0" })]
     }
   },
   {
@@ -2033,7 +2081,7 @@ const SCENES = [
         P("patch", "64%", "86%", "22%", "10%", { c1: "rgba(130,215,255,.2)", blur: "16px" }),
         P("rail", 0, "74%", "100%", "26%", { c1: "rgba(230,130,220,.12)", gap: "7vw" })
       ],
-      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "rgba(200,160,255,.4)" })]
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "55%", c1: "rgba(200,160,255,.4)" })]
     }
   },
   {
@@ -2049,7 +2097,7 @@ const SCENES = [
         P("shape", "11%", "29%", "4%", "4%", { c1: "rgba(130,90,45,.32)", round: true, radius: "4px" })
       ],
       near: [P("shape", 0, "76%", "100%", "24%", { c1: "rgba(190,145,70,.1)", c2: "rgba(150,105,45,.3)" })],
-      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "14%", w: "40%", c1: "rgba(200,160,80,.6)" })]
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "14%", w: "40%", y: "42%", c1: "rgba(200,160,80,.6)" })]
     }
   },
 
@@ -2075,7 +2123,7 @@ const SCENES = [
         P("shape", "80%", "58%", "14%", "42%", { c1: "#071b22", c2: "#0b2a30", clip: CLIP.pine, o: ".9" }),
         P("shape", "90%", "66%", "9%", "34%", { c1: "#081e25", c2: "#0d2e34", clip: CLIP.pine, o: ".85" })
       ],
-      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "rgba(200,245,255,.75)" })]
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "60%", c1: "rgba(200,245,255,.75)" })]
     }
   },
   {
@@ -2130,7 +2178,7 @@ const SCENES = [
     }
   },
   {
-    id: "kelp-reef", name: "kelp reef", swatch: "#7ce0d8", ambience: "wind",
+    id: "kelp-reef", name: "kelp reef", swatch: "#7ce0d8", ambience: "waves",
     preview: "linear-gradient(135deg, #041c26, #0b4350 55%, #7ce0d8)", hint: "slow underwater light", halo: .18,
     layers: {
       far: [
@@ -2175,7 +2223,7 @@ const SCENES = [
     }
   },
   {
-    id: "zen-koi", name: "koi pond", swatch: "#5d9c83", ambience: "rain",
+    id: "zen-koi", name: "koi pond", swatch: "#5d9c83", ambience: "waves",
     preview: "linear-gradient(135deg, #eef2e8, #d5e5d8 55%, #5d9c83)", hint: "ripples and still stones", halo: .1, light: true,
     layers: {
       far: [
@@ -2208,6 +2256,16 @@ const PRESETS = {
 };
 
 const STORE_KEY = "cozy-pomodoro-v1";
+const CURRENT_VERSION = "1.3";
+const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
+const CLOCK_SCENES = {
+  morning:  ["sunlit-attic", "peach-terrace", "matcha-cloud", "autumn-park"],
+  day:      ["matcha-cloud", "zen-koi", "lavender-haze", "autumn-park"],
+  evening:  ["cairo-dusk", "lantern-market", "peach-terrace", "autumn-park"],
+  night:    ["midnight-mint", "forest-nook", "aurora-glade", "night-train", "neon-alley",
+             "ocean-cabin", "kelp-reef", "rainy-window", "honey-lamp", "cocoa-evening",
+             "snow-lodge", "rose-steam"]
+};
 function ringLength() {
   const r = state.ringShape === "square" ? 88 : 182;
   return 2 * (364 + 364) - 8 * r + 2 * Math.PI * r;
@@ -2258,6 +2316,8 @@ const el = {
   historyBtn: document.getElementById("history-btn"),
   historySummary: document.getElementById("history-summary"),
   historyChart: document.getElementById("history-chart"),
+  logLabel: document.getElementById("log-label"),
+  sessionLog: document.getElementById("session-log"),
   toast: document.getElementById("toast"),
   backdrop: document.getElementById("backdrop"),
   scenesBackdrop: document.getElementById("scenes-backdrop"),
@@ -2308,11 +2368,13 @@ const el = {
   auto: document.getElementById("auto-toggle"),
   notify: document.getElementById("notify-toggle"),
   sceneAuto: document.getElementById("scene-auto-toggle"),
+  sceneClock: document.getElementById("scene-clock-toggle"),
   ringButtons: [...document.querySelectorAll("[data-ring-shape]")],
   presets: [...document.querySelectorAll("[data-preset]")],
 };
 
 function clamp(value, fallback, min, max) {
+  if (value == null || String(value).trim() === "") return fallback;
   const n = Number(value);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
 }
@@ -2320,17 +2382,28 @@ function load() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
   catch { return {}; }
 }
-function todayKey() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function dateKeyFrom(date = new Date()) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
 }
+function todayKey() { return dateKeyFrom(); }
 
+function clockPool(date = new Date()) {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) return CLOCK_SCENES.morning;
+  if (hour >= 12 && hour < 17) return CLOCK_SCENES.day;
+  if (hour >= 17 && hour < 22) return CLOCK_SCENES.evening;
+  return CLOCK_SCENES.night;
+}
 function timeOfDayScene() {
-  const hour = new Date().getHours();
-  if (hour >= 5 && hour < 12) return "sunlit-attic";
-  if (hour >= 12 && hour < 17) return "matcha-cloud";
-  if (hour >= 17 && hour < 22) return "cairo-dusk";
-  return "midnight-mint";
+  const pool = clockPool();
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function syncSceneClock(force = false) {
+  if (!state.sceneClock) return;
+  const pool = clockPool();
+  if (!force && pool.includes(state.scene)) return;
+  const candidates = pool.filter(id => id !== state.scene);
+  applyScene(candidates[Math.floor(Math.random() * candidates.length)] || pool[0]);
 }
 
 function randomScene(current) {
@@ -2365,6 +2438,19 @@ function normalize(raw, defaultScene = "cairo-dusk") {
       focusSeconds: Math.max(today.focusSeconds, stats.focusSeconds),
     };
   }
+  const sessionLog = Array.isArray(s.sessionLog)
+    ? s.sessionLog
+        .filter(entry => entry && typeof entry === "object" && Number.isFinite(Number(entry.at)) && Number(entry.at) > 0)
+        .slice(0, 400)
+        .map(entry => ({
+          at: Math.round(Number(entry.at)),
+          minutes: Math.max(1, Math.min(180, Math.round(Number(entry.minutes) || 25))),
+          task: typeof entry.task === "string" ? entry.task.slice(0, 60) : "",
+        }))
+    : [];
+  const recentScenes = Array.isArray(s.recentScenes)
+    ? [...new Set(s.recentScenes.filter(id => SCENES.some(scene => scene.id === id)))].slice(0, 4)
+    : [];
   const durations = {
     focus: clamp(s.durations?.focus, 25, 1, 90) * 60,
     short: clamp(s.durations?.short, 5, 1, 60) * 60,
@@ -2397,12 +2483,15 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     dailyGoal: clamp(s.dailyGoal, 8, 1, 24),
     taskGoal: clamp(s.taskGoal, 4, 0, 8),
     taskDone: Math.max(0, Math.round(Number(s.taskDone) || 0)),
+    taskCelebrated: s.taskCelebrated === true,
+    sessionLog,
+    recentScenes,
     savedRemaining,
     timer,
     sound: s.sound !== false,
     soundStyle: ["bell", "soft", "wood"].includes(s.soundStyle) ? s.soundStyle : "bell",
     ambience: s.ambience === true,
-    ambienceKind: ["rain", "wind", "fire"].includes(s.ambienceKind) ? s.ambienceKind : "rain",
+    ambienceKind: ["rain", "wind", "fire", "waves"].includes(s.ambienceKind) ? s.ambienceKind : "rain",
     ambienceVolume: clamp(s.ambienceVolume, 35, 0, 100),
     ambienceFollow: s.ambienceFollow !== false,
     ambienceMatch: s.ambienceMatch === true,
@@ -2410,8 +2499,10 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     auto: s.auto === true,
     notify: s.notify === true,
     sceneAuto: s.sceneAuto === true,
+    sceneClock: s.sceneClock === true,
+    focusMode: s.focusMode === true,
     ringShape: s.ringShape === "square" ? "square" : "circle",
-    seenWhatsNew: s.seenWhatsNew === true,
+    seenVersion: typeof s.seenVersion === "string" ? s.seenVersion : (s.seenWhatsNew === true ? "1.2" : ""),
   };
 }
 
@@ -2434,6 +2525,7 @@ const state = {
   wakeLockObj: null,
   mediaReady: false,
   pendingFinish: false,
+  pendingEndAt: 0,
 };
 
 function settingsPayload() {
@@ -2446,6 +2538,9 @@ function settingsPayload() {
     dailyGoal: state.dailyGoal,
     taskGoal: state.taskGoal,
     taskDone: state.taskDone,
+    taskCelebrated: state.taskCelebrated,
+    sessionLog: state.sessionLog,
+    recentScenes: state.recentScenes,
     savedRemaining: state.savedRemaining,
     timer: {
       mode: state.mode,
@@ -2464,8 +2559,10 @@ function settingsPayload() {
     auto: state.auto,
     notify: state.notify,
     sceneAuto: state.sceneAuto,
+    sceneClock: state.sceneClock,
+    focusMode: state.focusMode,
     ringShape: state.ringShape,
-    seenWhatsNew: state.seenWhatsNew,
+    seenVersion: state.seenVersion,
     durations: {
       focus: state.durations.focus / 60,
       short: state.durations.short / 60,
@@ -2479,7 +2576,7 @@ let ready = false;
 function persist() {
   if (!ready) return;
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(settingsPayload()));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ ...settingsPayload(), _tab: TAB_ID }));
   } catch { /* private mode, no big deal */ }
 }
 
@@ -2655,10 +2752,19 @@ function highlightScene(id) {
   });
 }
 
+function sortSceneOptions() {
+  const order = [...new Set([...state.recentScenes, ...SCENES.map(scene => scene.id)])];
+  order.forEach(id => {
+    const option = [...el.sceneGrid.children].find(node => node.dataset.scene === id);
+    if (option) el.sceneGrid.appendChild(option);
+  });
+}
+
 function applyScene(id, animate = true) {
   const scene = SCENES.find(s => s.id === id);
   if (!scene) return;
   state.scene = id;
+  state.recentScenes = [id, ...state.recentScenes.filter(seen => seen !== id)].slice(0, 4);
   el.body.dataset.scene = id;
   el.body.dataset.light = scene.light ? "true" : "false";
   el.body.style.setProperty("--halo-opacity", String(scene.halo || 0));
@@ -2669,6 +2775,7 @@ function applyScene(id, animate = true) {
   if (theme && el.themeMeta) el.themeMeta.setAttribute("content", theme[0]);
   lastFavicon = "";
   updateFavicon(formatTime(state.remaining));
+  sortSceneOptions();
   highlightScene(id);
 
   const sky = el.art.parentElement;
@@ -2736,7 +2843,7 @@ let lastButton = "";
 let lastRingShape = "";
 let lastFavicon = "";
 let lastStatsText = "";
-let lastMediaTitle = "";
+let lastMediaKey = "";
 let lastPlaybackState = "";
 
 const BREAK_PROMPTS = [
@@ -2798,12 +2905,14 @@ function syncMediaSession() {
       ms.setActionHandler("nexttrack", () => skip());
     } catch { /* optional */ }
   }
-  const title = formatTime(state.remaining) + " · " + state.mode;
-  if (title !== lastMediaTitle && typeof MediaMetadata !== "undefined") {
-    lastMediaTitle = title;
+  const taskName = el.task ? el.task.value.trim().slice(0, 28) : "";
+  const minute = formatTime(Math.floor(state.remaining / 60) * 60);
+  const key = minute + "|" + state.mode + "|" + taskName;
+  if (key !== lastMediaKey && typeof MediaMetadata !== "undefined") {
+    lastMediaKey = key;
     try {
       ms.metadata = new MediaMetadata({
-        title,
+        title: minute + " · " + state.mode + (taskName ? " · " + taskName : ""),
         artist: "cozy pomodoroo",
         artwork: el.favicon && el.favicon.href
           ? [{ src: el.favicon.href, sizes: "64x64", type: "image/svg+xml" }] : []
@@ -2846,6 +2955,7 @@ function render() {
     lastTitle = title;
   }
   el.body.dataset.mode = state.mode;
+  el.body.classList.toggle("is-ending", state.running && state.mode === "focus" && state.remaining <= 60);
 
   if (state.ringShape !== lastRingShape) {
     syncRingPath();
@@ -2865,8 +2975,7 @@ function render() {
   el.modes.forEach(button => {
     const active = button.dataset.mode === state.mode;
     button.classList.toggle("active", active);
-    button.setAttribute("aria-selected", String(active));
-    button.tabIndex = active ? 0 : -1;
+    button.setAttribute("aria-pressed", String(active));
   });
 
   const inCycle = state.completed % state.beforeLong;
@@ -2923,13 +3032,24 @@ function stop() {
 
 function toggle() { state.running ? pause() : start(); }
 
-function setMode(mode) {
+function setMode(mode, clearTarget = false) {
+  if (mode === state.mode && !clearTarget) return;
   stop();
   if (state.mode === "long" && mode !== "long") state.completed = 0;
   if (state.mode !== mode && state.remaining > 1) state.savedRemaining[state.mode] = state.remaining;
+  if (clearTarget) delete state.savedRemaining[mode];
   state.mode = mode;
   state.remaining = state.savedRemaining[mode] ?? state.durations[mode];
   announce(mode + " mode, " + formatTime(state.remaining) + " remaining");
+  persist();
+  render();
+}
+
+function resetTimer() {
+  stop();
+  delete state.savedRemaining[state.mode];
+  state.remaining = state.durations[state.mode];
+  announce(state.mode + " timer reset");
   persist();
   render();
 }
@@ -2960,26 +3080,40 @@ function notifyComplete(wasFocus, message) {
   } catch { /* notifications are optional */ }
 }
 
-function finish(countSession = true, skipped = false, quiet = false) {
+function finish(countSession = true, skipped = false, quiet = false, creditAt = null) {
   refreshDay();
   let goalReached = false;
+  let goalHit = false;
   const finishedMode = state.mode;
   const wasFocus = state.mode === "focus";
   const wasLong = state.mode === "long";
   let next = "focus";
   if (wasFocus) {
     if (countSession) {
+      const at = creditAt || Date.now();
+      const key = creditAt ? dateKeyFrom(new Date(creditAt)) : state.stats.date;
       state.completed += 1;
-      state.stats.sessions += 1;
-      state.stats.focusSeconds += state.durations.focus;
-      const key = state.stats.date;
+      const isToday = key === state.stats.date;
+      if (isToday) {
+        state.stats.sessions += 1;
+        state.stats.focusSeconds += state.durations.focus;
+        goalHit = state.stats.sessions === state.dailyGoal;
+      }
       const day = state.history[key] || { sessions: 0, focusSeconds: 0 };
       day.sessions += 1;
       day.focusSeconds += state.durations.focus;
       state.history[key] = day;
-      if (el.task.value.trim()) {
+      const task = el.task.value.trim().slice(0, 60);
+      state.sessionLog.unshift({
+        at,
+        minutes: Math.round(state.durations.focus / 60),
+        task,
+      });
+      state.sessionLog = state.sessionLog.slice(0, 400);
+      if (isToday && task) {
         state.taskDone += 1;
-        goalReached = state.taskGoal > 0 && state.taskDone === state.taskGoal;
+        goalReached = state.taskGoal > 0 && !state.taskCelebrated && state.taskDone >= state.taskGoal;
+        if (goalReached) state.taskCelebrated = true;
       }
       const keys = Object.keys(state.history).sort();
       if (keys.length > 365) keys.slice(0, keys.length - 365).forEach(k => delete state.history[k]);
@@ -2996,17 +3130,19 @@ function finish(countSession = true, skipped = false, quiet = false) {
     chime(wasFocus);
     pulseTimer();
     if (state.sceneAuto) applyScene(randomScene(state.scene));
+    else if (state.sceneClock) syncSceneClock();
   }
-  setMode(next);
+  setMode(next, true);
   delete state.savedRemaining[finishedMode];
   persist();
-  if (state.auto) start();
+  if (state.auto && !skipped && !quiet && !creditAt) start();
   const task = el.task.value.trim();
   const prompt = BREAK_PROMPTS[state.stats.sessions % BREAK_PROMPTS.length];
   const message = skipped ? "session skipped"
     : goalReached ? "task goal reached ✨"
-      : (wasFocus ? (task ? "nice work on " + task + " ☕" : "nice work — take a breath ☕")
-        : (wasLong ? "fresh round, go gentle 🌱" : "break over · " + prompt));
+      : goalHit ? "daily goal reached ✨"
+        : (wasFocus ? (task ? "nice work on " + task + " ☕" : "nice work — take a breath ☕")
+          : (wasLong ? "fresh round, go gentle 🌱" : "break over · " + prompt));
   showToast(quiet ? "welcome back · " + message : message);
   announce(message);
   if (!skipped && !quiet) notifyComplete(wasFocus, message);
@@ -3177,6 +3313,15 @@ function buildAmbience() {
     const crackle = ctx.createBiquadFilter();
     crackle.type = "bandpass"; crackle.frequency.value = 1800; crackle.Q.value = 0.8;
     addLayer("crackle", 5, [crackle], 0.55);
+  } else if (state.ambienceKind === "waves") {
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 90;
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 900; lp.Q.value = 0.7;
+    addLayer("brown", 6, [hp, lp], 1.0, { rate: 0.11, depth: 480, target: lp.frequency });
+    const surf = ctx.createBiquadFilter();
+    surf.type = "bandpass"; surf.frequency.value = 1200; surf.Q.value = 0.5;
+    addLayer("white", 4, [surf], 0.22, { rate: 0.09, depth: 0.16, target: "gain" });
   } else {
     const hp = ctx.createBiquadFilter();
     hp.type = "highpass"; hp.frequency.value = 450;
@@ -3308,6 +3453,46 @@ function renderHistory() {
     track.appendChild(fill);
     el.goalProgress.append(head, track);
   }
+
+  if (el.sessionLog) {
+    const today = todayKey();
+    const moments = state.sessionLog
+      .filter(entry => dateKeyFrom(new Date(entry.at)) === today)
+      .slice(0, 8);
+    el.sessionLog.innerHTML = "";
+    if (el.logLabel) el.logLabel.hidden = moments.length === 0;
+    moments.forEach(entry => {
+      const hasTask = !!entry.task;
+      const item = document.createElement(hasTask ? "button" : "div");
+      item.className = "log-item" + (hasTask ? "" : " plain");
+      if (hasTask) {
+        item.type = "button";
+        item.title = "Restore “" + entry.task + "” to the task box";
+        item.addEventListener("click", () => {
+          el.task.value = entry.task;
+          state.taskDone = 0;
+          state.taskCelebrated = false;
+          lastTitle = "";
+          persist();
+          render();
+          closeHistory();
+          showToast("task restored ✨");
+          el.task.focus();
+        });
+      }
+      const time = document.createElement("span");
+      time.className = "log-time";
+      time.textContent = new Date(entry.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const name = document.createElement("span");
+      name.className = "log-task";
+      name.textContent = hasTask ? entry.task : "a quiet focus session";
+      const mins = document.createElement("span");
+      mins.className = "log-mins";
+      mins.textContent = entry.minutes + "m";
+      item.append(time, name, mins);
+      el.sessionLog.appendChild(item);
+    });
+  }
 }
 
 function syncSoundButtons() {
@@ -3344,10 +3529,12 @@ function syncPresets() {
   });
 }
 
-function updateDurations() {
+function updateDurations(progressOverride = null) {
   const wasRunning = state.running;
   const previous = state.durations[state.mode];
-  const progress = previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0;
+  const progress = progressOverride != null
+    ? progressOverride
+    : (previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0);
   stop();
   const kept = {};
   ["focus", "short", "long"].forEach(mode => {
@@ -3364,13 +3551,15 @@ function updateDurations() {
 function applyPreset(key) {
   const p = PRESETS[key];
   if (!p) return;
+  const previous = state.durations[state.mode];
+  const progress = previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0;
   state.durations = { focus: p.focus * 60, short: p.short * 60, long: p.long * 60 };
   state.beforeLong = p.cycle;
   el.focusMin.value = p.focus;
   el.shortMin.value = p.short;
   el.longMin.value = p.long;
   el.cycleCount.value = p.cycle;
-  updateDurations();
+  updateDurations(progress);
   persist();
   syncPresets();
   showToast(buttonLabel(key) + " preset ✨");
@@ -3410,8 +3599,11 @@ function openDialog(backdrop, trigger) {
   openSheets().forEach(b => { b.hidden = true; });
   backdrop.hidden = false;
   syncInert();
-  const first = backdrop.querySelector("button, input:not([type='file'])");
-  if (first) first.focus();
+  const sheet = backdrop.querySelector(".sheet");
+  if (sheet) {
+    sheet.setAttribute("tabindex", "-1");
+    sheet.focus({ preventScroll: true });
+  }
 }
 
 function closeDialog(backdrop) {
@@ -3433,7 +3625,7 @@ function closeAllDialogs() {
 }
 
 function syncChangelogBadge() {
-  const unseen = !state.seenWhatsNew;
+  const unseen = state.seenVersion !== CURRENT_VERSION;
   el.body.classList.toggle("has-new", unseen);
   if (el.menuBadge) el.menuBadge.hidden = !unseen;
 }
@@ -3448,16 +3640,16 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.2 · the cozy update" : "keyboard friends";
-  if (isNew && !state.seenWhatsNew) {
-    state.seenWhatsNew = true;
+  el.helpSubtitle.textContent = isNew ? "v1.3 · the mindful rhythm" : "keyboard friends";
+  if (isNew && state.seenVersion !== CURRENT_VERSION) {
+    state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
     persist();
   }
 }
 
 function openHelp(tab) {
-  syncHelpTab(tab || (state.seenWhatsNew ? "shortcuts" : "whatsnew"));
+  syncHelpTab(tab || (state.seenVersion !== CURRENT_VERSION ? "whatsnew" : "shortcuts"));
   openDialog(el.helpBackdrop, el.menuBtn);
 }
 function closeHelp() { closeDialog(el.helpBackdrop); }
@@ -3478,6 +3670,7 @@ function openSettings() {
   el.auto.setAttribute("aria-checked", String(state.auto));
   el.notify.setAttribute("aria-checked", String(state.notify));
   el.sceneAuto.setAttribute("aria-checked", String(state.sceneAuto));
+  el.sceneClock.setAttribute("aria-checked", String(state.sceneClock));
   el.ambience.setAttribute("aria-checked", String(state.ambience));
   el.ambienceVolume.value = state.ambienceVolume;
   el.ambienceFollow.setAttribute("aria-checked", String(state.ambienceFollow));
@@ -3525,13 +3718,28 @@ function applyNumericSettings() {
 function saveSettings() {
   applyNumericSettings();
   closeDialog(el.backdrop);
-  showToast("settings saved ✨");
+  showToast("all set ✨");
+}
+
+function setFocusMode(active, moveFocus = false) {
+  el.body.classList.toggle("focus-mode", active);
+  state.focusMode = active;
+  el.focusBtn.classList.toggle("active", active);
+  el.focusBtn.setAttribute("aria-label", active ? "Exit focus mode" : "Enter focus mode");
+  el.focusBtn.title = active ? "Exit focus mode (d)" : "Focus mode (d)";
+  if (moveFocus) {
+    const toFocus = active ? el.exitFocus : el.focusBtn;
+    if (toFocus) toFocus.focus();
+  }
+  persist();
 }
 
 /* ---------- wire it up ---------- */
 
 buildScenes();
 applyScene(state.scene, false);
+syncSceneClock();
+setFocusMode(state.focusMode);
 syncChangelogBadge();
 syncRingButtons();
 syncSoundButtons();
@@ -3539,11 +3747,10 @@ syncAmbienceButtons();
 syncPresets();
 el.task.value = saved.task || "";
 if (clean.timer.running) {
-  if (Date.now() - clean.timer.endAt > 10 * 60 * 1000) {
-    state.remaining = state.durations[state.mode];
-  } else {
-    state.remaining = Math.max(0, (clean.timer.endAt - Date.now()) / 1000);
-    if (state.remaining <= 0) state.pendingFinish = true;
+  state.remaining = Math.max(0, (clean.timer.endAt - Date.now()) / 1000);
+  if (state.remaining <= 0) {
+    state.pendingFinish = true;
+    state.pendingEndAt = clean.timer.endAt;
   }
 }
 buildPips();
@@ -3560,11 +3767,7 @@ if (clean.timer.running && !state.pendingFinish && Date.now() < clean.timer.endA
 }
 
 el.start.addEventListener("click", toggle);
-el.reset.addEventListener("click", () => {
-  delete state.savedRemaining[state.mode];
-  setMode(state.mode);
-  showToast("fresh start");
-});
+el.reset.addEventListener("click", () => { resetTimer(); showToast("fresh start"); });
 el.skip.addEventListener("click", skip);
 el.modes.forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
 document.querySelector(".modes").addEventListener("keydown", event => {
@@ -3579,6 +3782,7 @@ document.querySelector(".modes").addEventListener("keydown", event => {
 });
 el.task.addEventListener("input", () => {
   state.taskDone = 0;
+  state.taskCelebrated = false;
   lastTitle = "";
   persist();
   render();
@@ -3586,6 +3790,7 @@ el.task.addEventListener("input", () => {
 el.taskEstimate.addEventListener("click", () => {
   state.taskGoal = state.taskGoal >= 8 ? 0 : state.taskGoal + 1;
   if (state.taskGoal === 0) state.taskDone = 0;
+  state.taskCelebrated = state.taskGoal > 0 && state.taskDone >= state.taskGoal;
   renderEstimate();
   persist();
 });
@@ -3674,6 +3879,12 @@ el.sceneAuto.addEventListener("click", () => {
   el.sceneAuto.setAttribute("aria-checked", String(state.sceneAuto));
   persist();
 });
+el.sceneClock.addEventListener("click", () => {
+  state.sceneClock = !state.sceneClock;
+  el.sceneClock.setAttribute("aria-checked", String(state.sceneClock));
+  if (state.sceneClock) syncSceneClock(true);
+  persist();
+});
 el.ambience.addEventListener("click", () => {
   state.ambience = !state.ambience;
   el.ambience.setAttribute("aria-checked", String(state.ambience));
@@ -3748,12 +3959,7 @@ document.addEventListener("keydown", unlockOnce);
 
 function toggleFocus() {
   closeAllDialogs();
-  const on = el.body.classList.toggle("focus-mode");
-  el.focusBtn.classList.toggle("active", on);
-  el.focusBtn.setAttribute("aria-label", on ? "Exit focus mode" : "Enter focus mode");
-  el.focusBtn.title = on ? "Exit focus mode (d)" : "Focus mode (d)";
-  const toFocus = on ? el.exitFocus : el.focusBtn;
-  if (toFocus) toFocus.focus();
+  setFocusMode(!el.body.classList.contains("focus-mode"), true);
 }
 
 el.focusBtn.addEventListener("click", toggleFocus);
@@ -3833,8 +4039,15 @@ document.addEventListener("keydown", event => {
   if (key === "x") { skip(); return; }
   if (key === "m") {
     const mute = state.sound || state.ambience;
-    state.sound = !mute;
-    state.ambience = !mute;
+    if (mute) {
+      preMute = { sound: state.sound, ambience: state.ambience };
+      state.sound = false;
+      state.ambience = false;
+    } else {
+      state.sound = preMute ? preMute.sound : true;
+      state.ambience = preMute ? preMute.ambience : false;
+      preMute = null;
+    }
     el.sound.setAttribute("aria-checked", String(state.sound));
     el.ambience.setAttribute("aria-checked", String(state.ambience));
     syncAmbience();
@@ -3842,16 +4055,74 @@ document.addEventListener("keydown", event => {
     showToast(mute ? "sound off 🔇" : "sound on 🔊");
     return;
   }
-  if (event.code === "Space") { event.preventDefault(); toggle(); }
-  if (key === "r") { setMode(state.mode); showToast("fresh start"); }
+  if (event.code === "Space") { event.preventDefault(); toggle(); return; }
+  if (key === "r") { resetTimer(); showToast("fresh start"); return; }
+  if (key === "1") { setMode("focus"); return; }
+  if (key === "2") { setMode("short"); return; }
+  if (key === "3") { setMode("long"); return; }
+  if (key === "t") {
+    event.preventDefault();
+    if (el.body.classList.contains("focus-mode")) setFocusMode(false);
+    el.task.focus();
+    return;
+  }
   if (key === "c") openScenes();
   if (key === "s") openSettings();
   if (key === "h") openHistory();
 });
 
+let preMute = null;
+let tabNoticeShown = false;
+window.addEventListener("storage", event => {
+  if (event.key !== STORE_KEY || !event.newValue) return;
+  let incoming;
+  try { incoming = JSON.parse(event.newValue); } catch { return; }
+  if (!incoming || typeof incoming !== "object") return;
+  if (incoming._tab && incoming._tab === TAB_ID) return;
+  if (state.running && incoming.timer && incoming.timer.running && incoming.timer.endAt !== state.endAt) {
+    state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
+    state.running = false;
+    clearInterval(state.ticker);
+    state.ticker = null;
+    el.body.classList.remove("is-running");
+    syncAmbience();
+    updateWakeLock();
+    syncMediaSession();
+    render();
+    if (!tabNoticeShown) {
+      tabNoticeShown = true;
+      showToast("timer running in another tab · paused here");
+    }
+    return;
+  }
+  if (!state.running) {
+    const fresh = normalize(incoming, state.scene);
+    if (fresh.stats.date === state.stats.date) {
+      state.stats = {
+        ...state.stats,
+        sessions: Math.max(state.stats.sessions, fresh.stats.sessions),
+        focusSeconds: Math.max(state.stats.focusSeconds, fresh.stats.focusSeconds),
+      };
+      Object.keys(fresh.history).forEach(k => {
+        const cur = state.history[k] || { sessions: 0, focusSeconds: 0 };
+        state.history[k] = {
+          sessions: Math.max(cur.sessions, fresh.history[k].sessions),
+          focusSeconds: Math.max(cur.focusSeconds, fresh.history[k].focusSeconds),
+        };
+      });
+      const seen = new Set(state.sessionLog.map(entry => entry.at));
+      fresh.sessionLog.forEach(entry => { if (!seen.has(entry.at)) state.sessionLog.push(entry); });
+      state.sessionLog.sort((a, b) => b.at - a.at);
+      state.sessionLog = state.sessionLog.slice(0, 400);
+      render();
+    }
+  }
+});
+
 if (state.pendingFinish) {
+  const endAt = state.pendingEndAt || Date.now();
   state.pendingFinish = false;
-  finish(true, false, true);
+  finish(true, false, true, endAt);
 }
 </script>
 </body>
