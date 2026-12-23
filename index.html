@@ -7,13 +7,14 @@
 <meta name="theme-color" content="#0a1e22" />
 <meta name="color-scheme" content="dark light" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="cozy pomodoro" />
+<meta name="apple-mobile-web-app-title" content="cozy pomodoroo" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>cozy pomodoro</title>
+<title>cozy pomodoroo</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22cozy%20pomodoroo%22%2C%22short_name%22%3A%22pomodoroo%22%2C%22description%22%3A%22A%20cozy%2C%20customizable%20pomodoro%20timer%20with%20hand-crafted%20ambient%20scenes%20%E2%80%94%20everything%20in%20one%20file.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a1e22%22%2C%22theme_color%22%3A%22%230a1e22%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI%2BCjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjMGUyNjI2Ii8%2BCjxtYXNrIGlkPSJjdXQiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjIzIiByPSIxNyIgZmlsbD0iYmxhY2siLz48L21hc2s%2BCjxjaXJjbGUgY3g9IjI4IiBjeT0iMzIiIHI9IjE5IiBmaWxsPSIjODZlNmJkIiBtYXNrPSJ1cmwoI2N1dCkiLz4KPGNpcmNsZSBjeD0iMTkiIGN5PSIxOCIgcj0iMi40IiBmaWxsPSIjYjlmZmYwIi8%2BCjxjaXJjbGUgY3g9IjQ5IiBjeT0iNDYiIHI9IjEuOCIgZmlsbD0iI2I5ZmZmMCIvPgo8L3N2Zz4%3D%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjMGUyNjI2Ii8+CjxtYXNrIGlkPSJjdXQiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjIzIiByPSIxNyIgZmlsbD0iYmxhY2siLz48L21hc2s+CjxjaXJjbGUgY3g9IjI4IiBjeT0iMzIiIHI9IjE5IiBmaWxsPSIjODZlNmJkIiBtYXNrPSJ1cmwoI2N1dCkiLz4KPGNpcmNsZSBjeD0iMTkiIGN5PSIxOCIgcj0iMi40IiBmaWxsPSIjYjlmZmYwIi8+CjxjaXJjbGUgY3g9IjQ5IiBjeT0iNDYiIHI9IjEuOCIgZmlsbD0iI2I5ZmZmMCIvPgo8L3N2Zz4=" />
 <style>
 /* ============================================================
-   cozy pomodoro — everything lives in this one file
+   cozy pomodoroo — everything lives in this one file
    ============================================================ */
 
 @font-face {
@@ -55,14 +56,18 @@ body {
   font-weight: 400;
   color: var(--ink);
   background: var(--bg);
-  transition: background .9s var(--ease), color .6s var(--ease);
+  color-scheme: dark;
+  transition: color .6s var(--ease);
   overflow-x: hidden;
 }
+body[data-light="true"] { color-scheme: light; }
 
 /* ============================================================
    ambient background — one shared sky, vignette and faint grain
    ============================================================ */
 .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.bg-curtain { position: absolute; inset: 0; transition: opacity .75s ease; }
+.sky::before, .sky::after { z-index: 1; }
 
 .sky::before {
   content: "";
@@ -122,6 +127,48 @@ body.is-running .glow { opacity: 1; }
   from { transform: translate3d(-4px, 2px, 0); }
   to   { transform: translate3d(6px, -5px, 0); }
 }
+@keyframes aurora-sway {
+  from { transform: skewX(-14deg) translate3d(-2%, 0, 0) scaleY(.96); opacity: .65; }
+  to   { transform: skewX(-7deg) translate3d(3%, -2%, 0) scaleY(1.06); opacity: 1; }
+}
+@keyframes kelp-sway {
+  from { transform: rotate(-4deg) skewX(-3deg); }
+  to   { transform: rotate(4deg) skewX(3deg); }
+}
+@keyframes ripple {
+  0%   { transform: scale(.45); opacity: .75; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes pass-by {
+  0%   { transform: translate3d(60vw, 0, 0); opacity: 0; }
+  10%  { opacity: .9; }
+  90%  { opacity: .7; }
+  100% { transform: translate3d(-140vw, 0, 0); opacity: 0; }
+}
+@keyframes leaf-fall {
+  0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  12%  { opacity: .9; }
+  88%  { opacity: .7; }
+  100% { transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(var(--rot, 420deg)); opacity: 0; }
+}
+@keyframes bubble-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(.75); opacity: 0; }
+  12%  { opacity: .75; }
+  88%  { opacity: .6; }
+  100% { transform: translate3d(var(--drift, 14px), -112vh, 0) scale(1.15); opacity: 0; }
+}
+@keyframes ember-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  20%  { opacity: .9; }
+  75%  { opacity: .65; }
+  100% { transform: translate3d(var(--drift, 16px), -42vh, 0) scale(1.2); opacity: 0; }
+}
+@keyframes petal-drift {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  15%  { opacity: .85; }
+  85%  { opacity: .6; }
+  100% { transform: translate3d(var(--drift, 30px), 108vh, 0) rotate(var(--rot, 260deg)); opacity: 0; }
+}
 
 /* --- the scene stage: four depth layers, crossfaded on change --- */
 .art { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -157,7 +204,6 @@ body.is-running .glow { opacity: 1; }
 .round { border-radius: var(--radius, 50%); }
 
 .p-dots {
-  inset: 0; width: 100%; height: 100%;
   background-image: var(--dots);
   background-size: var(--dot-size, 130px 130px);
   background-position: var(--dot-pos, 20px 30px);
@@ -224,6 +270,38 @@ body.is-running .glow { opacity: 1; }
   filter: drop-shadow(0 10px 20px var(--glow-c, rgba(150, 70, 95, .22)));
 }
 .p-soft { filter: blur(var(--blur, 14px)); opacity: var(--o, .7); }
+.p-aurora {
+  background: linear-gradient(180deg, transparent 0%, var(--c1) 24%, var(--c2, var(--c1)) 56%, transparent 100%);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  filter: blur(var(--blur, 18px));
+  mix-blend-mode: screen;
+  opacity: var(--o, .7);
+  transform-origin: 50% 100%;
+  animation: aurora-sway var(--dur, 16s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.p-kelp {
+  background: linear-gradient(0deg, var(--c1), var(--c2, var(--c1)));
+  clip-path: var(--clip, polygon(35% 100%, 65% 100%, 55% 0, 45% 0));
+  transform-origin: 50% 100%;
+  opacity: var(--o, .85);
+  animation: kelp-sway var(--dur, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.p-ring {
+  aspect-ratio: 1; height: auto;
+  border: var(--frame, 2px) solid var(--c1);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple var(--dur, 7s) ease-out var(--delay, 0s) infinite;
+}
+.p-streak {
+  width: var(--w, 14%); height: var(--h, 3px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--c1), var(--c2, var(--c1)), transparent);
+  filter: blur(var(--blur, 2px));
+  box-shadow: 0 0 var(--glow, 14px) var(--c1);
+  opacity: var(--o, .85);
+  animation: pass-by var(--dur, 6s) linear var(--delay, 0s) infinite;
+}
 
 /* --- particles: rain, snow, fireflies, dust, steam --- */
 .particle { position: absolute; top: -12%; pointer-events: none; opacity: 0; will-change: transform, opacity; }
@@ -248,6 +326,32 @@ body.is-running .glow { opacity: 1; }
   background: radial-gradient(circle, var(--c1, rgba(255, 235, 210, .35)), transparent 70%);
   filter: blur(12px);
   animation: particle-steam var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.particle.leaves {
+  width: var(--w, 12px); height: var(--h, 8px);
+  border-radius: 80% 10% 80% 10%;
+  background: var(--c1, #d98c4a);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+  animation: leaf-fall var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+.particle.bubbles, .particle.embers { top: var(--top, 96%); }
+.particle.bubbles {
+  width: var(--s, 6px); height: var(--s, 6px); border-radius: 50%;
+  border: 1px solid var(--c1, rgba(190, 245, 240, .7));
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .7), transparent 60%);
+  animation: bubble-rise var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+.particle.embers {
+  width: var(--s, 2.5px); height: var(--s, 2.5px); border-radius: 50%;
+  background: var(--c1, #ffb56b);
+  box-shadow: 0 0 8px var(--c1, #ff9a4a);
+  animation: ember-rise var(--dur, 5s) ease-out var(--delay, 0s) infinite;
+}
+.particle.petals {
+  width: var(--w, 9px); height: var(--h, 6px);
+  border-radius: 80% 20% 80% 20%;
+  background: var(--c1, rgba(255, 205, 215, .85));
+  animation: petal-drift var(--dur, 10s) linear var(--delay, 0s) infinite;
 }
 @keyframes particle-fall {
   0%   { transform: translate3d(0, -12vh, 0); opacity: 0; }
@@ -312,7 +416,7 @@ body[data-scene="cocoa-evening"] {
 }
 body[data-scene="matcha-cloud"] {
   --bg: linear-gradient(150deg, #eaf1e3 0%, #d3e4cb 52%, #f4f5e9 100%);
-  --ink: #22372a; --muted: #5f7462;
+  --ink: #22372a; --muted: #4a614f;
   --panel: rgba(255, 255, 255, .72); --line: rgba(42, 82, 54, .12);
   --accent: #4e9a70; --accent-2: #2f6f4e; --track: rgba(50, 110, 70, .12);
   --glow-a: rgba(150, 205, 155, .34); --glow-b: rgba(224, 214, 150, .28);
@@ -321,7 +425,7 @@ body[data-scene="matcha-cloud"] {
 }
 body[data-scene="rose-steam"] {
   --bg: linear-gradient(150deg, #f5e7e6 0%, #e7c7cd 52%, #f9eff1 100%);
-  --ink: #403037; --muted: #8b6d75;
+  --ink: #403037; --muted: #6d4e58;
   --panel: rgba(255, 250, 250, .74); --line: rgba(120, 70, 80, .12);
   --accent: #c76f84; --accent-2: #9c4f66; --track: rgba(160, 90, 110, .12);
   --glow-a: rgba(230, 160, 175, .36); --glow-b: rgba(200, 180, 210, .28);
@@ -339,7 +443,7 @@ body[data-scene="cairo-dusk"] {
 }
 body[data-scene="lavender-haze"] {
   --bg: linear-gradient(150deg, #e9e5f5 0%, #cec6e8 52%, #f3f0fa 100%);
-  --ink: #332d48; --muted: #71698c;
+  --ink: #332d48; --muted: #574e73;
   --panel: rgba(255, 255, 255, .72); --line: rgba(80, 65, 125, .13);
   --accent: #7858bc; --accent-2: #6246a3; --track: rgba(110, 85, 170, .12);
   --glow-a: rgba(178, 156, 230, .36); --glow-b: rgba(200, 200, 245, .30);
@@ -357,7 +461,7 @@ body[data-scene="ocean-cabin"] {
 }
 body[data-scene="peach-terrace"] {
   --bg: linear-gradient(150deg, #f8ede3 0%, #f3cfb8 52%, #f9eade 100%);
-  --ink: #4a332c; --muted: #967266;
+  --ink: #4a332c; --muted: #785447;
   --panel: rgba(255, 250, 246, .74); --line: rgba(150, 90, 60, .13);
   --accent: #e39170; --accent-2: #c96a4f; --track: rgba(190, 110, 80, .12);
   --glow-a: rgba(245, 175, 140, .34); --glow-b: rgba(220, 150, 170, .26);
@@ -366,7 +470,7 @@ body[data-scene="peach-terrace"] {
 }
 body[data-scene="snow-lodge"] {
   --bg: linear-gradient(155deg, #d9e9f2 0%, #b9d4e6 50%, #eaf3f8 100%);
-  --ink: #24384a; --muted: #61798c;
+  --ink: #24384a; --muted: #486275;
   --panel: rgba(255, 255, 255, .74); --line: rgba(50, 90, 120, .13);
   --accent: #6ba6cc; --accent-2: #3d7fa8; --track: rgba(90, 150, 190, .12);
   --glow-a: rgba(150, 205, 235, .34); --glow-b: rgba(235, 180, 120, .22);
@@ -393,12 +497,66 @@ body[data-scene="neon-alley"] {
 }
 body[data-scene="sunlit-attic"] {
   --bg: linear-gradient(150deg, #fbf3d9 0%, #f6dfa4 52%, #fff7e2 100%);
-  --ink: #4a3b1f; --muted: #8d7a4e;
+  --ink: #4a3b1f; --muted: #6e5c35;
   --panel: rgba(255, 252, 240, .74); --line: rgba(140, 105, 40, .13);
   --accent: #d9a441; --accent-2: #b97c22; --track: rgba(180, 140, 50, .12);
   --glow-a: rgba(250, 215, 130, .36); --glow-b: rgba(230, 190, 110, .26);
   --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 90, 30, .16);
   --on-accent: #2c1e08;
+}
+body[data-scene="aurora-glade"] {
+  --bg: linear-gradient(155deg, #07121f 0%, #123044 52%, #0a1626 100%);
+  --ink: #eaf7ff; --muted: #9ab8c8;
+  --panel: rgba(9, 28, 42, .82); --line: rgba(140, 232, 200, .15);
+  --accent: #8ce8c8; --accent-2: #b7a8ff; --track: rgba(150, 235, 215, .10);
+  --glow-a: rgba(110, 220, 190, .26); --glow-b: rgba(130, 120, 220, .24);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 18, .48);
+  --on-accent: #081a1c;
+}
+body[data-scene="night-train"] {
+  --bg: linear-gradient(155deg, #0a1420 0%, #1b2c44 52%, #0d1624 100%);
+  --ink: #f4f0e4; --muted: #a5b4c6;
+  --panel: rgba(15, 28, 42, .82); --line: rgba(244, 192, 122, .15);
+  --accent: #f4c07a; --accent-2: #ffe0ad; --track: rgba(245, 205, 145, .10);
+  --glow-a: rgba(235, 170, 95, .28); --glow-b: rgba(80, 130, 185, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 18, .46);
+  --on-accent: #2a1a08;
+}
+body[data-scene="lantern-market"] {
+  --bg: linear-gradient(155deg, #1a0d12 0%, #3d1a22 52%, #160b12 100%);
+  --ink: #fff0e2; --muted: #d4a79b;
+  --panel: rgba(44, 20, 26, .82); --line: rgba(255, 181, 107, .16);
+  --accent: #ffb56b; --accent-2: #ff7e6b; --track: rgba(255, 185, 120, .10);
+  --glow-a: rgba(255, 155, 90, .30); --glow-b: rgba(205, 75, 75, .22);
+  --chip: rgba(255, 255, 255, .06); --shadow: 0 30px 80px rgba(20, 4, 8, .48);
+  --on-accent: #2d120c;
+}
+body[data-scene="kelp-reef"] {
+  --bg: linear-gradient(155deg, #041c26 0%, #0b4350 52%, #03202b 100%);
+  --ink: #e4fbfa; --muted: #93c2c4;
+  --panel: rgba(7, 38, 48, .82); --line: rgba(124, 224, 216, .15);
+  --accent: #7ce0d8; --accent-2: #b4f4ea; --track: rgba(140, 235, 230, .10);
+  --glow-a: rgba(95, 215, 210, .28); --glow-b: rgba(50, 150, 175, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 14, 20, .48);
+  --on-accent: #05262b;
+}
+body[data-scene="autumn-park"] {
+  --bg: linear-gradient(150deg, #f8eedf 0%, #eccfa8 52%, #faf1e2 100%);
+  --ink: #3e2b1e; --muted: #7d604c;
+  --panel: rgba(255, 250, 242, .76); --line: rgba(150, 90, 50, .13);
+  --accent: #c77b45; --accent-2: #9e4f2e; --track: rgba(180, 110, 65, .12);
+  --glow-a: rgba(240, 180, 115, .34); --glow-b: rgba(205, 130, 85, .24);
+  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 70, 35, .16);
+  --on-accent: #2b170c;
+}
+body[data-scene="zen-koi"] {
+  --bg: linear-gradient(150deg, #eef2e8 0%, #d5e5d8 52%, #f4f5ec 100%);
+  --ink: #22392f; --muted: #557266;
+  --panel: rgba(255, 255, 252, .76); --line: rgba(60, 110, 88, .13);
+  --accent: #5d9c83; --accent-2: #3d7a63; --track: rgba(80, 140, 115, .12);
+  --glow-a: rgba(150, 205, 180, .32); --glow-b: rgba(190, 215, 195, .26);
+  --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(50, 85, 65, .16);
+  --on-accent: #ffffff;
 }
 
 /* ============================================================
@@ -462,6 +620,7 @@ body[data-scene="sunlit-attic"] {
 }
 
 .icon-btn {
+  position: relative;
   width: 42px; height: 42px;
   display: grid; place-items: center;
   border: 1px solid var(--line);
@@ -474,7 +633,8 @@ body[data-scene="sunlit-attic"] {
 .icon-btn:hover { color: var(--ink); transform: translateY(-2px); border-color: var(--accent); }
 .icon-btn.active { color: var(--accent); border-color: var(--accent); }
 .icon-btn:focus-visible, .mode:focus-visible, .scene-pill:focus-visible,
-.segment button:focus-visible, .presets button:focus-visible, .scene-option:focus-visible {
+.segment button:focus-visible, .presets button:focus-visible, .scene-option:focus-visible,
+.primary-btn:focus-visible, .secondary-btn:focus-visible, .switch:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -497,14 +657,7 @@ body.is-fullscreen #fullscreen-btn .collapse { display: block; }
   pointer-events: none;
   transition: opacity .5s var(--ease);
 }
-body[data-scene="matcha-cloud"] .focus-shade,
-body[data-scene="rose-steam"] .focus-shade,
-body[data-scene="lavender-haze"] .focus-shade,
-body[data-scene="peach-terrace"] .focus-shade,
-body[data-scene="snow-lodge"] .focus-shade,
-body[data-scene="sunlit-attic"] .focus-shade {
-  background: rgba(0, 0, 0, .12);
-}
+body[data-light="true"] .focus-shade { background: rgba(0, 0, 0, .12); }
 body.focus-mode .focus-shade { opacity: 1; }
 .focus-exit { display: none; }
 body.focus-mode .focus-exit { display: grid; place-items: center; position: fixed; top: calc(18px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right)); z-index: 5; background: var(--chip); border-color: var(--line); }
@@ -597,6 +750,8 @@ main {
   filter: drop-shadow(0 0 10px var(--glow-a));
   transition: stroke-dashoffset .35s linear, stroke .6s;
 }
+body[data-mode="short"] .ring-progress,
+body[data-mode="long"] .ring-progress { stroke: var(--accent-2); }
 .timer-face { display: grid; place-items: center; width: 100%; }
 .time {
   display: grid;
@@ -607,8 +762,6 @@ main {
   font-variant-numeric: tabular-nums;
   line-height: 1;
   width: 100%;
-  /* center the actual glyphs vertically */
-  transform: translateY(-0.02em);
   transition: font-size .5s var(--ease);
 }
 .time .mm { text-align: right; }
@@ -687,7 +840,7 @@ footer {
   padding: 0 4px;
 }
 .pips { display: flex; gap: 8px; }
-.timer .pips { position: absolute; bottom: 22%; left: 50%; transform: translateX(-50%); z-index: 3; }
+.timer .pips { position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%); z-index: 3; }
 .pip {
   width: 9px; height: 9px;
   border-radius: 50%;
@@ -727,7 +880,11 @@ footer {
   z-index: 10;
   display: grid;
   place-items: center;
-  padding: 18px;
+  padding:
+    calc(18px + env(safe-area-inset-top))
+    calc(18px + env(safe-area-inset-right))
+    calc(18px + env(safe-area-inset-bottom))
+    calc(18px + env(safe-area-inset-left));
   background: rgba(4, 8, 10, .58);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -859,8 +1016,10 @@ footer {
   color: var(--on-accent);
   font-size: .7rem;
   font-weight: 700;
+  opacity: 0;
+  transition: opacity .25s ease;
 }
-.scene-option.active .tick { background: var(--accent); border-color: var(--accent); }
+.scene-option.active .tick { opacity: 1; background: var(--accent); border-color: var(--accent); }
 
 .rows { border-top: 1px solid var(--line); }
 .row {
@@ -939,6 +1098,8 @@ footer {
   position: fixed;
   left: 50%;
   bottom: calc(26px + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: min(90vw, 440px);
   transform: translate(-50%, 20px);
   padding: 13px 20px;
   border-radius: 15px;
@@ -986,7 +1147,13 @@ footer {
 }
 
 @media (max-width: 480px) {
-  body { padding: 12px 14px; }
+  body {
+    padding:
+      calc(12px + env(safe-area-inset-top))
+      calc(14px + env(safe-area-inset-right))
+      calc(12px + env(safe-area-inset-bottom))
+      calc(14px + env(safe-area-inset-left));
+  }
   .top { flex-wrap: wrap; gap: 10px; }
   .brand h1 { font-size: 1.1rem; }
   .scene-pill { font-size: .72rem; padding: 6px 10px; }
@@ -1010,7 +1177,7 @@ footer {
 
 .more-btn { display: none; }
 @media (max-width: 560px) {
-  .top-right > .icon-btn:not(.more-btn) { display: none; }
+  .top .top-right > .icon-btn:not(.more-btn) { display: none; }
   .more-btn { display: grid; }
 }
 
@@ -1067,9 +1234,91 @@ footer {
   font-size: 1rem;
 }
 .more-grid button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.more-grid [data-action="help"] { position: relative; }
+body.has-new .more-grid [data-action="help"]::after {
+  content: ""; position: absolute; top: 10px; right: 10px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent-2); box-shadow: 0 0 10px var(--glow-a);
+}
+
+.badge {
+  position: absolute; top: -5px; right: -5px;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--on-accent);
+  font-size: .58rem; font-weight: 800;
+  display: grid; place-items: center;
+  box-shadow: 0 2px 10px var(--glow-a);
+  pointer-events: none;
+}
+.badge[hidden] { display: none; }
+
+.help-tabs {
+  display: flex; gap: 4px; padding: 4px; margin-top: 18px;
+  border-radius: 13px; border: 1px solid var(--line); background: var(--chip);
+}
+.help-tab {
+  flex: 1; padding: 9px 12px;
+  border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted);
+  font: inherit; font-size: .78rem; font-weight: 700;
+  cursor: pointer; transition: background .25s, color .25s;
+}
+.help-tab:hover { color: var(--ink); }
+.help-tab.active {
+  background: var(--accent); color: var(--on-accent);
+  box-shadow: 0 6px 18px var(--glow-a);
+}
+.help-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.help-tab .tab-spark { margin-left: 3px; color: var(--accent-2); }
+.help-tab.active .tab-spark { color: var(--on-accent); }
+.help-panel[hidden] { display: none; }
+.help-panel .rows { margin-top: 14px; }
+
+.whatsnew-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 16px; padding: 15px 17px;
+  border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--chip)), var(--chip));
+}
+.whatsnew-hero strong { display: block; font-size: 1.02rem; font-weight: 700; }
+.whatsnew-hero span { display: block; margin-top: 3px; font-size: .74rem; font-weight: 600; color: var(--muted); }
+.version-pill {
+  flex: 0 0 auto; padding: 6px 11px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: .72rem; font-weight: 800; box-shadow: 0 6px 18px var(--glow-a);
+}
+.whatsnew-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px;
+}
+.whatsnew-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 13px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--chip);
+  font-size: .8rem; font-weight: 700;
+}
+.whatsnew-item em {
+  display: block; font-style: normal; margin-top: 2px;
+  font-size: .68rem; font-weight: 600; color: var(--muted);
+}
+.whatsnew-icon {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px;
+  display: grid; place-items: center; font-size: .95rem;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+@media (max-width: 480px) {
+  .whatsnew-grid { grid-template-columns: 1fr; }
+}
 
 @media (max-height: 600px) {
-  body { padding: 10px 16px; }
+  body {
+    padding:
+      calc(10px + env(safe-area-inset-top))
+      calc(16px + env(safe-area-inset-right))
+      calc(10px + env(safe-area-inset-bottom))
+      calc(16px + env(safe-area-inset-left));
+  }
   .timer { width: clamp(180px, 42vh, 280px); }
   .time { font-size: clamp(3rem, 11vh, 5rem); }
   .stage { gap: 8px; }
@@ -1139,8 +1388,9 @@ body.is-hidden .particle {
 }
 </style>
 </head>
-<body data-scene="cairo-dusk">
+<body data-scene="cairo-dusk" data-light="false" data-mode="focus">
   <div class="sky" aria-hidden="true">
+    <div class="bg-curtain"></div>
     <div class="glow"></div>
     <div class="art"></div>
     <div class="scene-finish">
@@ -1170,8 +1420,9 @@ body.is-hidden .particle {
         <button id="focus-btn" class="icon-btn" type="button" aria-label="Enter focus mode" title="Focus mode (d)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>
         </button>
-        <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu" title="Menu (shortcuts)">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu" title="Menu · what's new">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span class="badge" id="menu-badge" aria-hidden="true">✦</span>
         </button>
         <button id="settings-btn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.01A1.7 1.7 0 0 0 21 10.03h.09a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6.97Z"/></svg>
@@ -1191,7 +1442,7 @@ body.is-hidden .particle {
         </div>
       </div>
 
-      <div class="timer" id="timer-panel">
+      <div class="timer" id="timer-panel" role="tabpanel" aria-label="Timer">
         <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
           <path class="ring-track" id="ring-track" />
           <path class="ring-progress" id="ring" />
@@ -1208,7 +1459,7 @@ body.is-hidden .particle {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
             <input id="task" type="text" maxlength="60" placeholder="what are you focusing on?" aria-label="What are you focusing on?" autocomplete="off" />
           </label>
-          <button id="task-estimate" class="estimate-btn" type="button" title="Estimated pomodoros for this task — click to change">🍅 4</button>
+          <button id="task-estimate" class="estimate-btn" type="button" title="Estimated pomodoros for this task — click to change">🍅 0/4</button>
         </div>
 
         <div class="controls">
@@ -1226,7 +1477,7 @@ body.is-hidden .particle {
     <footer>
       <span class="shortcut">press <kbd>?</kbd> for shortcuts</span>
       <button class="today-stats" id="history-btn" type="button" title="View focus history (h)">
-        <span id="today-stats" aria-live="polite"></span>
+        <span id="today-stats"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </button>
     </footer>
@@ -1254,23 +1505,23 @@ body.is-hidden .particle {
       <span class="group-label">timer &amp; rhythm</span>
       <div class="rows">
         <div class="row">
-          <span class="label">focus<span class="sub">deep work time</span></span>
+          <label class="label" for="focus-min">focus<span class="sub">deep work time</span></label>
           <input id="focus-min" type="number" min="1" max="90" />
         </div>
         <div class="row">
-          <span class="label">short break<span class="sub">a little breath</span></span>
+          <label class="label" for="short-min">short break<span class="sub">a little breath</span></label>
           <input id="short-min" type="number" min="1" max="60" />
         </div>
         <div class="row">
-          <span class="label">long break<span class="sub">step away properly</span></span>
+          <label class="label" for="long-min">long break<span class="sub">step away properly</span></label>
           <input id="long-min" type="number" min="1" max="90" />
         </div>
         <div class="row">
-          <span class="label">pomodoros before long break<span class="sub">the dots below follow this number</span></span>
+          <label class="label" for="cycle-count">pomodoros before long break<span class="sub">the dots below follow this number</span></label>
           <input id="cycle-count" type="number" min="1" max="12" />
         </div>
         <div class="row">
-          <span class="label">daily goal<span class="sub">focus sessions to aim for</span></span>
+          <label class="label" for="daily-goal">daily goal<span class="sub">focus sessions to aim for</span></label>
           <input id="daily-goal" type="number" min="1" max="24" />
         </div>
         <div class="row">
@@ -1305,7 +1556,7 @@ body.is-hidden .particle {
           </div>
         </div>
         <div class="row">
-          <span class="label">ambience volume<span class="sub">just above a whisper</span></span>
+          <label class="label" for="ambience-volume">ambience volume<span class="sub">just above a whisper</span></label>
           <input id="ambience-volume" class="volume-slider" type="range" min="0" max="100" />
         </div>
         <div class="row">
@@ -1313,7 +1564,15 @@ body.is-hidden .particle {
           <button id="ambience-follow" class="switch" type="button" role="switch" aria-checked="true" aria-label="Pause ambience with timer"></button>
         </div>
         <div class="row">
-          <span class="label">notifications<span class="sub">nudge me when the tab is hidden</span></span>
+          <span class="label">match ambience to scene<span class="sub">rain for the window, fire for the camp</span></span>
+          <button id="ambience-match" class="switch" type="button" role="switch" aria-checked="false" aria-label="Match ambience to scene"></button>
+        </div>
+        <div class="row">
+          <span class="label">keep screen awake<span class="sub">don't dim while focusing</span></span>
+          <button id="wake-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Keep screen awake while focusing"></button>
+        </div>
+        <div class="row">
+          <span class="label">notifications<span class="sub">nudge me when you're away from this tab</span></span>
           <button id="notify-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Desktop notifications"></button>
         </div>
         <div class="row">
@@ -1410,19 +1669,45 @@ body.is-hidden .particle {
       <div class="sheet-head">
         <div>
           <h2 id="help-title">shortcuts</h2>
-          <p>keyboard friends</p>
+          <p id="help-subtitle">keyboard friends</p>
         </div>
         <button id="close-help" class="icon-btn" type="button" aria-label="Close help">×</button>
       </div>
-      <div class="rows">
-        <div class="row"><span class="label">space<span class="sub">play / pause</span></span></div>
-        <div class="row"><span class="label">r<span class="sub">reset timer</span></span></div>
-        <div class="row"><span class="label">d<span class="sub">focus mode</span></span></div>
-        <div class="row"><span class="label">c<span class="sub">open scenes</span></span></div>
-        <div class="row"><span class="label">s<span class="sub">open settings</span></span></div>
-        <div class="row"><span class="label">h<span class="sub">open history</span></span></div>
-        <div class="row"><span class="label">? (shift + /)<span class="sub">show this help</span></span></div>
-        <div class="row"><span class="label">esc<span class="sub">close sheets</span></span></div>
+
+      <div class="help-tabs" role="tablist" aria-label="Help sections">
+        <button id="tab-shortcuts" class="help-tab active" type="button" role="tab" data-help-tab="shortcuts" aria-selected="true" aria-controls="panel-shortcuts">shortcuts</button>
+        <button id="tab-whatsnew" class="help-tab" type="button" role="tab" data-help-tab="whatsnew" aria-selected="false" aria-controls="panel-whatsnew">what's new <span class="tab-spark" aria-hidden="true">✦</span></button>
+      </div>
+
+      <div id="panel-shortcuts" class="help-panel" role="tabpanel" aria-labelledby="tab-shortcuts">
+        <div class="rows">
+          <div class="row"><span class="label">space<span class="sub">play / pause</span></span></div>
+          <div class="row"><span class="label">r<span class="sub">reset timer</span></span></div>
+          <div class="row"><span class="label">x<span class="sub">skip session</span></span></div>
+          <div class="row"><span class="label">m<span class="sub">mute chime &amp; ambience</span></span></div>
+          <div class="row"><span class="label">d<span class="sub">focus mode</span></span></div>
+          <div class="row"><span class="label">f<span class="sub">fullscreen</span></span></div>
+          <div class="row"><span class="label">c<span class="sub">open scenes</span></span></div>
+          <div class="row"><span class="label">s<span class="sub">open settings</span></span></div>
+          <div class="row"><span class="label">h<span class="sub">open history</span></span></div>
+          <div class="row"><span class="label">? (shift + /)<span class="sub">show this help</span></span></div>
+          <div class="row"><span class="label">esc<span class="sub">close sheets</span></span></div>
+        </div>
+      </div>
+
+      <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
+        <div class="whatsnew-hero">
+          <div><strong>the cozy upgrade</strong><span>20 worlds · calmer timer · better focus</span></div>
+          <span class="version-pill">v1.2</span>
+        </div>
+        <div class="whatsnew-grid">
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌍</span><div>6 new scenes<em>aurora · train · lanterns · reef · autumn · koi</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎨</span><div>all 20 scenes refreshed<em>fresh motion, depth, smooth fades</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏱️</span><div>clean centered timer<em>no clutter, just the focus</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎧</span><div>scene-matched ambience<em>rain · wind · fire + wake lock</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⌨️</span><div>new shortcuts<em>x skip · m mute · f fullscreen</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>little fixes<em>mobile buttons, rhythm, contrast</em></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1430,10 +1715,10 @@ body.is-hidden .particle {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
 
-  <noscript><p style="color:#f6f1de;text-align:center;padding:2rem">cozy pomodoro needs JavaScript to run the timer.</p></noscript>
+  <noscript><p style="color:#f6f1de;text-align:center;padding:2rem">cozy pomodoroo needs JavaScript to run the timer.</p></noscript>
 
 <script>
-/* cozy pomodoro — all the little ticks and moods */
+/* cozy pomodoroo — all the little ticks and moods */
 
 function P(type, x, y, w, h, extra) { return Object.assign({ type, x, y, w, h }, extra || {}); }
 
@@ -1461,6 +1746,22 @@ const DOTS = {
   attic: {
     dots: "radial-gradient(circle, rgba(180,140,70,.24) 0 2px, transparent 3px), radial-gradient(circle, rgba(180,140,70,.18) 0 1.5px, transparent 2.5px)",
     dotSize: "120px 120px, 190px 190px", dotPos: "30px 40px, 90px 110px", twinkle: "9s"
+  },
+  bokeh: {
+    dots: "radial-gradient(circle, rgba(255,205,135,.34) 0 7px, transparent 9px), radial-gradient(circle, rgba(150,215,245,.24) 0 5px, transparent 7px), radial-gradient(circle, rgba(255,235,190,.28) 0 3px, transparent 5px)",
+    dotSize: "170px 170px, 240px 240px, 120px 120px", dotPos: "24px 60px, 110px 140px, 60px 20px", twinkle: "11s"
+  },
+  caustics: {
+    dots: "radial-gradient(ellipse at 50% 50%, rgba(145,240,235,.22) 0 10px, transparent 16px), radial-gradient(ellipse at 50% 50%, rgba(190,255,248,.14) 0 6px, transparent 11px)",
+    dotSize: "130px 90px, 190px 140px", dotPos: "20px 30px, 90px 100px", twinkle: "8s"
+  },
+  leafLitter: {
+    dots: "radial-gradient(ellipse, rgba(175,95,45,.45) 0 4px, transparent 6px), radial-gradient(ellipse, rgba(220,150,65,.4) 0 3px, transparent 5px)",
+    dotSize: "70px 60px, 110px 90px", dotPos: "12px 24px, 55px 60px", twinkle: "12s"
+  },
+  sand: {
+    dots: "radial-gradient(circle, rgba(85,130,105,.14) 0 2px, transparent 3px)",
+    dotSize: "90px 90px", dotPos: "18px 26px", twinkle: "10s"
   }
 };
 
@@ -1469,130 +1770,175 @@ const CLIP = {
   tent: "polygon(50% 0, 100% 100%, 0 100%)",
   cabin: "polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%)",
   lodge: "polygon(10% 20%, 90% 20%, 100% 100%, 0 100%)",
-  shade: "polygon(38% 0, 62% 0, 100% 100%, 0 100%)"
+  shade: "polygon(38% 0, 62% 0, 100% 100%, 0 100%)",
+  peaks: "polygon(0 90%, 18% 44%, 32% 72%, 54% 22%, 76% 68%, 90% 40%, 100% 78%, 100% 100%, 0 100%)",
+  pine: "polygon(50% 0, 72% 34%, 62% 34%, 84% 70%, 70% 70%, 94% 100%, 6% 100%, 30% 70%, 16% 70%, 38% 34%, 28% 34%)",
+  awning: "polygon(0 0, 100% 0, 92% 100%, 8% 100%)",
+  dune: "polygon(0 62%, 28% 26%, 58% 58%, 82% 32%, 100% 58%, 100% 100%, 0 100%)",
+  kelp: "polygon(42% 100%, 58% 100%, 66% 62%, 52% 30%, 64% 0, 36% 0, 48% 30%, 34% 62%)"
 };
 
 const SCENES = [
   {
-    id: "midnight-mint", name: "mint room", swatch: "#86e6bd",
+    id: "midnight-mint", name: "mint room", swatch: "#86e6bd", ambience: "wind",
     preview: "linear-gradient(135deg, #081415, #1a4a46 60%, #86e6bd)", hint: "cool and quiet", halo: .22,
     layers: {
-      far: [P("dots", 0, 0, "100%", "100%", DOTS.stars), P("orb", "78%", "9%", "18%", null, { c1: "#f4fffa", c2: "#bde9d6", glow: "70px" })],
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("orb", "78%", "9%", "18%", null, { c1: "#f4fffa", c2: "#bde9d6", glow: "70px" }),
+        P("frame", "64%", "12%", "24%", "34%", { frame: "5px", c1: "rgba(163,240,210,.10)", c2: "rgba(10,30,28,.12)", c3: "rgba(10,30,28,0)" })
+      ],
       mid: [P("shape", 0, "66%", "100%", "34%", { c1: "rgba(40,130,110,.08)", c2: "rgba(16,72,64,.5)", clip: CLIP.hills })],
-      near: [], weather: []
+      near: [P("flat", 0, "88%", "100%", "12%", { c1: "rgba(8,28,27,.55)" })], weather: []
     }
   },
   {
-    id: "honey-lamp", name: "honey nook", swatch: "#ffc879",
-    preview: "linear-gradient(135deg, #24170f, #7a4b21 60%, #ffc879)", hint: "warm and golden", halo: 0,
+    id: "honey-lamp", name: "honey nook", swatch: "#ffc879", ambience: "fire",
+    preview: "linear-gradient(135deg, #24170f, #7a4b21 60%, #ffc879)", hint: "warm and golden", halo: .12,
     layers: {
       far: [P("dots", 0, 0, "100%", "100%", DOTS.motes)],
-      mid: [P("beam", "10%", "14%", "28%", "76%", { c1: "rgba(255,205,130,.32)" }), P("patch", 0, "68%", "70%", "32%", { c1: "rgba(255,190,110,.18)", blur: "20px" })],
+      mid: [
+        P("beam", "10%", "14%", "28%", "76%", { c1: "rgba(255,205,130,.32)" }),
+        P("patch", 0, "68%", "70%", "32%", { c1: "rgba(255,190,110,.18)", blur: "20px" }),
+        P("patch", "12%", "74%", "40%", "20%", { c1: "rgba(255,205,125,.2)", blur: "26px" })
+      ],
       near: [
         P("flat", "24%", 0, "0.4%", "8%", { c1: "rgba(255,210,150,.4)" }),
         P("shape", "18%", "7%", "12%", "7%", { c1: "#7a5228", c2: "#402a14", clip: CLIP.shade }),
-        P("orb", "22.4%", "13%", "3%", null, { c1: "#fff4d6", c2: "#ffc46e", glow: "40px" })
+        P("orb", "22.4%", "13%", "3%", null, { c1: "#fff4d6", c2: "#ffc46e", glow: "40px" }),
+        P("patch", "19%", "11%", "10%", "10%", { c1: "rgba(255,220,150,.28)", blur: "18px" })
       ],
       weather: []
     }
   },
   {
-    id: "rainy-window", name: "rain window", swatch: "#9ed8f5",
+    id: "rainy-window", name: "rain window", swatch: "#9ed8f5", ambience: "rain",
     preview: "linear-gradient(135deg, #0d1927, #2c5577 60%, #9ed8f5)", hint: "soft blue rain", halo: 0,
     layers: {
-      far: [P("patch", "52%", "58%", "60%", "45%", { c1: "rgba(120,180,220,.14)", blur: "26px" })],
+      far: [
+        P("patch", "52%", "58%", "60%", "45%", { c1: "rgba(120,180,220,.14)", blur: "26px" }),
+        P("dots", "7%", "11%", "86%", "76%", DOTS.bokeh)
+      ],
       mid: [
         P("frame", "7%", "11%", "86%", "76%", { frame: "8px", c1: "rgba(200,225,240,.22)", c2: "rgba(30,60,85,.28)", c3: "rgba(12,30,48,.42)" }),
         P("cross", "7%", "11%", "86%", "76%", { bar: "2px", bx: "20%", by: "76%", c1: "rgba(200,225,240,.16)" }),
+        P("beam", "10%", "14%", "26%", "68%", { c1: "rgba(215,240,255,.07)", clip: "polygon(0 0, 42% 0, 100% 100%, 58% 100%)", blur: "6px" }),
         P("flat", "4%", "87%", "92%", "2.2%", { c1: "rgba(215,235,248,.34)" })
       ],
       near: [], weather: [P("weather", 0, 0, null, null, { kind: "rain" })]
     }
   },
   {
-    id: "cocoa-evening", name: "cocoa corner", swatch: "#e6b48d",
-    preview: "linear-gradient(135deg, #17100d, #4a3025 60%, #e6b48d)", hint: "slow and cozy", halo: 0,
+    id: "cocoa-evening", name: "cocoa corner", swatch: "#e6b48d", ambience: "fire",
+    preview: "linear-gradient(135deg, #17100d, #4a3025 60%, #e6b48d)", hint: "slow and cozy", halo: .1,
     layers: {
       far: [
         P("patch", "20%", "20%", "34%", "55%", { c1: "rgba(255,225,195,.15)", blur: "12px" }),
         P("patch", "30%", "15%", "40%", "60%", { c1: "rgba(255,225,195,.11)", blur: "12px" })
       ],
       mid: [
+        P("patch", "10%", "76%", "30%", "12%", { c1: "rgba(255,205,155,.14)", blur: "18px" }),
         P("shape", "8%", "78%", "32%", "5%", { c1: "rgba(240,210,180,.42)", c2: "rgba(120,75,50,.32)", round: true, radius: "50%" }),
         P("shape", "11%", "53%", "22%", "26%", { c1: "#7a4e34", c2: "#bb7d54", round: true, radius: "8px 8px 42% 42% / 6px 6px 22% 22%" }),
-        P("shape", "11%", "47%", "22%", "4.5%", { c1: "#5b3423", c2: "#2e1a12", round: true, radius: "50%" })
+        P("shape", "11%", "47%", "22%", "4.5%", { c1: "#5b3423", c2: "#2e1a12", round: true, radius: "50%" }),
+        P("flat", "14%", "54%", "16%", "1%", { c1: "rgba(255,235,215,.25)" })
       ],
-      near: [], weather: [P("weather", 0, 0, null, null, { kind: "steam" })]
+      near: [], weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "11%", w: "22%" })]
     }
   },
   {
-    id: "matcha-cloud", name: "matcha garden", swatch: "#4e9a70",
-    preview: "linear-gradient(135deg, #eaf1e3, #a9cca7 60%, #4e9a70)", hint: "fresh and light", halo: 0, light: true,
+    id: "matcha-cloud", name: "matcha garden", swatch: "#4e9a70", ambience: "wind",
+    preview: "linear-gradient(135deg, #eaf1e3, #a9cca7 60%, #4e9a70)", hint: "fresh and light", halo: .1, light: true,
     layers: {
       far: [
         P("orb", "82%", "8%", "14%", null, { c1: "rgba(255,255,240,.85)", c2: "rgba(232,246,212,.45)", glow: "50px" }),
+        P("patch", "6%", "18%", "28%", "12%", { c1: "rgba(255,255,255,.45)", blur: "22px" }),
+        P("patch", "42%", "28%", "24%", "10%", { c1: "rgba(255,255,255,.3)", blur: "24px" }),
         P("patch", "14%", "70%", "30%", "14%", { c1: "rgba(255,255,255,.4)", blur: "16px" }),
         P("patch", "70%", "58%", "34%", "14%", { c1: "rgba(255,255,255,.32)", blur: "16px" })
       ],
       mid: [P("shape", 0, "60%", "100%", "40%", { c1: "rgba(90,150,100,.22)", c2: "rgba(42,102,68,.5)", round: true, radius: "50% 50% 0 0 / 30% 30% 0 0" })],
-      near: [P("rows", 0, "75%", "100%", "25%", { c1: "rgba(32,88,56,.16)", gap: "18px" })], weather: []
+      near: [
+        P("rows", 0, "75%", "100%", "25%", { c1: "rgba(32,88,56,.16)", gap: "18px" }),
+        P("bloom", "16%", "80%", "7%", null, { c1: "#f6e7c6", petal: "rgba(255,250,240,.9)", o: ".9" }),
+        P("bloom", "74%", "84%", "5%", null, { c1: "#f6e7c6", petal: "rgba(255,250,240,.85)", o: ".85" })
+      ], weather: []
     }
   },
   {
-    id: "rose-steam", name: "rose bath", swatch: "#c76f84",
-    preview: "linear-gradient(135deg, #f5e7e6, #dca8b3 60%, #c76f84)", hint: "soft and rosy", halo: 0, light: true,
+    id: "rose-steam", name: "rose bath", swatch: "#c76f84", ambience: "rain",
+    preview: "linear-gradient(135deg, #f5e7e6, #dca8b3 60%, #c76f84)", hint: "soft and rosy", halo: .1, light: true,
     layers: {
       far: [
         P("patch", "20%", "66%", "24%", "24%", { c1: "rgba(255,255,255,.32)", blur: "6px" }),
         P("patch", "72%", "30%", "28%", "28%", { c1: "rgba(255,255,255,.26)", blur: "6px" })
       ],
-      mid: [P("shape", 0, "72%", "100%", "28%", { c1: "rgba(255,255,255,0)", c2: "rgba(190,110,135,.22)" })],
+      mid: [
+        P("shape", 0, "72%", "100%", "28%", { c1: "rgba(255,255,255,0)", c2: "rgba(190,110,135,.22)" }),
+        P("water", 0, "78%", "100%", "22%", { c1: "rgba(185,105,130,.18)", gap: "18px" })
+      ],
       near: [
         P("bloom", "14%", "70%", "22%", null, { c1: "#c76f84", petal: "rgba(255,220,228,.9)" }),
         P("bloom", "78%", "62%", "12%", null, { c1: "#c76f84", petal: "rgba(255,225,232,.85)", o: ".88" })
       ],
-      weather: []
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "18%", w: "64%" })]
     }
   },
   {
-    id: "cairo-dusk", name: "desert camp", swatch: "#efc979",
+    id: "cairo-dusk", name: "desert camp", swatch: "#efc979", ambience: "fire",
     preview: "linear-gradient(135deg, #0a1e22, #1c5550 55%, #efc979)", hint: "golden night", halo: .2,
     layers: {
       far: [
+        P("dots", 0, 0, "100%", "100%", { dots: "radial-gradient(circle, rgba(255,240,200,.5) 1px, transparent 1.8px)", dotSize: "150px 150px", dotPos: "30px 25px", twinkle: "9s" }),
         P("patch", "52%", "56%", "46%", "34%", { c1: "rgba(255,210,130,.16)", blur: "26px" }),
         P("orb", "72%", "52%", "18%", null, { c1: "#fff0c2", c2: "#d98a3e", glow: "80px" })
       ],
-      mid: [P("shape", 0, "68%", "100%", "32%", { c1: "rgba(40,30,22,.18)", c2: "rgba(7,26,28,.6)", round: true, radius: "50% 50% 0 0 / 24% 24% 0 0" })],
+      mid: [
+        P("shape", 0, "62%", "100%", "38%", { c1: "rgba(30,35,30,.18)", c2: "rgba(10,28,30,.38)", clip: CLIP.dune, o: ".75" }),
+        P("shape", 0, "68%", "100%", "32%", { c1: "rgba(40,30,22,.18)", c2: "rgba(7,26,28,.6)", round: true, radius: "50% 50% 0 0 / 24% 24% 0 0" })
+      ],
       near: [
         P("shape", "24%", "73%", "20%", "16%", { c1: "#2b2320", c2: "#161211", clip: CLIP.tent }),
         P("orb", "45%", "85%", "6%", null, { c1: "rgba(255,205,115,.9)", c2: "rgba(255,140,60,.3)", glow: "30px" })
       ],
-      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "#ffe0a0" })]
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "embers", x: "43%", w: "10%", y: "90%", c1: "#ffb56b" }),
+        P("weather", 0, 0, null, null, { kind: "dust", c1: "#ffe0a0" })
+      ]
     }
   },
   {
-    id: "lavender-haze", name: "lavender field", swatch: "#8569c4",
-    preview: "linear-gradient(135deg, #e9e5f5, #ada2d5 60%, #8569c4)", hint: "dreamy and calm", halo: 0, light: true,
+    id: "lavender-haze", name: "lavender field", swatch: "#8569c4", ambience: "wind",
+    preview: "linear-gradient(135deg, #e9e5f5, #ada2d5 60%, #8569c4)", hint: "dreamy and calm", halo: .1, light: true,
     layers: {
       far: [
         P("dots", 0, 0, "100%", "100%", DOTS.lilac),
         P("orb", "18%", "14%", "16%", null, { c1: "rgba(255,245,235,.92)", c2: "rgba(255,245,235,.2)", glow: "50px" })
       ],
-      mid: [P("shape", 0, "66%", "100%", "34%", { c1: "rgba(140,110,190,.16)", c2: "rgba(95,70,150,.42)", round: true, radius: "50% 50% 0 0 / 26% 26% 0 0" })],
-      near: [P("rows", 0, "62%", "100%", "38%", { c1: "rgba(105,75,165,.18)", gap: "14px" })], weather: []
+      mid: [
+        P("shape", 0, "64%", "100%", "36%", { c1: "rgba(160,135,210,.12)", c2: "rgba(120,95,175,.26)", round: true, radius: "50% 50% 0 0 / 22% 22% 0 0" }),
+        P("shape", 0, "68%", "100%", "32%", { c1: "rgba(140,110,190,.16)", c2: "rgba(95,70,150,.42)", round: true, radius: "50% 50% 0 0 / 26% 26% 0 0" })
+      ],
+      near: [
+        P("rows", 0, "62%", "100%", "38%", { c1: "rgba(105,75,165,.14)", gap: "14px" }),
+        P("rows", 0, "74%", "100%", "26%", { c1: "rgba(95,65,155,.18)", gap: "22px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "petals", c1: "rgba(150,120,215,.45)" })]
     }
   },
   {
-    id: "ocean-cabin", name: "ocean cabin", swatch: "#6fd4d0",
+    id: "ocean-cabin", name: "ocean cabin", swatch: "#6fd4d0", ambience: "rain",
     preview: "linear-gradient(135deg, #061a2b, #0d3c50 55%, #6fd4d0)", hint: "slow ripples at night", halo: .2,
     layers: {
       far: [
+        P("dots", 0, 0, "100%", "54%", { dots: "radial-gradient(circle, rgba(215,245,255,.7) 1px, transparent 1.8px)", dotSize: "140px 140px", dotPos: "22px 30px", twinkle: "8s" }),
         P("line", 0, "52%", "100%", "2px", { c1: "rgba(160,230,230,.38)" }),
         P("orb", "50%", "10%", "12%", null, { c1: "rgba(220,255,255,.85)", c2: "rgba(120,200,220,.4)", glow: "60px" })
       ],
       mid: [
         P("water", 0, "54%", "100%", "46%", { c1: "rgba(150,235,235,.09)", gap: "24px" }),
-        P("shape", 0, "54%", "100%", "46%", { c1: "rgba(8,45,60,.24)", c2: "rgba(4,25,38,.58)" })
+        P("shape", 0, "54%", "100%", "46%", { c1: "rgba(8,45,60,.24)", c2: "rgba(4,25,38,.58)" }),
+        P("beam", "44%", "54%", "12%", "46%", { c1: "rgba(165,240,240,.16)", clip: "polygon(38% 0, 62% 0, 100% 100%, 0 100%)", blur: "10px" })
       ],
       near: [
         P("shape", "10%", "40%", "18%", "13%", { c1: "#061e28", c2: "#061e28", clip: CLIP.cabin }),
@@ -1602,7 +1948,7 @@ const SCENES = [
     }
   },
   {
-    id: "peach-terrace", name: "peach terrace", swatch: "#e39170",
+    id: "peach-terrace", name: "peach terrace", swatch: "#e39170", ambience: "wind",
     preview: "linear-gradient(135deg, #f8ede3, #f3cfb8 55%, #e39170)", hint: "warm sun on the wall", halo: .3, light: true,
     layers: {
       far: [
@@ -1610,42 +1956,66 @@ const SCENES = [
         P("patch", "20%", "28%", "26%", "26%", { c1: "rgba(255,255,255,.34)", blur: "16px" }),
         P("patch", "70%", "62%", "30%", "30%", { c1: "rgba(255,255,255,.28)", blur: "16px" })
       ],
-      mid: [P("rail", 0, "82%", "100%", "18%", { c1: "rgba(175,105,75,.4)", gap: "4vw" })],
-      near: [P("shape", 0, "82%", "100%", "18%", { c1: "rgba(190,110,80,.22)", c2: "rgba(150,85,60,.3)" })], weather: []
+      mid: [
+        P("beam", "52%", "8%", "28%", "74%", { c1: "rgba(195,115,80,.08)", clip: "polygon(0 0, 45% 0, 100% 100%, 55% 100%)", blur: "10px" }),
+        P("rail", 0, "82%", "100%", "18%", { c1: "rgba(175,105,75,.4)", gap: "4vw" })
+      ],
+      near: [
+        P("shape", "82%", "56%", "10%", "26%", { c1: "rgba(90,130,85,.32)", clip: CLIP.pine, o: ".7" }),
+        P("shape", "78%", "78%", "16%", "6%", { c1: "rgba(165,95,65,.5)", round: true, radius: "4px 4px 30% 30%" }),
+        P("shape", 0, "82%", "100%", "18%", { c1: "rgba(190,110,80,.22)", c2: "rgba(150,85,60,.3)" })
+      ], weather: []
     }
   },
   {
-    id: "snow-lodge", name: "snow lodge", swatch: "#6ba6cc",
-    preview: "linear-gradient(135deg, #d9e9f2, #b9d4e6 55%, #6ba6cc)", hint: "soft snow, warm window", halo: 0, light: true,
+    id: "snow-lodge", name: "snow lodge", swatch: "#6ba6cc", ambience: "wind",
+    preview: "linear-gradient(135deg, #d9e9f2, #b9d4e6 55%, #6ba6cc)", hint: "soft snow, warm window", halo: .1, light: true,
     layers: {
-      far: [P("dots", 0, 0, "100%", "100%", DOTS.snow)],
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.snow),
+        P("shape", "4%", "56%", "14%", "22%", { c1: "rgba(85,115,140,.28)", clip: CLIP.pine }),
+        P("shape", "28%", "60%", "10%", "18%", { c1: "rgba(95,125,150,.22)", clip: CLIP.pine })
+      ],
       mid: [
         P("shape", 0, "72%", "100%", "28%", { c1: "rgba(255,255,255,.45)", c2: "rgba(225,238,248,.72)", round: true, radius: "50% 50% 0 0 / 26% 26% 0 0" }),
+        P("patch", "64%", "82%", "16%", "10%", { c1: "rgba(255,200,125,.3)", blur: "16px" }),
         P("shape", "66%", "64%", "18%", "18%", { c1: "#5d6b76", c2: "#3f4f5b", clip: CLIP.lodge, o: ".78" }),
         P("orb", "69%", "70%", "6%", null, { c1: "#ffd98f", c2: "#e8a558", glow: "30px" }),
         P("cross", "69%", "70%", "6%", "7%", { bar: "2px", c1: "rgba(80,60,40,.5)" })
       ],
-      near: [], weather: [P("weather", 0, 0, null, null, { kind: "snow" })]
+      near: [],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "snow" }),
+        P("weather", 0, 0, null, null, { kind: "steam", x: "77%", w: "5%" })
+      ]
     }
   },
   {
-    id: "forest-nook", name: "forest nook", swatch: "#9bd67f",
-    preview: "linear-gradient(135deg, #0b1a13, #173c29 55%, #9bd67f)", hint: "fireflies in the dark", halo: 0,
+    id: "forest-nook", name: "forest nook", swatch: "#9bd67f", ambience: "wind",
+    preview: "linear-gradient(135deg, #0b1a13, #173c29 55%, #9bd67f)", hint: "fireflies in the dark", halo: .08,
     layers: {
-      far: [P("dots", 0, 0, "100%", "100%", DOTS.fireflies)],
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.fireflies),
+        P("flat", "34%", "16%", "20%", "46%", { c1: "#0c2b1c", clip: CLIP.pine, o: ".55" })
+      ],
       mid: [
         P("shape", "7%", "42%", "2.5%", "58%", { c1: "#081c12", c2: "#164029", o: ".85" }),
         P("flat", 0, "10%", "18%", "34%", { c1: "#0d2f1e", clip: CLIP.tent, o: ".85" }),
         P("shape", "88%", "46%", "2.5%", "54%", { c1: "#081c12", c2: "#164029", o: ".85" }),
-        P("flat", "82%", "16%", "18%", "32%", { c1: "#0b2819", clip: CLIP.tent, o: ".85" })
+        P("flat", "82%", "16%", "18%", "32%", { c1: "#0b2819", clip: CLIP.tent, o: ".85" }),
+        P("patch", "12%", "72%", "76%", "18%", { c1: "rgba(155,214,127,.12)", blur: "24px" })
       ],
-      near: [P("shape", 0, "78%", "100%", "22%", { c1: "rgba(6,30,18,0)", c2: "rgba(6,30,18,.58)" })],
+      near: [
+        P("flat", 0, "62%", "9%", "38%", { c1: "#05140d", clip: CLIP.pine, o: ".85" }),
+        P("flat", "93%", "60%", "9%", "40%", { c1: "#05140d", clip: CLIP.pine, o: ".85" }),
+        P("shape", 0, "78%", "100%", "22%", { c1: "rgba(6,30,18,0)", c2: "rgba(6,30,18,.58)" })
+      ],
       weather: [P("weather", 0, 0, null, null, { kind: "fireflies", c1: "#d9f2b0" })]
     }
   },
   {
-    id: "neon-alley", name: "neon alley", swatch: "#e58fd6",
-    preview: "linear-gradient(135deg, #120b1e, #2a1240 55%, #e58fd6)", hint: "pink and blue after dark", halo: 0,
+    id: "neon-alley", name: "neon alley", swatch: "#e58fd6", ambience: "rain",
+    preview: "linear-gradient(135deg, #120b1e, #2a1240 55%, #e58fd6)", hint: "pink and blue after dark", halo: .08,
     layers: {
       far: [
         P("patch", "60%", "16%", "40%", "60%", { c1: "rgba(130,200,255,.14)", blur: "3px" }),
@@ -1654,27 +2024,178 @@ const SCENES = [
       ],
       mid: [
         P("neon", "12%", "22%", "10%", "34%", { c1: "rgba(255,140,220,.88)", flick: "6s" }),
-        P("neon", "68%", "16%", "16%", "8%", { c1: "rgba(130,215,255,.88)", flick: "8s" })
+        P("neon", "68%", "16%", "16%", "8%", { c1: "rgba(130,215,255,.88)", flick: "8s" }),
+        P("neon", "42%", "44%", "9%", "12%", { c1: "rgba(150,255,215,.72)", flick: "11s" })
       ],
       near: [
         P("shape", 0, "74%", "100%", "26%", { c1: "rgba(10,5,18,.58)", c2: "rgba(10,5,18,0)" }),
+        P("patch", "10%", "84%", "20%", "10%", { c1: "rgba(255,140,220,.22)", blur: "16px" }),
+        P("patch", "64%", "86%", "22%", "10%", { c1: "rgba(130,215,255,.2)", blur: "16px" }),
         P("rail", 0, "74%", "100%", "26%", { c1: "rgba(230,130,220,.12)", gap: "7vw" })
       ],
-      weather: []
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "rgba(200,160,255,.4)" })]
     }
   },
   {
-    id: "sunlit-attic", name: "sunlit attic", swatch: "#d9a441",
-    preview: "linear-gradient(135deg, #fbf3d9, #f6dfa4 55%, #d9a441)", hint: "dust in a sunbeam", halo: 0, light: true,
+    id: "sunlit-attic", name: "sunlit attic", swatch: "#d9a441", ambience: "fire",
+    preview: "linear-gradient(135deg, #fbf3d9, #f6dfa4 55%, #d9a441)", hint: "dust in a sunbeam", halo: .14, light: true,
     layers: {
       far: [P("dots", 0, 0, "100%", "100%", DOTS.attic)],
       mid: [
         P("beam", "14%", "34%", "40%", "58%", { c1: "rgba(255,240,190,.34)", blur: "6px" }),
         P("frame", "10%", "10%", "14%", "24%", { frame: "6px", c1: "rgba(150,110,60,.5)", c2: "rgba(255,250,220,.82)", c3: "rgba(255,235,175,.52)" }),
-        P("cross", "10%", "10%", "14%", "24%", { bar: "3px", c1: "rgba(150,110,60,.5)" })
+        P("cross", "10%", "10%", "14%", "24%", { bar: "3px", c1: "rgba(150,110,60,.5)" }),
+        P("flat", "9%", "33%", "16%", "2%", { c1: "rgba(120,85,40,.35)" }),
+        P("shape", "11%", "29%", "4%", "4%", { c1: "rgba(130,90,45,.32)", round: true, radius: "4px" })
       ],
       near: [P("shape", 0, "76%", "100%", "24%", { c1: "rgba(190,145,70,.1)", c2: "rgba(150,105,45,.3)" })],
-      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "rgba(200,160,80,.6)" })]
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "14%", w: "40%", c1: "rgba(200,160,80,.6)" })]
+    }
+  },
+
+  {
+    id: "aurora-glade", name: "aurora glade", swatch: "#8ce8c8", ambience: "wind",
+    preview: "linear-gradient(135deg, #07121f, #123044 55%, #8ce8c8)", hint: "ribbons over the pines", halo: .24,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("aurora", "12%", "4%", "22%", "62%", { c1: "rgba(110,255,190,.72)", c2: "rgba(130,190,255,.3)", blur: "18px", o: ".78", dur: "18s" }),
+        P("aurora", "40%", "2%", "18%", "66%", { c1: "rgba(95,240,210,.62)", c2: "rgba(180,130,255,.35)", blur: "20px", o: ".72", dur: "22s", delay: "-7s" }),
+        P("aurora", "62%", "8%", "14%", "52%", { c1: "rgba(150,255,205,.5)", c2: "rgba(140,160,255,.25)", blur: "16px", o: ".6", dur: "15s", delay: "-3s" }),
+        P("orb", "76%", "10%", "12%", null, { c1: "#f0fbff", c2: "#a8d8e8", glow: "60px" })
+      ],
+      mid: [
+        P("shape", 0, "52%", "100%", "48%", { c1: "rgba(18,55,70,.35)", c2: "rgba(6,22,34,.8)", clip: CLIP.peaks }),
+        P("flat", 0, "74%", "100%", "26%", { c1: "rgba(10,42,54,.55)" }),
+        P("aurora", "24%", "76%", "22%", "18%", { c1: "rgba(120,240,195,.22)", c2: "rgba(150,160,255,.08)", blur: "18px", o: ".4", dur: "20s" })
+      ],
+      near: [
+        P("shape", "4%", "62%", "12%", "38%", { c1: "#071b22", c2: "#0b2a30", clip: CLIP.pine, o: ".9" }),
+        P("shape", "16%", "68%", "9%", "32%", { c1: "#081e25", c2: "#0d2e34", clip: CLIP.pine, o: ".85" }),
+        P("shape", "80%", "58%", "14%", "42%", { c1: "#071b22", c2: "#0b2a30", clip: CLIP.pine, o: ".9" }),
+        P("shape", "90%", "66%", "9%", "34%", { c1: "#081e25", c2: "#0d2e34", clip: CLIP.pine, o: ".85" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", c1: "rgba(200,245,255,.75)" })]
+    }
+  },
+  {
+    id: "night-train", name: "night train", swatch: "#f4c07a", ambience: "wind",
+    preview: "linear-gradient(135deg, #0a1420, #1b2c44 55%, #f4c07a)", hint: "window seat, passing lights", halo: .18,
+    layers: {
+      far: [
+        P("dots", "8%", "12%", "84%", "62%", DOTS.bokeh),
+        P("shape", 0, "58%", "100%", "42%", { c1: "rgba(10,22,36,.4)", c2: "rgba(6,14,24,.7)", clip: CLIP.hills })
+      ],
+      mid: [
+        P("frame", "8%", "10%", "84%", "68%", { frame: "9px", c1: "rgba(210,180,140,.28)", c2: "rgba(20,40,62,.25)", c3: "rgba(10,22,36,.38)" }),
+        P("cross", "8%", "10%", "84%", "68%", { bar: "2px", bx: "50%", by: "100%", c1: "rgba(210,180,140,.18)" }),
+        P("beam", "10%", "14%", "20%", "60%", { c1: "rgba(255,220,170,.06)", clip: "polygon(0 0, 40% 0, 100% 100%, 60% 100%)", blur: "6px" })
+      ],
+      near: [
+        P("flat", 0, "78%", "100%", "22%", { c1: "rgba(18,24,34,.7)" }),
+        P("orb", "84%", "72%", "5%", null, { c1: "rgba(255,205,130,.85)", c2: "rgba(255,170,90,.3)", glow: "30px" }),
+        P("streak", "0%", "34%", "16%", "3px", { c1: "rgba(255,205,130,.9)", dur: "7s", delay: "-1s" }),
+        P("streak", "0%", "48%", "10%", "2px", { c1: "rgba(160,220,255,.8)", dur: "5.5s", delay: "-3s" }),
+        P("streak", "0%", "60%", "12%", "2px", { c1: "rgba(255,160,120,.75)", dur: "9s", delay: "-6s" })
+      ],
+      weather: []
+    }
+  },
+  {
+    id: "lantern-market", name: "lantern market", swatch: "#ffb56b", ambience: "fire",
+    preview: "linear-gradient(135deg, #1a0d12, #3d1a22 55%, #ffb56b)", hint: "paper lanterns after dark", halo: .22,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.bokeh),
+        P("patch", "20%", "14%", "30%", "26%", { c1: "rgba(255,160,90,.16)", blur: "30px" })
+      ],
+      mid: [
+        P("flat", 0, "8%", "100%", "12%", { c1: "rgba(255,200,150,.42)", clip: "polygon(0 20%, 25% 55%, 50% 70%, 75% 55%, 100% 20%, 100% 26%, 75% 61%, 50% 76%, 25% 61%, 0 26%)" }),
+        P("flat", "16.5%", "13%", "0.4%", "5%", { c1: "rgba(255,210,160,.45)" }),
+        P("flat", "39%", "15%", "0.4%", "5%", { c1: "rgba(255,210,160,.45)" }),
+        P("flat", "64%", "15%", "0.4%", "4%", { c1: "rgba(255,210,160,.45)" }),
+        P("flat", "84.5%", "13%", "0.4%", "5%", { c1: "rgba(255,210,160,.45)" }),
+        P("orb", "14%", "17%", "6%", null, { c1: "#ffe0a8", c2: "#ff8a65", glow: "46px" }),
+        P("orb", "36%", "19%", "7%", null, { c1: "#ffd49a", c2: "#ff7e6b", glow: "50px" }),
+        P("orb", "62%", "18%", "5%", null, { c1: "#ffe8bc", c2: "#ff9d6b", glow: "42px" }),
+        P("orb", "82%", "17%", "6%", null, { c1: "#ffd49a", c2: "#ff7e6b", glow: "46px" }),
+        P("shape", "4%", "66%", "26%", "16%", { c1: "#5d2530", c2: "#2a1018", clip: CLIP.awning, o: ".85" }),
+        P("shape", "70%", "64%", "26%", "18%", { c1: "#4b1e2b", c2: "#210d14", clip: CLIP.awning, o: ".85" })
+      ],
+      near: [
+        P("shape", 0, "82%", "100%", "18%", { c1: "rgba(18,6,10,.55)", c2: "rgba(10,4,8,.85)" }),
+        P("patch", "24%", "80%", "52%", "16%", { c1: "rgba(255,170,95,.18)", blur: "26px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "embers", c1: "#ffb56b" })]
+    }
+  },
+  {
+    id: "kelp-reef", name: "kelp reef", swatch: "#7ce0d8", ambience: "wind",
+    preview: "linear-gradient(135deg, #041c26, #0b4350 55%, #7ce0d8)", hint: "slow underwater light", halo: .18,
+    layers: {
+      far: [
+        P("beam", "12%", 0, "18%", "100%", { c1: "rgba(160,245,235,.14)", clip: "polygon(30% 0, 65% 0, 100% 100%, 0 100%)", blur: "14px" }),
+        P("beam", "52%", 0, "22%", "100%", { c1: "rgba(160,245,235,.10)", clip: "polygon(40% 0, 70% 0, 100% 100%, 0 100%)", blur: "18px" }),
+        P("dots", 0, "55%", "100%", "45%", DOTS.caustics)
+      ],
+      mid: [
+        P("shape", 0, "78%", "100%", "22%", { c1: "rgba(12,70,78,.5)", c2: "rgba(4,30,40,.85)", round: true, radius: "50% 50% 0 0 / 22% 22% 0 0" }),
+        P("bloom", "18%", "72%", "10%", null, { c1: "#e6948a", petal: "rgba(255,195,175,.75)", o: ".7" }),
+        P("bloom", "72%", "75%", "8%", null, { c1: "#f0c27a", petal: "rgba(255,225,175,.7)", o: ".65" })
+      ],
+      near: [
+        P("kelp", "2%", "30%", "10%", "70%", { c1: "rgba(18,90,75,.75)", c2: "rgba(40,140,110,.45)", clip: CLIP.kelp, dur: "10s" }),
+        P("kelp", "10%", "42%", "7%", "58%", { c1: "rgba(20,100,85,.65)", c2: "rgba(50,150,120,.35)", clip: CLIP.kelp, dur: "12s", delay: "-3s" }),
+        P("kelp", "86%", "34%", "11%", "66%", { c1: "rgba(18,90,75,.75)", c2: "rgba(40,140,110,.45)", clip: CLIP.kelp, dur: "11s", delay: "-5s" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "bubbles", c1: "rgba(185,245,240,.75)" })]
+    }
+  },
+  {
+    id: "autumn-park", name: "autumn park", swatch: "#c77b45", ambience: "wind",
+    preview: "linear-gradient(135deg, #f8eedf, #eccfa8 55%, #c77b45)", hint: "leaves on a quiet path", halo: .24, light: true,
+    layers: {
+      far: [
+        P("orb", "76%", "10%", "16%", null, { c1: "#fff8dc", c2: "#f6c98e", glow: "70px" }),
+        P("patch", "18%", "24%", "28%", "18%", { c1: "rgba(255,245,220,.5)", blur: "20px" })
+      ],
+      mid: [
+        P("shape", "16%", "38%", "4%", "48%", { c1: "#6b4530", c2: "#4a2c1e" }),
+        P("bloom", "8%", "18%", "22%", null, { c1: "#c77b45", petal: "rgba(225,140,75,.85)", o: ".85" }),
+        P("bloom", "20%", "26%", "16%", null, { c1: "#a8552e", petal: "rgba(235,175,95,.8)", o: ".8" }),
+        P("shape", "72%", "42%", "3%", "44%", { c1: "#6b4530", c2: "#4a2c1e" }),
+        P("bloom", "64%", "22%", "20%", null, { c1: "#d8963f", petal: "rgba(235,180,90,.85)" }),
+        P("shape", "34%", "72%", "36%", "28%", { c1: "rgba(205,165,120,.45)", c2: "rgba(175,125,85,.35)", round: true, radius: "50% 50% 0 0 / 30% 30% 0 0" })
+      ],
+      near: [
+        P("dots", 0, "70%", "100%", "30%", DOTS.leafLitter),
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(150,100,60,.12)", c2: "rgba(120,80,45,.3)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "leaves", c1: "#c77b45" })]
+    }
+  },
+  {
+    id: "zen-koi", name: "koi pond", swatch: "#5d9c83", ambience: "rain",
+    preview: "linear-gradient(135deg, #eef2e8, #d5e5d8 55%, #5d9c83)", hint: "ripples and still stones", halo: .1, light: true,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.sand),
+        P("patch", "70%", "16%", "24%", "24%", { c1: "rgba(255,255,245,.55)", blur: "18px" })
+      ],
+      mid: [
+        P("flat", "6%", "10%", "1.6%", "74%", { c1: "rgba(75,130,100,.45)" }),
+        P("flat", "10%", "18%", "1.2%", "66%", { c1: "rgba(95,150,115,.38)" }),
+        P("shape", "14%", "50%", "72%", "34%", { c1: "rgba(95,160,145,.35)", c2: "rgba(55,120,105,.48)", round: true, radius: "48% 52% 46% 54% / 44% 48% 52% 56%" }),
+        P("ring", "32%", "58%", "18%", null, { c1: "rgba(230,250,242,.65)", frame: "2px", dur: "7s" }),
+        P("ring", "54%", "64%", "14%", null, { c1: "rgba(230,250,242,.55)", frame: "2px", dur: "9s", delay: "-4s" })
+      ],
+      near: [
+        P("shape", "68%", "77%", "14%", "8%", { c1: "#9aaea3", c2: "#6d8277", round: true, radius: "50%", o: ".9" }),
+        P("shape", "56%", "84%", "8%", "5%", { c1: "#8fa398", c2: "#63786e", round: true, radius: "50%", o: ".75" }),
+        P("bloom", "22%", "70%", "8%", null, { c1: "#e8a0a8", petal: "rgba(255,225,230,.9)" }),
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(150,175,155,.2)", c2: "rgba(120,150,130,.32)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "petals", c1: "rgba(255,205,215,.85)" })]
     }
   }
 ];
@@ -1749,6 +2270,14 @@ const el = {
   closeMore: document.getElementById("close-more"),
   helpBackdrop: document.getElementById("help-backdrop"),
   closeHelp: document.getElementById("close-help"),
+  helpTitle: document.getElementById("help-title"),
+  helpSubtitle: document.getElementById("help-subtitle"),
+  helpTabs: [...document.querySelectorAll(".help-tab")],
+  helpPanels: {
+    shortcuts: document.getElementById("panel-shortcuts"),
+    whatsnew: document.getElementById("panel-whatsnew"),
+  },
+  menuBadge: document.getElementById("menu-badge"),
   exportData: document.getElementById("export-data"),
   importData: document.getElementById("import-data"),
   importFile: document.getElementById("import-file"),
@@ -1774,6 +2303,8 @@ const el = {
   ambienceKinds: [...document.querySelectorAll("[data-ambience-kind]")],
   ambienceVolume: document.getElementById("ambience-volume"),
   ambienceFollow: document.getElementById("ambience-follow"),
+  ambienceMatch: document.getElementById("ambience-match"),
+  wake: document.getElementById("wake-toggle"),
   auto: document.getElementById("auto-toggle"),
   notify: document.getElementById("notify-toggle"),
   sceneAuto: document.getElementById("scene-auto-toggle"),
@@ -1819,7 +2350,7 @@ function normalize(raw, defaultScene = "cairo-dusk") {
   Object.keys(historyRaw)
     .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date))
     .sort()
-    .slice(-60)
+    .slice(-365)
     .forEach(date => {
       const entry = historyRaw[date] && typeof historyRaw[date] === "object" ? historyRaw[date] : {};
       history[date] = {
@@ -1874,10 +2405,13 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     ambienceKind: ["rain", "wind", "fire"].includes(s.ambienceKind) ? s.ambienceKind : "rain",
     ambienceVolume: clamp(s.ambienceVolume, 35, 0, 100),
     ambienceFollow: s.ambienceFollow !== false,
+    ambienceMatch: s.ambienceMatch === true,
+    wakeLock: s.wakeLock !== false,
     auto: s.auto === true,
     notify: s.notify === true,
     sceneAuto: s.sceneAuto === true,
     ringShape: s.ringShape === "square" ? "square" : "circle",
+    seenWhatsNew: s.seenWhatsNew === true,
   };
 }
 
@@ -1897,6 +2431,8 @@ const state = {
   ticker: null,
   audio: null,
   ambienceNodes: null,
+  wakeLockObj: null,
+  mediaReady: false,
   pendingFinish: false,
 };
 
@@ -1923,10 +2459,13 @@ function settingsPayload() {
     ambienceKind: state.ambienceKind,
     ambienceVolume: state.ambienceVolume,
     ambienceFollow: state.ambienceFollow,
+    ambienceMatch: state.ambienceMatch,
+    wakeLock: state.wakeLock,
     auto: state.auto,
     notify: state.notify,
     sceneAuto: state.sceneAuto,
     ringShape: state.ringShape,
+    seenWhatsNew: state.seenWhatsNew,
     durations: {
       focus: state.durations.focus / 60,
       short: state.durations.short / 60,
@@ -1954,7 +2493,7 @@ function refreshDay() {
 function exportData() {
   try {
     const data = {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       state: settingsPayload(),
       task: el.task ? el.task.value : "",
@@ -1963,11 +2502,11 @@ function exportData() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "cozy-pomodoro-backup.json";
+    a.download = "cozy-pomodoroo-backup.json";
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast("backup downloaded ☁️");
   } catch {
     showToast("export failed");
@@ -1982,6 +2521,8 @@ function importData(file) {
       const data = JSON.parse(reader.result);
       const payload = (data && data.state) ? data.state : data;
       if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("bad file");
+      const known = ["durations", "timer", "scene", "stats", "history", "savedRemaining", "settings", "version"];
+      if (!known.some(key => key in payload) && !(data && data.version === 1)) throw new Error("unrecognized file");
       const cleanImport = normalize(payload);
       const task = typeof data.task === "string" ? data.task : (typeof payload.task === "string" ? payload.task : "");
       cleanImport.task = task.slice(0, 60);
@@ -2002,25 +2543,34 @@ const WEATHER = {
   snow:      { count: 26, duration: [4, 8], size: [2, 5] },
   fireflies: { count: 18, duration: [5, 10], size: [2, 4] },
   dust:      { count: 18, duration: [6, 12], size: [2, 3] },
-  steam:     { count: 8,  duration: [6, 11], size: [30, 70] }
+  steam:     { count: 8,  duration: [6, 11], size: [30, 70] },
+  leaves:    { count: 14, duration: [7, 13], size: [7, 13] },
+  bubbles:   { count: 16, duration: [6, 12], size: [3, 8] },
+  embers:    { count: 14, duration: [3.5, 7], size: [1.5, 3.5] },
+  petals:    { count: 12, duration: [8, 14], size: [5, 9] }
 };
 
 function varName(name) { return name.replace(/[A-Z]/g, c => "-" + c.toLowerCase()); }
 
-function makeWeather(kind, color) {
+function makeWeather(kind, color, bounds) {
   const cfg = WEATHER[kind];
   const frag = document.createDocumentFragment();
   if (!cfg) return frag;
   const rand = (a, b) => a + Math.random() * (b - a);
+  const x = bounds && bounds.x != null ? parseFloat(bounds.x) || 0 : 0;
+  const w = bounds && bounds.w != null ? parseFloat(bounds.w) || 100 : 100;
   for (let i = 0; i < cfg.count; i++) {
     const p = document.createElement("span");
     p.className = "particle " + kind;
-    p.style.left = rand(0, 100).toFixed(2) + "%";
+    p.style.left = (x + rand(0, w)).toFixed(2) + "%";
     p.style.setProperty("--dur", rand(cfg.duration[0], cfg.duration[1]).toFixed(2) + "s");
-    p.style.setProperty("--delay", "-" + rand(0, 6).toFixed(2) + "s");
+    p.style.setProperty("--delay", "-" + rand(0, 12).toFixed(2) + "s");
     p.style.setProperty("--h", rand(cfg.size[0], cfg.size[1]).toFixed(0) + "px");
+    p.style.setProperty("--w", rand(cfg.size[0], cfg.size[1]).toFixed(0) + "px");
     p.style.setProperty("--s", rand(cfg.size[0], cfg.size[1]).toFixed(1) + "px");
     p.style.setProperty("--drift", rand(-24, 24).toFixed(0) + "px");
+    p.style.setProperty("--rot", rand(180, 520).toFixed(0) + "deg");
+    if (bounds && bounds.y != null) p.style.setProperty("--top", bounds.y);
     if (color) p.style.setProperty("--c1", color);
     frag.appendChild(p);
   }
@@ -2029,7 +2579,7 @@ function makeWeather(kind, color) {
 
 function makePrim(spec, mini) {
   if (spec.type === "weather") {
-    return mini ? document.createDocumentFragment() : makeWeather(spec.kind, spec.c1);
+    return mini ? document.createDocumentFragment() : makeWeather(spec.kind, spec.c1, spec);
   }
   const node = document.createElement("span");
   node.className = "prim p-" + spec.type + (spec.round ? " round" : "");
@@ -2038,7 +2588,8 @@ function makePrim(spec, mini) {
     c1: spec.c1, c2: spec.c2, c3: spec.c3, clip: spec.clip, blur: spec.blur,
     o: spec.o, glow: spec.glow, frame: spec.frame, radius: spec.radius,
     bar: spec.bar, bx: spec.bx, by: spec.by, gap: spec.gap, petal: spec.petal, flick: spec.flick,
-    dots: spec.dots, dotSize: spec.dotSize, dotPos: spec.dotPos, twinkle: spec.twinkle
+    dots: spec.dots, dotSize: spec.dotSize, dotPos: spec.dotPos, twinkle: spec.twinkle,
+    dur: spec.dur, delay: spec.delay
   };
   Object.entries(values).forEach(([key, value]) => {
     if (value != null) node.style.setProperty("--" + varName(key), String(value));
@@ -2109,14 +2660,35 @@ function applyScene(id, animate = true) {
   if (!scene) return;
   state.scene = id;
   el.body.dataset.scene = id;
+  el.body.dataset.light = scene.light ? "true" : "false";
   el.body.style.setProperty("--halo-opacity", String(scene.halo || 0));
   el.body.style.setProperty("--vignette", scene.light ? ".22" : ".5");
   el.scenePillName.textContent = scene.name;
-  const theme = getComputedStyle(el.body).getPropertyValue("--bg").match(/#[0-9a-f]{6}/i);
+  const bg = getComputedStyle(el.body).getPropertyValue("--bg").trim();
+  const theme = bg.match(/#[0-9a-f]{6}/i);
   if (theme && el.themeMeta) el.themeMeta.setAttribute("content", theme[0]);
   lastFavicon = "";
   updateFavicon(formatTime(state.remaining));
   highlightScene(id);
+
+  const sky = el.art.parentElement;
+  const curtains = [...sky.querySelectorAll(".bg-curtain")];
+  const prevBg = curtains.pop();
+  curtains.forEach(node => node.remove());
+  if (!animate || !prevBg || !prevBg.style.background) {
+    if (prevBg) { prevBg.style.background = bg; prevBg.style.opacity = "1"; }
+  } else {
+    const incomingBg = document.createElement("div");
+    incomingBg.className = "bg-curtain";
+    incomingBg.style.background = bg;
+    incomingBg.style.opacity = "0";
+    sky.insertBefore(incomingBg, prevBg.nextSibling);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      incomingBg.style.opacity = "1";
+      prevBg.style.opacity = "0";
+    }));
+    setTimeout(() => prevBg.remove(), 850);
+  }
 
   const existing = [...el.art.querySelectorAll(".scene-layer")];
   const previous = existing.pop();
@@ -2141,6 +2713,7 @@ function applyScene(id, animate = true) {
     }));
     setTimeout(() => previous.remove(), 850);
   }
+  syncSceneAmbience();
   persist();
 }
 
@@ -2162,6 +2735,18 @@ let lastTitle = "";
 let lastButton = "";
 let lastRingShape = "";
 let lastFavicon = "";
+let lastStatsText = "";
+let lastMediaTitle = "";
+let lastPlaybackState = "";
+
+const BREAK_PROMPTS = [
+  "stretch your shoulders",
+  "drink a glass of water",
+  "look out the window",
+  "rest your eyes for a moment",
+  "take a little walk",
+  "unclench your jaw",
+];
 
 function announce(message) {
   if (!el.srStatus) return;
@@ -2172,18 +2757,64 @@ function announce(message) {
 function updateFavicon(time) {
   if (!el.favicon) return;
   const style = getComputedStyle(el.body);
-  const accent = style.getPropertyValue("--accent").trim() || "#86e6bd";
+  const accentVar = state.mode === "focus" ? "--accent" : "--accent-2";
+  const accent = style.getPropertyValue(accentVar).trim() || "#86e6bd";
   const ink = style.getPropertyValue("--on-accent").trim() || "#0b1f1a";
   const key = time + accent + ink + state.running;
   if (key === lastFavicon) return;
-  const size = time.length > 4 ? 24 : 30;
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
     '<rect width="64" height="64" rx="16" fill="' + accent + '"/>' +
-    '<text x="31" y="44" font-family="sans-serif" font-size="' + size + '" font-weight="700" text-anchor="middle" fill="' + ink + '">' + time.slice(0, 2) + '</text>' +
+    '<text x="31" y="44" font-family="sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="' + ink + '">' + time.slice(0, 2) + '</text>' +
     '<circle cx="51" cy="13" r="4" fill="' + (state.running ? ink : 'transparent') + '"/>' +
     '</svg>';
   el.favicon.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(svg));
   lastFavicon = key;
+}
+
+function updateWakeLock() {
+  const want = state.running && state.wakeLock && "wakeLock" in navigator;
+  if (!want) {
+    const lock = state.wakeLockObj;
+    state.wakeLockObj = null;
+    if (lock) { try { lock.release(); } catch { /* ignore */ } }
+    return;
+  }
+  if (state.wakeLockObj) return;
+  navigator.wakeLock.request("screen").then(lock => {
+    if (!state.running || !state.wakeLock) { try { lock.release(); } catch { /* ignore */ } return; }
+    state.wakeLockObj = lock;
+    lock.addEventListener("release", () => { if (state.wakeLockObj === lock) state.wakeLockObj = null; });
+  }).catch(() => { /* wake lock is optional */ });
+}
+
+function syncMediaSession() {
+  if (!("mediaSession" in navigator)) return;
+  const ms = navigator.mediaSession;
+  if (!state.mediaReady) {
+    state.mediaReady = true;
+    try {
+      ms.setActionHandler("play", () => start());
+      ms.setActionHandler("pause", () => pause());
+      ms.setActionHandler("nexttrack", () => skip());
+    } catch { /* optional */ }
+  }
+  const title = formatTime(state.remaining) + " · " + state.mode;
+  if (title !== lastMediaTitle && typeof MediaMetadata !== "undefined") {
+    lastMediaTitle = title;
+    try {
+      ms.metadata = new MediaMetadata({
+        title,
+        artist: "cozy pomodoroo",
+        artwork: el.favicon && el.favicon.href
+          ? [{ src: el.favicon.href, sizes: "64x64", type: "image/svg+xml" }] : []
+      });
+    } catch { /* optional */ }
+  }
+  const playback = state.running ? "playing" : "paused";
+  if (playback !== lastPlaybackState) {
+    lastPlaybackState = playback;
+    try { ms.playbackState = playback; } catch { /* optional */ }
+  }
 }
 
 function renderEstimate() {
@@ -2195,6 +2826,8 @@ function renderEstimate() {
   el.taskEstimate.title = goal
     ? state.taskDone + " of " + goal + " estimated pomodoros done — click to change"
     : "Estimated pomodoros for this task — click to set";
+  el.taskEstimate.setAttribute("aria-label", el.taskEstimate.textContent +
+    (goal ? " estimated pomodoros done, click to change estimate" : " no estimate set, click to set estimate"));
 }
 
 function render() {
@@ -2207,18 +2840,19 @@ function render() {
   }
   updateFavicon(time);
   const taskName = el.task.value.trim();
-  const title = time + " · " + state.mode + (taskName ? " · " + taskName.slice(0, 28) : "") + " — cozy pomodoro";
+  const title = time + " · " + state.mode + (taskName ? " · " + taskName.slice(0, 28) : "") + " — cozy pomodoroo";
   if (title !== lastTitle) {
     document.title = title;
     lastTitle = title;
   }
+  el.body.dataset.mode = state.mode;
 
   if (state.ringShape !== lastRingShape) {
     syncRingPath();
     el.ring.style.strokeDasharray = ringLength();
     lastRingShape = state.ringShape;
   }
-  el.ring.style.strokeDashoffset = Number(el.ring.style.strokeDasharray) * (1 - state.remaining / state.durations[state.mode]);
+  el.ring.style.strokeDashoffset = ringLength() * (1 - state.remaining / state.durations[state.mode]);
 
   const verb = state.running ? "pause" : (state.remaining < state.durations[state.mode] ? "resume" : "start");
   const what = state.mode === "focus" ? "focus" : "break";
@@ -2239,11 +2873,13 @@ function render() {
   const filled = inCycle || (state.completed ? state.beforeLong : 0);
   [...el.pips.children].forEach((pip, i) => pip.classList.toggle("done", i < filled));
   el.pips.setAttribute("aria-label", filled + " of " + state.beforeLong + " focus sessions done");
-  if (el.todayStats) {
-    const mins = Math.round(state.stats.focusSeconds / 60);
-    el.todayStats.textContent = state.stats.sessions + "/" + state.dailyGoal + " today · " + mins + " min focus";
+  const statsText = state.stats.sessions + "/" + state.dailyGoal + " today · " + Math.round(state.stats.focusSeconds / 60) + " min focus";
+  if (el.todayStats && statsText !== lastStatsText) {
+    el.todayStats.textContent = statsText;
+    lastStatsText = statsText;
   }
   renderEstimate();
+  syncMediaSession();
 }
 
 function tick() {
@@ -2260,6 +2896,7 @@ function start() {
   state.ticker = setInterval(tick, 250);
   el.body.classList.add("is-running");
   syncAmbience();
+  updateWakeLock();
   announce(state.mode + " timer started");
   persist();
   render();
@@ -2273,11 +2910,14 @@ function pause() {
 }
 
 function stop() {
+  if (state.running) state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
   state.running = false;
   clearInterval(state.ticker);
   state.ticker = null;
   el.body.classList.remove("is-running");
   syncAmbience();
+  updateWakeLock();
+  syncMediaSession();
   persist();
 }
 
@@ -2285,6 +2925,7 @@ function toggle() { state.running ? pause() : start(); }
 
 function setMode(mode) {
   stop();
+  if (state.mode === "long" && mode !== "long") state.completed = 0;
   if (state.mode !== mode && state.remaining > 1) state.savedRemaining[state.mode] = state.remaining;
   state.mode = mode;
   state.remaining = state.savedRemaining[mode] ?? state.durations[mode];
@@ -2299,29 +2940,30 @@ function pulseTimer() {
   timer.classList.remove("pulse");
   void timer.offsetWidth;
   timer.classList.add("pulse");
-  const cleanup = () => { timer.classList.remove("pulse"); timer.removeEventListener("animationend", cleanup); };
-  timer.addEventListener("animationend", cleanup);
+  let done = false;
+  const cleanup = () => {
+    if (done) return;
+    done = true;
+    timer.classList.remove("pulse");
+    timer.removeEventListener("animationend", cleanup);
+    clearTimeout(fallback);
+  };
+  const fallback = setTimeout(cleanup, 1200);
+  timer.addEventListener("animationend", cleanup, { once: true });
 }
+
 function notifyComplete(wasFocus, message) {
-  if (!state.notify || !document.hidden) return;
+  if (!state.notify || (!document.hidden && document.hasFocus())) return;
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   try {
     new Notification(wasFocus ? "Focus session complete ☕" : "Break over 🌱", { body: message });
   } catch { /* notifications are optional */ }
 }
 
-const BREAK_PROMPTS = [
-  "stretch your shoulders",
-  "drink a glass of water",
-  "look out the window",
-  "rest your eyes for a moment",
-  "take a little walk",
-  "unclench your jaw",
-];
-
-function finish(countSession = true, skipped = false) {
+function finish(countSession = true, skipped = false, quiet = false) {
   refreshDay();
   let goalReached = false;
+  const finishedMode = state.mode;
   const wasFocus = state.mode === "focus";
   const wasLong = state.mode === "long";
   let next = "focus";
@@ -2340,7 +2982,7 @@ function finish(countSession = true, skipped = false) {
         goalReached = state.taskGoal > 0 && state.taskDone === state.taskGoal;
       }
       const keys = Object.keys(state.history).sort();
-      if (keys.length > 60) keys.slice(0, keys.length - 60).forEach(k => delete state.history[k]);
+      if (keys.length > 365) keys.slice(0, keys.length - 365).forEach(k => delete state.history[k]);
       next = state.completed % state.beforeLong === 0 ? "long" : "short";
     } else {
       next = "short";
@@ -2350,23 +2992,24 @@ function finish(countSession = true, skipped = false) {
     state.completed = 0;
     persist();
   }
-  if (!skipped) {
+  if (!skipped && !quiet) {
     chime(wasFocus);
     pulseTimer();
     if (state.sceneAuto) applyScene(randomScene(state.scene));
   }
-  delete state.savedRemaining[state.mode];
   setMode(next);
+  delete state.savedRemaining[finishedMode];
+  persist();
   if (state.auto) start();
   const task = el.task.value.trim();
-  const prompt = BREAK_PROMPTS[(state.stats.sessions + state.completed) % BREAK_PROMPTS.length];
+  const prompt = BREAK_PROMPTS[state.stats.sessions % BREAK_PROMPTS.length];
   const message = skipped ? "session skipped"
     : goalReached ? "task goal reached ✨"
       : (wasFocus ? (task ? "nice work on " + task + " ☕" : "nice work — take a breath ☕")
         : (wasLong ? "fresh round, go gentle 🌱" : "break over · " + prompt));
-  showToast(message);
+  showToast(quiet ? "welcome back · " + message : message);
   announce(message);
-  if (!skipped) notifyComplete(wasFocus, message);
+  if (!skipped && !quiet) notifyComplete(wasFocus, message);
 }
 
 function skip() { finish(false, true); }
@@ -2457,9 +3100,33 @@ function noiseBuffer(ctx, seconds, kind) {
 }
 
 function stopAmbience() {
-  if (!state.ambienceNodes) return;
-  try { state.ambienceNodes.sources.forEach(src => src.stop()); } catch { /* already stopped */ }
+  const nodes = state.ambienceNodes;
+  if (!nodes) return;
   state.ambienceNodes = null;
+  const cutoff = () => {
+    try { nodes.sources.forEach(src => src.stop()); } catch { /* already stopped */ }
+    try { nodes.master.disconnect(); } catch { /* already disconnected */ }
+  };
+  if (state.audio) {
+    const now = state.audio.currentTime;
+    try {
+      nodes.master.gain.cancelScheduledValues(now);
+      nodes.master.gain.setTargetAtTime(0, now, 0.06);
+      setTimeout(cutoff, 300);
+      return;
+    } catch { /* fall through */ }
+  }
+  cutoff();
+}
+
+function syncSceneAmbience() {
+  if (!state.ambienceMatch) return;
+  const scene = SCENES.find(s => s.id === state.scene);
+  if (!scene || !scene.ambience || state.ambienceKind === scene.ambience) return;
+  state.ambienceKind = scene.ambience;
+  syncAmbienceButtons();
+  syncAmbience();
+  persist();
 }
 
 function ambienceTarget() {
@@ -2570,6 +3237,10 @@ function renderHistory() {
   }
   const max = Math.max(25, ...days.map(day => day.minutes));
   el.historyChart.innerHTML = "";
+  el.historyChart.setAttribute("role", "group");
+  el.historyChart.setAttribute("aria-label",
+    "Focus minutes over the last 7 days: " +
+    days.map(day => day.key + ", " + day.minutes + " minutes").join("; "));
   days.forEach(day => {
     const cell = document.createElement("div");
     cell.className = "day" + (day.today ? " today" : "") + (day.minutes ? "" : " empty");
@@ -2678,7 +3349,12 @@ function updateDurations() {
   const previous = state.durations[state.mode];
   const progress = previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0;
   stop();
-  state.savedRemaining = {};
+  const kept = {};
+  ["focus", "short", "long"].forEach(mode => {
+    const val = Number(state.savedRemaining?.[mode]);
+    if (Number.isFinite(val) && val > 1 && val < state.durations[mode]) kept[mode] = Math.round(val);
+  });
+  state.savedRemaining = kept;
   buildPips();
   state.remaining = state.durations[state.mode] * (1 - progress);
   render();
@@ -2727,7 +3403,9 @@ function syncInert() {
 function openDialog(backdrop, trigger) {
   if (openSheets().length === 0) {
     const chosen = trigger || document.activeElement;
-    focusReturn = chosen && chosen.getClientRects().length ? chosen : (el.body.classList.contains("focus-mode") ? el.exitFocus : null);
+    const fallback = el.body.classList.contains("focus-mode") ? el.exitFocus
+      : (getComputedStyle(el.moreBtn).display !== "none" ? el.moreBtn : el.scenePill);
+    focusReturn = chosen && chosen.getClientRects().length ? chosen : fallback;
   }
   openSheets().forEach(b => { b.hidden = true; });
   backdrop.hidden = false;
@@ -2754,7 +3432,34 @@ function closeAllDialogs() {
   if (trigger && document.contains(trigger) && trigger.getClientRects().length) trigger.focus();
 }
 
-function openHelp() { openDialog(el.helpBackdrop, el.menuBtn); }
+function syncChangelogBadge() {
+  const unseen = !state.seenWhatsNew;
+  el.body.classList.toggle("has-new", unseen);
+  if (el.menuBadge) el.menuBadge.hidden = !unseen;
+}
+
+function syncHelpTab(tab) {
+  const isNew = tab === "whatsnew";
+  el.helpTabs.forEach(button => {
+    const active = (button.dataset.helpTab === "whatsnew") === isNew;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+  });
+  Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
+  el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
+  el.helpSubtitle.textContent = isNew ? "v1.2 · the cozy update" : "keyboard friends";
+  if (isNew && !state.seenWhatsNew) {
+    state.seenWhatsNew = true;
+    syncChangelogBadge();
+    persist();
+  }
+}
+
+function openHelp(tab) {
+  syncHelpTab(tab || (state.seenWhatsNew ? "shortcuts" : "whatsnew"));
+  openDialog(el.helpBackdrop, el.menuBtn);
+}
 function closeHelp() { closeDialog(el.helpBackdrop); }
 function openScenes() { highlightScene(state.scene); openDialog(el.scenesBackdrop, el.scenePill); }
 function closeScenes() { closeDialog(el.scenesBackdrop); }
@@ -2776,6 +3481,8 @@ function openSettings() {
   el.ambience.setAttribute("aria-checked", String(state.ambience));
   el.ambienceVolume.value = state.ambienceVolume;
   el.ambienceFollow.setAttribute("aria-checked", String(state.ambienceFollow));
+  el.ambienceMatch.setAttribute("aria-checked", String(state.ambienceMatch));
+  el.wake.setAttribute("aria-checked", String(state.wakeLock));
   syncSoundButtons();
   syncAmbienceButtons();
   syncRingButtons();
@@ -2783,7 +3490,12 @@ function openSettings() {
   openDialog(el.backdrop, el.settingsBtn);
 }
 
-function closeSettings() { closeDialog(el.backdrop); }
+function closeSettings() {
+  clearArmed = false;
+  clearTimeout(clearTimer);
+  el.clearData.textContent = "clear ✕";
+  closeDialog(el.backdrop);
+}
 
 function buildPips() {
   el.pips.innerHTML = "";
@@ -2794,15 +3506,24 @@ function buildPips() {
   }
 }
 
-function saveSettings() {
-  state.durations.focus = clamp(el.focusMin.value, 25, 1, 90) * 60;
-  state.durations.short = clamp(el.shortMin.value, 5, 1, 60) * 60;
-  state.durations.long = clamp(el.longMin.value, 15, 1, 90) * 60;
-  state.beforeLong = clamp(el.cycleCount.value, 4, 1, 12);
-  state.dailyGoal = clamp(el.dailyGoal.value, 8, 1, 24);
+function applyNumericSettings() {
+  el.focusMin.value = clamp(el.focusMin.value, 25, 1, 90);
+  el.shortMin.value = clamp(el.shortMin.value, 5, 1, 60);
+  el.longMin.value = clamp(el.longMin.value, 15, 1, 90);
+  el.cycleCount.value = clamp(el.cycleCount.value, 4, 1, 12);
+  el.dailyGoal.value = clamp(el.dailyGoal.value, 8, 1, 24);
+  state.durations.focus = el.focusMin.value * 60;
+  state.durations.short = el.shortMin.value * 60;
+  state.durations.long = el.longMin.value * 60;
+  state.beforeLong = el.cycleCount.value;
+  state.dailyGoal = el.dailyGoal.value;
   updateDurations();
   syncPresets();
   persist();
+}
+
+function saveSettings() {
+  applyNumericSettings();
   closeDialog(el.backdrop);
   showToast("settings saved ✨");
 }
@@ -2811,7 +3532,7 @@ function saveSettings() {
 
 buildScenes();
 applyScene(state.scene, false);
-el.body.dataset.ring = state.ringShape;
+syncChangelogBadge();
 syncRingButtons();
 syncSoundButtons();
 syncAmbienceButtons();
@@ -2834,6 +3555,7 @@ if (clean.timer.running && !state.pendingFinish && Date.now() < clean.timer.endA
   state.ticker = setInterval(tick, 250);
   el.body.classList.add("is-running");
   syncAmbience();
+  updateWakeLock();
   render();
 }
 
@@ -2869,7 +3591,17 @@ el.taskEstimate.addEventListener("click", () => {
 });
 
 el.settingsBtn.addEventListener("click", openSettings);
-if (el.menuBtn) el.menuBtn.addEventListener("click", openHelp);
+if (el.menuBtn) el.menuBtn.addEventListener("click", () => openHelp());
+el.helpTabs.forEach(button => button.addEventListener("click", () => syncHelpTab(button.dataset.helpTab)));
+document.querySelector(".help-tabs").addEventListener("keydown", event => {
+  const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+  if (!step) return;
+  event.preventDefault();
+  const i = el.helpTabs.findIndex(b => b.classList.contains("active"));
+  const next = el.helpTabs[(i + step + el.helpTabs.length) % el.helpTabs.length];
+  syncHelpTab(next.dataset.helpTab);
+  next.focus();
+});
 if (el.closeHelp) el.closeHelp.addEventListener("click", closeHelp);
 if (el.helpBackdrop) el.helpBackdrop.addEventListener("click", (e) => { if (e.target === el.helpBackdrop) closeHelp(); });
 if (el.exitFocus) el.exitFocus.addEventListener("click", toggleFocus);
@@ -2902,6 +3634,8 @@ el.moreBackdrop.addEventListener("click", event => {
 });
 el.closeSettings.addEventListener("click", closeSettings);
 el.save.addEventListener("click", saveSettings);
+[el.focusMin, el.shortMin, el.longMin, el.cycleCount, el.dailyGoal]
+  .forEach(input => input.addEventListener("change", applyNumericSettings));
 el.backdrop.addEventListener("click", event => { if (event.target === el.backdrop) closeSettings(); });
 el.closeScenes.addEventListener("click", closeScenes);
 el.scenesBackdrop.addEventListener("click", event => { if (event.target === el.scenesBackdrop) closeScenes(); });
@@ -2965,6 +3699,18 @@ el.ambienceFollow.addEventListener("click", () => {
   syncAmbience();
   persist();
 });
+el.ambienceMatch.addEventListener("click", () => {
+  state.ambienceMatch = !state.ambienceMatch;
+  el.ambienceMatch.setAttribute("aria-checked", String(state.ambienceMatch));
+  if (state.ambienceMatch) syncSceneAmbience();
+  persist();
+});
+el.wake.addEventListener("click", () => {
+  state.wakeLock = !state.wakeLock;
+  el.wake.setAttribute("aria-checked", String(state.wakeLock));
+  updateWakeLock();
+  persist();
+});
 let clearArmed = false;
 let clearTimer;
 el.clearData.addEventListener("click", () => {
@@ -2983,7 +3729,6 @@ el.clearData.addEventListener("click", () => {
 });
 el.ringButtons.forEach(button => button.addEventListener("click", () => {
   state.ringShape = button.dataset.ringShape;
-  el.body.dataset.ring = state.ringShape;
   syncRingButtons();
   syncRingPath();
   persist();
@@ -2994,6 +3739,7 @@ el.presets.forEach(button => button.addEventListener("click", () => applyPreset(
 function unlockOnce() {
   unlockAudio();
   if (state.ambience) syncAmbience();
+  if (state.running) updateWakeLock();
   document.removeEventListener("pointerdown", unlockOnce);
   document.removeEventListener("keydown", unlockOnce);
 }
@@ -3046,7 +3792,13 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 document.addEventListener("visibilitychange", () => {
   el.body.classList.toggle("is-hidden", document.hidden);
-  if (!document.hidden) { refreshDay(); render(); }
+  if (!document.hidden) {
+    refreshDay();
+    if (state.running) tick();
+    else render();
+    syncAmbience();
+    updateWakeLock();
+  }
 });
 
 document.addEventListener("keydown", event => {
@@ -3068,23 +3820,38 @@ document.addEventListener("keydown", event => {
     }
     return;
   }
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
   const target = event.target instanceof Element ? event.target : null;
   if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;
   if (open) return;
   const onButton = target && target.closest("button, a, [role='switch'], [role='tab']");
   if (event.key === "?") { event.preventDefault(); openHelp(); return; }
   if (event.code === "Space" && onButton) return;
-  if (event.key.toLowerCase() === "d") { toggleFocus(); return; }
+  const key = event.key.toLowerCase();
+  if (key === "d") { toggleFocus(); return; }
+  if (key === "f") { toggleFullscreen(); return; }
+  if (key === "x") { skip(); return; }
+  if (key === "m") {
+    const mute = state.sound || state.ambience;
+    state.sound = !mute;
+    state.ambience = !mute;
+    el.sound.setAttribute("aria-checked", String(state.sound));
+    el.ambience.setAttribute("aria-checked", String(state.ambience));
+    syncAmbience();
+    persist();
+    showToast(mute ? "sound off 🔇" : "sound on 🔊");
+    return;
+  }
   if (event.code === "Space") { event.preventDefault(); toggle(); }
-  if (event.key.toLowerCase() === "r") { setMode(state.mode); showToast("fresh start"); }
-  if (event.key.toLowerCase() === "c") openScenes();
-  if (event.key.toLowerCase() === "s") openSettings();
-  if (event.key.toLowerCase() === "h") openHistory();
+  if (key === "r") { setMode(state.mode); showToast("fresh start"); }
+  if (key === "c") openScenes();
+  if (key === "s") openSettings();
+  if (key === "h") openHistory();
 });
 
 if (state.pendingFinish) {
   state.pendingFinish = false;
-  finish();
+  finish(true, false, true);
 }
 </script>
 </body>
