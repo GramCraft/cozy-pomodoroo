@@ -33,6 +33,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 :root {
   --radius: 26px;
@@ -306,6 +307,14 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
   opacity: var(--o, .85);
   animation: pass-by var(--dur, 6s) linear var(--delay, 0s) infinite;
 }
+.p-lattice {
+  background-image:
+    repeating-linear-gradient(45deg, var(--c1) 0 1px, transparent 1px var(--gap, 30px)),
+    repeating-linear-gradient(-45deg, var(--c1) 0 1px, transparent 1px var(--gap, 30px));
+  opacity: var(--o, .5);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 0 52%, transparent 82%);
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 0 52%, transparent 82%);
+}
 
 /* --- particles: rain, snow, fireflies, dust, steam --- */
 .particle {
@@ -569,6 +578,15 @@ body[data-scene="zen-koi"] {
   --glow-a: rgba(150, 205, 180, .32); --glow-b: rgba(190, 215, 195, .26);
   --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(50, 85, 65, .16);
   --on-accent: #ffffff;
+}
+body[data-scene="mihrab-niche"] {
+  --bg: linear-gradient(155deg, #0a1220 0%, #1a2a44 52%, #0b1526 100%);
+  --ink: #f6efdd; --muted: #b7ae98;
+  --panel: rgba(17, 25, 42, .84); --line: rgba(232, 197, 120, .16);
+  --accent: #e8c578; --accent-2: #ffe9b0; --track: rgba(240, 205, 140, .10);
+  --glow-a: rgba(230, 185, 95, .28); --glow-b: rgba(70, 130, 160, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 18, .50);
+  --on-accent: #2a2008;
 }
 
 /* ============================================================
@@ -1296,7 +1314,7 @@ body.has-new .more-grid [data-action="help"]::after {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--chip)), var(--chip));
 }
 .whatsnew-hero strong { display: block; font-size: 1.02rem; font-weight: 700; }
-.whatsnew-hero span { display: block; margin-top: 3px; font-size: .74rem; font-weight: 600; color: var(--muted); }
+.whatsnew-hero .hero-copy span { display: block; margin-top: 3px; font-size: .74rem; font-weight: 600; color: var(--muted); }
 .version-pill {
   flex: 0 0 auto; padding: 6px 11px; border-radius: 999px;
   background: var(--accent); color: var(--on-accent);
@@ -1401,12 +1419,184 @@ body.has-new .more-grid [data-action="help"]::after {
 }
 .session-log .log-mins { flex: 0 0 auto; font-size: .7rem; font-weight: 700; color: var(--muted); }
 
+/* ============================================================
+   v1.4 — sakeenah: prayer times, break ideas, tabbed settings
+   ============================================================ */
+
+.footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.prayer-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; padding: 4px 8px; border-radius: 10px;
+  font: inherit; font-size: .72rem; font-weight: 700; color: var(--muted);
+  cursor: pointer; transition: color .25s, background .25s;
+}
+.prayer-chip:hover { color: var(--accent-text, var(--accent)); background: var(--chip); }
+.prayer-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prayer-chip svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.prayer-chip .prayer-count { font-variant-numeric: tabular-nums; color: var(--accent-text, var(--accent)); }
+
+.bismillah {
+  position: absolute; left: 50%; top: 10%;
+  transform: translateX(-50%) translateY(4px);
+  font-size: clamp(1.15rem, 3.4vw, 1.7rem);
+  font-weight: 700; color: var(--ink);
+  opacity: 0; pointer-events: none; z-index: 3;
+  white-space: nowrap;
+  text-shadow: 0 6px 30px var(--glow-a);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.bismillah.show { opacity: .92; transform: translateX(-50%) translateY(-3px); }
+
+.pips.long-next .pip:last-child { border-color: var(--accent-2); box-shadow: 0 0 9px var(--glow-a); }
+
+.break-idea {
+  display: flex; align-items: center; gap: 10px;
+  max-width: min(100%, 420px);
+  padding: 8px 9px 8px 15px;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  background: var(--chip);
+  color: var(--ink);
+  font-size: .8rem; font-weight: 600;
+  animation: pop .3s var(--ease);
+}
+.break-idea .idea-emoji { flex: 0 0 auto; font-size: .9rem; }
+.break-idea .idea-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.break-idea .icon-btn { width: 28px; height: 28px; border-radius: 9px; font-size: .85rem; }
+
+.tabs {
+  display: flex; gap: 4px; padding: 4px;
+  border-radius: 13px; border: 1px solid var(--line); background: var(--chip);
+  overflow-x: auto;
+}
+.tab {
+  flex: 1 0 auto;
+  padding: 9px 12px;
+  border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted);
+  font: inherit; font-size: .76rem; font-weight: 700;
+  white-space: nowrap; cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 18px var(--glow-a); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.settings-tabs { margin-top: 16px; }
+.settings-panel[hidden] { display: none; }
+
+.sakeenah-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 18px; padding: 11px 14px;
+  border-radius: 15px; border: 1px solid var(--line);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--chip)), var(--chip));
+}
+.sakeenah-row .label { font-size: .86rem; font-weight: 700; }
+.sakeenah-row .sub { display: block; margin-top: 1px; font-size: .68rem; font-weight: 600; color: var(--muted); }
+
+.row select {
+  max-width: 58%;
+  padding: 9px 10px;
+  border-radius: 11px; border: 1px solid var(--line);
+  background: var(--chip); color: var(--ink);
+  font: inherit; font-size: .82rem; font-weight: 700;
+  outline: none;
+}
+.row select:focus { border-color: var(--accent); }
+.row select option { background: var(--panel); color: var(--ink); }
+
+.tune-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.tune { display: inline-flex; align-items: center; gap: 3px; font-size: .6rem; font-weight: 800; color: var(--muted); }
+.tune input {
+  width: 48px; padding: 7px 4px;
+  text-align: center;
+  border-radius: 9px; border: 1px solid var(--line);
+  background: var(--chip); color: var(--ink);
+  font: inherit; font-size: .78rem; font-weight: 700;
+  outline: none;
+}
+.tune input:focus { border-color: var(--accent); }
+
+.idea-add { display: flex; gap: 8px; margin: 12px 0; }
+.idea-add input {
+  flex: 1; min-width: 0;
+  padding: 10px 14px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--chip); color: var(--ink);
+  font: inherit; font-size: .85rem; font-weight: 600;
+  outline: none;
+}
+.idea-add input:focus { border-color: var(--accent); }
+.idea-list { display: flex; flex-direction: column; gap: 6px; max-height: 330px; overflow-y: auto; padding-right: 2px; }
+.idea-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 9px 7px 13px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--chip);
+  font-size: .8rem; font-weight: 600;
+}
+.idea-item.off { opacity: .48; }
+.idea-item .idea-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.idea-item .idea-tag {
+  flex: 0 0 auto;
+  font: inherit; font-size: .58rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted);
+  border: 1px solid var(--line); background: transparent;
+  padding: 2px 6px; border-radius: 999px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.idea-item .idea-tag:hover { color: var(--ink); border-color: var(--accent); }
+.idea-empty { margin: 10px 2px; text-align: center; font-size: .76rem; font-weight: 600; color: var(--muted); }
+.idea-item .switch { width: 38px; height: 22px; }
+.idea-item .switch::after { top: 3px; left: 3px; width: 16px; height: 16px; }
+.idea-item .switch[aria-checked="true"]::after { transform: translateX(16px); }
+.idea-remove {
+  flex: 0 0 auto;
+  border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-size: .85rem; line-height: 1;
+  padding: 4px 7px; border-radius: 8px; cursor: pointer;
+}
+.idea-remove:hover { color: var(--ink); background: var(--track); }
+.idea-reset { margin-top: 10px; }
+
+.prayer-list { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.prayer-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 15px;
+  border-radius: 14px; border: 1px solid var(--line); background: var(--chip);
+  font-weight: 700;
+}
+.prayer-item.next {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--chip));
+  box-shadow: 0 8px 22px var(--glow-a);
+}
+.prayer-item .p-name { flex: 1; font-size: .9rem; }
+.prayer-item .p-name em { display: block; margin-top: 1px; font-style: normal; font-size: .64rem; font-weight: 600; color: var(--muted); }
+.prayer-item .p-time { font-variant-numeric: tabular-nums; font-size: .88rem; color: var(--accent-text, var(--accent)); }
+.prayer-item .p-left { min-width: 58px; text-align: right; font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prayer-source {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 14px; font-size: .68rem; font-weight: 600; color: var(--muted);
+}
+.prayer-empty { padding: 18px 4px 6px; text-align: center; font-size: .8rem; font-weight: 600; color: var(--muted); }
+
+.scene-filter { margin-top: 16px; width: max-content; max-width: 100%; }
+.scene-filter .tab { flex: 0 0 auto; padding: 7px 14px; }
+
+@media (max-width: 560px) {
+  .footer-right { align-items: center; }
+  .prayer-chip { font-size: .68rem; }
+  .row select { max-width: 100%; }
+  .settings-tabs .tab { padding: 8px 10px; font-size: .72rem; }
+}
+
 @media (forced-colors: active) {
   .ring-track { stroke: CanvasText; }
   .ring-progress { stroke: Highlight; }
   .pip.done { background: Highlight; border-color: Highlight; }
   .goal-fill { background: Highlight; }
-  .primary-btn, .secondary-btn, .mode.active, .segment button.active { border: 1px solid Highlight; }
+  .primary-btn, .secondary-btn, .mode.active, .segment button.active, .tab.active { border: 1px solid Highlight; }
 }
 
 /* pause ambient motion while the tab is in the background */
@@ -1487,8 +1677,9 @@ body.is-hidden .particle {
           <path class="ring-progress" id="ring" />
         </svg>
         <div class="timer-face">
-          <span class="time" id="time"><span class="mm">25</span><span class="colon">:</span><span class="ss">00</span></span>
+          <span class="time" id="time" role="timer"><span class="mm">25</span><span class="colon">:</span><span class="ss">00</span></span>
         </div>
+        <div class="bismillah" id="bismillah" aria-hidden="true">بِسْمِ اللَّهِ</div>
         <div class="pips" id="pips" role="img" aria-label="Completed focus sessions"></div>
       </div>
 
@@ -1510,15 +1701,28 @@ body.is-hidden .particle {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 9 7-9 7V5Zm12 0v14"/></svg>
           </button>
         </div>
+
+        <div class="break-idea" id="break-idea" hidden>
+          <span class="idea-emoji" aria-hidden="true">☕</span>
+          <span class="idea-text" id="break-idea-text"></span>
+          <button id="break-idea-next" class="icon-btn" type="button" aria-label="Another break idea" title="Another idea (b)">↻</button>
+        </div>
       </div>
     </main>
 
     <footer>
       <span class="shortcut">press <kbd>?</kbd> for shortcuts</span>
-      <button class="today-stats" id="history-btn" type="button" title="View focus history (h)">
-        <span id="today-stats"></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </button>
+      <div class="footer-right">
+        <button class="prayer-chip" id="prayer-chip" type="button" title="Prayer times (p)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <span id="prayer-chip-name">prayer</span>
+          <span class="prayer-count" id="prayer-chip-count">· set location</span>
+        </button>
+        <button class="today-stats" id="history-btn" type="button" title="View focus history (h)">
+          <span id="today-stats"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
     </footer>
   </div>
 
@@ -1532,6 +1736,23 @@ body.is-hidden .particle {
         <button id="close-settings" class="icon-btn" type="button" aria-label="Close settings">×</button>
       </div>
 
+      <div class="sakeenah-row">
+        <div>
+          <span class="label">sakeenah · سكينة</span>
+          <span class="sub">prayer times, bismillah &amp; quiet adhkar</span>
+        </div>
+        <button id="sakeenah-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Sakeenah islamic touches"></button>
+      </div>
+
+      <div class="tabs settings-tabs" role="tablist" aria-label="Settings sections">
+        <button class="tab active" id="stab-rhythm" type="button" role="tab" data-settings-tab="rhythm" aria-selected="true" aria-controls="spanel-rhythm">rhythm</button>
+        <button class="tab" id="stab-sound" type="button" role="tab" data-settings-tab="sound" aria-selected="false" aria-controls="spanel-sound">sound</button>
+        <button class="tab" id="stab-breaks" type="button" role="tab" data-settings-tab="breaks" aria-selected="false" aria-controls="spanel-breaks">breaks</button>
+        <button class="tab" id="stab-prayer" type="button" role="tab" data-settings-tab="prayer" aria-selected="false" aria-controls="spanel-prayer">prayer</button>
+        <button class="tab" id="stab-data" type="button" role="tab" data-settings-tab="data" aria-selected="false" aria-controls="spanel-data">data</button>
+      </div>
+
+      <div class="settings-panel" id="spanel-rhythm" role="tabpanel" aria-labelledby="stab-rhythm" data-settings-panel="rhythm">
       <span class="group-label">quick presets</span>
       <span class="presets-hint">focus · short · long · pomodoros before long break</span>
       <div class="presets" role="group" aria-label="Timer presets">
@@ -1570,6 +1791,24 @@ body.is-hidden .particle {
             <button type="button" data-ring-shape="square" aria-pressed="false">rounded square</button>
           </div>
         </div>
+        <div class="row">
+          <span class="label">auto-start<span class="sub">roll straight into the next session</span></span>
+          <button id="auto-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Auto-start next session"></button>
+        </div>
+        <div class="row">
+          <span class="label">scene shuffle<span class="sub">a fresh mood every session</span></span>
+          <button id="scene-auto-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Change scene each session"></button>
+        </div>
+        <div class="row">
+          <span class="label">scene follows the clock<span class="sub">morning light, evening fires, quiet nights</span></span>
+          <button id="scene-clock-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Scene follows the clock"></button>
+        </div>
+      </div>
+      </div>
+
+      <div class="settings-panel" id="spanel-sound" role="tabpanel" aria-labelledby="stab-sound" data-settings-panel="sound" hidden>
+      <span class="group-label">sound &amp; screen</span>
+      <div class="rows">
         <div class="row">
           <span class="label">chime<span class="sub">soft sound when a session ends</span></span>
           <button id="sound-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Chime on or off"></button>
@@ -1615,20 +1854,85 @@ body.is-hidden .particle {
           <span class="label">notifications<span class="sub">nudge me when you're away from this tab</span></span>
           <button id="notify-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Desktop notifications"></button>
         </div>
+      </div>
+      </div>
+
+      <div class="settings-panel" id="spanel-breaks" role="tabpanel" aria-labelledby="stab-breaks" data-settings-panel="breaks" hidden>
+      <span class="group-label">break activities</span>
+      <span class="presets-hint">a little something to do while you rest · shown when a break begins</span>
+      <div class="idea-add">
+        <input id="idea-input" type="text" maxlength="60" placeholder="add your own idea…" aria-label="New break idea" />
+        <button id="idea-add" class="secondary-btn" type="button">add</button>
+      </div>
+      <div class="idea-list" id="idea-list" aria-label="Break activities"></div>
+      <button id="idea-reset" class="primary-btn compact idea-reset" type="button">restore defaults</button>
+      </div>
+
+      <div class="settings-panel" id="spanel-prayer" role="tabpanel" aria-labelledby="stab-prayer" data-settings-panel="prayer" hidden>
+      <span class="group-label">prayer times</span>
+      <div class="rows">
         <div class="row">
-          <span class="label">auto-start<span class="sub">roll straight into the next session</span></span>
-          <button id="auto-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Auto-start next session"></button>
+          <span class="label">source<span class="sub">online when connected, offline otherwise</span></span>
+          <div class="segment" role="group" aria-label="Prayer times source">
+            <button type="button" data-prayer-source="auto" class="active" aria-pressed="true">auto</button>
+            <button type="button" data-prayer-source="online" aria-pressed="false">online</button>
+            <button type="button" data-prayer-source="offline" aria-pressed="false">offline</button>
+          </div>
         </div>
         <div class="row">
-          <span class="label">scene shuffle<span class="sub">a fresh mood every session</span></span>
-          <button id="scene-auto-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Change scene each session"></button>
+          <span class="label">location<span class="sub" id="prayer-location-sub">not set</span></span>
+          <button id="prayer-detect" class="secondary-btn" type="button">detect</button>
         </div>
         <div class="row">
-          <span class="label">scene follows the clock<span class="sub">morning light, evening fires, quiet nights</span></span>
-          <button id="scene-clock-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Scene follows the clock"></button>
+          <label class="label" for="prayer-city">city<span class="sub">or set coordinates below</span></label>
+          <select id="prayer-city"></select>
+        </div>
+        <div class="row">
+          <label class="label" for="prayer-lat">latitude</label>
+          <input id="prayer-lat" type="number" step="0.0001" min="-90" max="90" />
+        </div>
+        <div class="row">
+          <label class="label" for="prayer-lon">longitude</label>
+          <input id="prayer-lon" type="number" step="0.0001" min="-180" max="180" />
+        </div>
+        <div class="row">
+          <label class="label" for="prayer-method">calculation<span class="sub">follow your local mosque</span></label>
+          <select id="prayer-method"></select>
+        </div>
+        <div class="row">
+          <span class="label">asr<span class="sub">school of jurisprudence</span></span>
+          <div class="segment" role="group" aria-label="Asr calculation">
+            <button type="button" data-prayer-madhab="shafi" class="active" aria-pressed="true">standard</button>
+            <button type="button" data-prayer-madhab="hanafi" aria-pressed="false">hanafi</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">respect prayer times<span class="sub">gentle nudge &amp; no focus into prayer</span></span>
+          <button id="prayer-aware" class="switch" type="button" role="switch" aria-checked="false" aria-label="Respect prayer times"></button>
+        </div>
+        <div class="row">
+          <span class="label">pause at prayer<span class="sub">stop the timer when the adhan comes</span></span>
+          <button id="prayer-pause" class="switch" type="button" role="switch" aria-checked="false" aria-label="Pause timer at prayer"></button>
         </div>
       </div>
 
+      <span class="group-label">fine tuning</span>
+      <div class="rows">
+        <div class="row">
+          <span class="label">adjust each time<span class="sub">minutes · to match your mosque</span></span>
+          <div class="tune-grid">
+            <label class="tune"><span>F</span><input type="number" data-tune="fajr" min="-30" max="30" step="1" inputmode="numeric" aria-label="Fajr adjustment in minutes" /></label>
+            <label class="tune"><span>D</span><input type="number" data-tune="dhuhr" min="-30" max="30" step="1" inputmode="numeric" aria-label="Dhuhr adjustment in minutes" /></label>
+            <label class="tune"><span>A</span><input type="number" data-tune="asr" min="-30" max="30" step="1" inputmode="numeric" aria-label="Asr adjustment in minutes" /></label>
+            <label class="tune"><span>M</span><input type="number" data-tune="maghrib" min="-30" max="30" step="1" inputmode="numeric" aria-label="Maghrib adjustment in minutes" /></label>
+            <label class="tune"><span>I</span><input type="number" data-tune="isha" min="-30" max="30" step="1" inputmode="numeric" aria-label="Isha adjustment in minutes" /></label>
+          </div>
+        </div>
+      </div>
+      <span class="presets-hint">times are approximate · methods differ by minutes, tune to match your mosque · auto &amp; online send coordinates to Aladhan, offline stays on this device</span>
+      </div>
+
+      <div class="settings-panel" id="spanel-data" role="tabpanel" aria-labelledby="stab-data" data-settings-panel="data" hidden>
       <span class="group-label">data</span>
       <div class="rows">
         <div class="row">
@@ -1644,6 +1948,7 @@ body.is-hidden .particle {
           <span class="label">clear data<span class="sub">erase settings, stats &amp; history</span></span>
           <button id="clear-data" class="primary-btn compact" type="button">clear ✕</button>
         </div>
+      </div>
       </div>
 
       <button id="save" class="primary-btn wide" type="button">done ✨</button>
@@ -1664,6 +1969,11 @@ body.is-hidden .particle {
           <button id="close-scenes" class="icon-btn" type="button" aria-label="Close scenes">×</button>
         </div>
       </div>
+      <div class="segment scene-filter" role="group" aria-label="Filter scenes">
+        <button type="button" data-scene-filter="all" class="active" aria-pressed="true">all</button>
+        <button type="button" data-scene-filter="dark" aria-pressed="false">dark</button>
+        <button type="button" data-scene-filter="light" aria-pressed="false">light</button>
+      </div>
       <div class="scene-grid" id="scene-grid" role="group" aria-label="Color scenes"></div>
     </div>
   </div>
@@ -1683,6 +1993,25 @@ body.is-hidden .particle {
       <div class="session-log" id="session-log" aria-label="Completed focus sessions today"></div>
       <span class="group-label">last 7 days</span>
       <div class="history-chart" id="history-chart" aria-label="Focus minutes over the last 7 days"></div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="prayer-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayer-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="prayer-title">prayer times</h2>
+          <p id="prayer-sub">next prayer in a moment</p>
+        </div>
+        <div class="top-right">
+          <button id="prayer-refresh" class="icon-btn" type="button" aria-label="Refresh prayer times" title="Refresh">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6"/></svg>
+          </button>
+          <button id="close-prayer" class="icon-btn" type="button" aria-label="Close prayer times">×</button>
+        </div>
+      </div>
+      <div class="prayer-list" id="prayer-list"></div>
+      <div class="prayer-source" id="prayer-source"></div>
     </div>
   </div>
 
@@ -1736,6 +2065,8 @@ body.is-hidden .particle {
           <div class="row"><span class="label">c<span class="sub">open scenes</span></span></div>
           <div class="row"><span class="label">s<span class="sub">open settings</span></span></div>
           <div class="row"><span class="label">h<span class="sub">open history</span></span></div>
+          <div class="row"><span class="label">p<span class="sub">open prayer times</span></span></div>
+          <div class="row"><span class="label">b<span class="sub">another break idea</span></span></div>
           <div class="row"><span class="label">1 2 3<span class="sub">focus · short · long break</span></span></div>
           <div class="row"><span class="label">t<span class="sub">jump to your task</span></span></div>
           <div class="row"><span class="label">? (shift + /)<span class="sub">show this help</span></span></div>
@@ -1745,16 +2076,18 @@ body.is-hidden .particle {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div><strong>the mindful rhythm</strong><span>honest timer · warmer scenes · little rituals</span></div>
-          <span class="version-pill">v1.3</span>
+          <div class="hero-copy"><strong>sakeenah · سكينة</strong><span>prayer times · break rituals · calmer settings</span></div>
+          <span class="version-pill">v1.4</span>
         </div>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕯️</span><div>scenes come alive<em>steam, fireflies &amp; dust where they belong</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏳</span><div>no lost sessions<em>overnight finishes, resets &amp; cycles fixed</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📝</span><div>today's moments<em>your focus log lives in history</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌊</span><div>waves soundscape<em>a fourth synth for the water scenes</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌅</span><div>scene follows the clock<em>recent moods close at hand</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>little polish<em>final-minute glow, contrast, shortcuts</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕌</span><div>prayer times<em>online when connected, offline otherwise</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌙</span><div>next prayer countdown<em>12-hour clock beside your daily stats</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏸️</span><div>pause at prayer<em>the timer stops at the adhan, opt-in</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📍</span><div>city picks a method<em>then tune any prayer to your mosque</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">☕</span><div>break ideas<em>24 activities, tag &amp; edit them</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🗂️</span><div>settings tabs<em>rhythm, sound, breaks, prayer, data</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕯️</span><div>mihrab niche<em>a new scene for quiet evenings</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>little polish<em>honest minutes, DST, focus &amp; version pill fixes</em></div></div>
         </div>
       </div>
     </div>
@@ -1823,7 +2156,8 @@ const CLIP = {
   pine: "polygon(50% 0, 72% 34%, 62% 34%, 84% 70%, 70% 70%, 94% 100%, 6% 100%, 30% 70%, 16% 70%, 38% 34%, 28% 34%)",
   awning: "polygon(0 0, 100% 0, 92% 100%, 8% 100%)",
   dune: "polygon(0 62%, 28% 26%, 58% 58%, 82% 32%, 100% 58%, 100% 100%, 0 100%)",
-  kelp: "polygon(42% 100%, 58% 100%, 66% 62%, 52% 30%, 64% 0, 36% 0, 48% 30%, 34% 62%)"
+  kelp: "polygon(42% 100%, 58% 100%, 66% 62%, 52% 30%, 64% 0, 36% 0, 48% 30%, 34% 62%)",
+  arch: "polygon(50% 0, 66% 2%, 82% 10%, 93% 24%, 98% 42%, 100% 60%, 100% 100%, 0 100%, 0 60%, 2% 42%, 7% 24%, 18% 10%, 34% 2%)"
 };
 
 const SCENES = [
@@ -2245,6 +2579,29 @@ const SCENES = [
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "petals", c1: "rgba(255,205,215,.85)" })]
     }
+  },
+  {
+    id: "mihrab-niche", name: "mihrab niche", swatch: "#e8c578", ambience: "wind",
+    preview: "linear-gradient(135deg, #0a1220, #1f3049 55%, #e8c578)", hint: "a quiet place to pray", halo: .18,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("patch", "28%", "24%", "44%", "46%", { c1: "rgba(232,197,120,.10)", blur: "36px" })
+      ],
+      mid: [
+        P("lattice", "16%", "18%", "68%", "72%", { c1: "rgba(232,197,120,.30)", gap: "30px", o: ".55" }),
+        P("shape", "18%", "16%", "64%", "84%", { c1: "rgba(34,46,70,.30)", c2: "rgba(9,16,30,.72)", clip: CLIP.arch, o: ".92" }),
+        P("flat", "49.8%", "8%", "0.4%", "12%", { c1: "rgba(232,197,120,.45)" }),
+        P("shape", "47.5%", "17%", "5%", "6.5%", { c1: "#f7dfa0", c2: "#c8913f", round: true, radius: "40% 40% 45% 45% / 30% 30% 60% 60%" }),
+        P("orb", "48.7%", "19%", "2.6%", null, { c1: "#fff3cd", c2: "#eab54e", glow: "44px" }),
+        P("patch", "42%", "14%", "16%", "20%", { c1: "rgba(255,225,150,.20)", blur: "22px" })
+      ],
+      near: [
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(24,32,50,.30)", c2: "rgba(8,14,24,.78)" }),
+        P("shape", "30%", "89%", "40%", "5%", { c1: "rgba(170,70,80,.28)", c2: "rgba(120,45,60,.18)", round: true, radius: "50%" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "50%", c1: "rgba(255,225,160,.7)" })]
+    }
   }
 ];
 
@@ -2256,16 +2613,109 @@ const PRESETS = {
 };
 
 const STORE_KEY = "cozy-pomodoro-v1";
-const CURRENT_VERSION = "1.3";
+const CURRENT_VERSION = "1.4";
 const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
+
+const PRAYER_METHODS = {
+  mwl:       { id: 3,  name: "Muslim World League", fajr: 18,   isha: 17 },
+  isna:      { id: 2,  name: "ISNA · North America", fajr: 15,  isha: 15 },
+  egypt:     { id: 5,  name: "Egyptian Survey", fajr: 19.5,     isha: 17.5 },
+  makkah:    { id: 4,  name: "Umm al-Qura · Makkah", fajr: 18.5, isha: 90 },
+  karachi:   { id: 1,  name: "Karachi", fajr: 18,               isha: 18 },
+  turkey:    { id: 13, name: "Diyanet · Turkey", fajr: 18,      isha: 17 },
+  singapore: { id: 11, name: "MUIS · Singapore", fajr: 20,      isha: 18 },
+  jakim:     { id: 17, name: "JAKIM · Malaysia", fajr: 20,      isha: 18 },
+  kemenag:   { id: 20, name: "Kemenag · Indonesia", fajr: 20,   isha: 18 },
+};
+
+const PRAYER_CITIES = [
+  { id: "makkah", name: "Makkah", lat: 21.4225, lon: 39.8262, tz: "Asia/Riyadh" },
+  { id: "madinah", name: "Madinah", lat: 24.4672, lon: 39.6111, tz: "Asia/Riyadh" },
+  { id: "cairo", name: "Cairo", lat: 30.0444, lon: 31.2357, tz: "Africa/Cairo" },
+  { id: "istanbul", name: "Istanbul", lat: 41.0082, lon: 28.9784, tz: "Europe/Istanbul" },
+  { id: "dubai", name: "Dubai", lat: 25.2048, lon: 55.2708, tz: "Asia/Dubai" },
+  { id: "doha", name: "Doha", lat: 25.2854, lon: 51.5310, tz: "Asia/Qatar" },
+  { id: "riyadh", name: "Riyadh", lat: 24.7136, lon: 46.6753, tz: "Asia/Riyadh" },
+  { id: "karachi", name: "Karachi", lat: 24.8607, lon: 67.0011, tz: "Asia/Karachi" },
+  { id: "lahore", name: "Lahore", lat: 31.5204, lon: 74.3587, tz: "Asia/Karachi" },
+  { id: "delhi", name: "Delhi", lat: 28.6139, lon: 77.2090, tz: "Asia/Kolkata" },
+  { id: "dhaka", name: "Dhaka", lat: 23.8103, lon: 90.4125, tz: "Asia/Dhaka" },
+  { id: "jakarta", name: "Jakarta", lat: -6.2088, lon: 106.8456, tz: "Asia/Jakarta" },
+  { id: "kualalumpur", name: "Kuala Lumpur", lat: 3.1390, lon: 101.6869, tz: "Asia/Kuala_Lumpur" },
+  { id: "singapore", name: "Singapore", lat: 1.3521, lon: 103.8198, tz: "Asia/Singapore" },
+  { id: "casablanca", name: "Casablanca", lat: 33.5731, lon: -7.5898, tz: "Africa/Casablanca" },
+  { id: "tunis", name: "Tunis", lat: 36.8065, lon: 10.1815, tz: "Africa/Tunis" },
+  { id: "algiers", name: "Algiers", lat: 36.7538, lon: 3.0588, tz: "Africa/Algiers" },
+  { id: "lagos", name: "Lagos", lat: 6.5244, lon: 3.3792, tz: "Africa/Lagos" },
+  { id: "nairobi", name: "Nairobi", lat: -1.2921, lon: 36.8219, tz: "Africa/Nairobi" },
+  { id: "london", name: "London", lat: 51.5074, lon: -0.1278, tz: "Europe/London" },
+  { id: "paris", name: "Paris", lat: 48.8566, lon: 2.3522, tz: "Europe/Paris" },
+  { id: "berlin", name: "Berlin", lat: 52.5200, lon: 13.4050, tz: "Europe/Berlin" },
+  { id: "newyork", name: "New York", lat: 40.7128, lon: -74.0060, tz: "America/New_York" },
+  { id: "chicago", name: "Chicago", lat: 41.8781, lon: -87.6298, tz: "America/Chicago" },
+  { id: "losangeles", name: "Los Angeles", lat: 34.0522, lon: -118.2437, tz: "America/Los_Angeles" },
+  { id: "toronto", name: "Toronto", lat: 43.6532, lon: -79.3832, tz: "America/Toronto" },
+  { id: "sydney", name: "Sydney", lat: -33.8688, lon: 151.2093, tz: "Australia/Sydney" },
+];
+
+// a sensible first method for the places people actually pick from
+const CITY_METHOD = {
+  makkah: "makkah", madinah: "makkah", riyadh: "makkah", doha: "makkah", dubai: "makkah",
+  cairo: "egypt",
+  istanbul: "turkey",
+  karachi: "karachi", lahore: "karachi", delhi: "karachi", dhaka: "karachi",
+  jakarta: "kemenag",
+  kualalumpur: "jakim",
+  singapore: "singapore",
+  newyork: "isna", chicago: "isna", losangeles: "isna", toronto: "isna",
+};
+
+const DEFAULT_BREAK_IDEAS = [
+  ["stretch your shoulders", "short"],
+  ["drink a glass of water", "any"],
+  ["look 20 feet away for 20 seconds", "short"],
+  ["look out the window", "short"],
+  ["rest your eyes", "short"],
+  ["unclench your jaw", "short"],
+  ["roll your neck slowly", "short"],
+  ["take a little walk", "long"],
+  ["step outside for fresh air", "long"],
+  ["make yourself a tea", "long"],
+  ["refill your water bottle", "any"],
+  ["tidy one small thing on your desk", "any"],
+  ["wash your face", "long"],
+  ["do 10 slow squats", "any"],
+  ["fix your posture, shoulders back", "short"],
+  ["breathe in 4 · hold 4 · out 6", "short"],
+  ["hum a tune", "any"],
+  ["water a plant", "any"],
+  ["write one line about your session", "any"],
+  ["look at the sky", "short"],
+  ["loosen your wrists", "short"],
+  ["put your phone face down for the break", "any"],
+  ["read one page of something", "long"],
+  ["open a window", "any"],
+];
+
+const ADHKAR = [
+  { ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", en: "glory be to Allah" },
+  { ar: "الْحَمْدُ لِلَّهِ", en: "praise be to Allah" },
+  { ar: "أَسْتَغْفِرُ اللَّهَ", en: "I seek Allah's forgiveness" },
+  { ar: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", en: "no power except with Allah" },
+  { ar: "اللَّهُ أَكْبَرُ", en: "Allah is the greatest" },
+  { ar: "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ", en: "the four praises" },
+  { ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", en: "none deserves worship but Allah alone" },
+  { ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ", en: "blessings on the Prophet ﷺ" },
+];
 const CLOCK_SCENES = {
   morning:  ["sunlit-attic", "peach-terrace", "matcha-cloud", "autumn-park"],
   day:      ["matcha-cloud", "zen-koi", "lavender-haze", "autumn-park"],
-  evening:  ["cairo-dusk", "lantern-market", "peach-terrace", "autumn-park"],
+  evening:  ["cairo-dusk", "lantern-market", "peach-terrace", "autumn-park", "mihrab-niche"],
   night:    ["midnight-mint", "forest-nook", "aurora-glade", "night-train", "neon-alley",
              "ocean-cabin", "kelp-reef", "rainy-window", "honey-lamp", "cocoa-evening",
-             "snow-lodge", "rose-steam"]
+             "snow-lodge", "rose-steam", "mihrab-niche"]
 };
+let appBooted = false;
 function ringLength() {
   const r = state.ringShape === "square" ? 88 : 182;
   return 2 * (364 + 364) - 8 * r + 2 * Math.PI * r;
@@ -2371,6 +2821,41 @@ const el = {
   sceneClock: document.getElementById("scene-clock-toggle"),
   ringButtons: [...document.querySelectorAll("[data-ring-shape]")],
   presets: [...document.querySelectorAll("[data-preset]")],
+  sakeenah: document.getElementById("sakeenah-toggle"),
+  settingsTabs: [...document.querySelectorAll("[data-settings-tab]")],
+  settingsPanels: [...document.querySelectorAll("[data-settings-panel]")].reduce((map, panel) => {
+    map[panel.dataset.settingsPanel] = panel;
+    return map;
+  }, {}),
+  ideaList: document.getElementById("idea-list"),
+  ideaInput: document.getElementById("idea-input"),
+  ideaAdd: document.getElementById("idea-add"),
+  ideaReset: document.getElementById("idea-reset"),
+  prayerChip: document.getElementById("prayer-chip"),
+  prayerChipName: document.getElementById("prayer-chip-name"),
+  prayerChipCount: document.getElementById("prayer-chip-count"),
+  prayerBackdrop: document.getElementById("prayer-backdrop"),
+  prayerList: document.getElementById("prayer-list"),
+  prayerSub: document.getElementById("prayer-sub"),
+  prayerSource: document.getElementById("prayer-source"),
+  closePrayer: document.getElementById("close-prayer"),
+  prayerRefresh: document.getElementById("prayer-refresh"),
+  prayerSourceButtons: [...document.querySelectorAll("[data-prayer-source]")],
+  prayerMadhabButtons: [...document.querySelectorAll("[data-prayer-madhab]")],
+  prayerCity: document.getElementById("prayer-city"),
+  prayerLat: document.getElementById("prayer-lat"),
+  prayerLon: document.getElementById("prayer-lon"),
+  prayerMethod: document.getElementById("prayer-method"),
+  prayerDetect: document.getElementById("prayer-detect"),
+  prayerAware: document.getElementById("prayer-aware"),
+  prayerPause: document.getElementById("prayer-pause"),
+  prayerLocationSub: document.getElementById("prayer-location-sub"),
+  tuneInputs: [...document.querySelectorAll("[data-tune]")],
+  sceneFilters: [...document.querySelectorAll("[data-scene-filter]")],
+  breakIdea: document.getElementById("break-idea"),
+  breakIdeaText: document.getElementById("break-idea-text"),
+  breakIdeaNext: document.getElementById("break-idea-next"),
+  bismillah: document.getElementById("bismillah"),
 };
 
 function clamp(value, fallback, min, max) {
@@ -2389,6 +2874,17 @@ function todayKey() { return dateKeyFrom(); }
 
 function clockPool(date = new Date()) {
   const hour = date.getHours();
+  if (appBooted && state.sakeenah && state.prayer.aware) {
+    const data = prayerData(date);
+    if (data) {
+      const now = date.getTime();
+      const e = data.epoch;
+      if (e.fajr && now < e.fajr) return CLOCK_SCENES.night;
+      if (e.maghrib && now >= e.maghrib) return (e.isha && now < e.isha) ? CLOCK_SCENES.evening : CLOCK_SCENES.night;
+      if (e.dhuhr && now < e.dhuhr) return CLOCK_SCENES.morning;
+      return CLOCK_SCENES.day;
+    }
+  }
   if (hour >= 5 && hour < 12) return CLOCK_SCENES.morning;
   if (hour >= 12 && hour < 17) return CLOCK_SCENES.day;
   if (hour >= 17 && hour < 22) return CLOCK_SCENES.evening;
@@ -2407,8 +2903,9 @@ function syncSceneClock(force = false) {
 }
 
 function randomScene(current) {
-  const pool = SCENES.filter(scene => scene.id !== current);
-  return pool[Math.floor(Math.random() * pool.length)].id;
+  const ids = (appBooted && state.sceneClock ? clockPool() : SCENES.map(scene => scene.id))
+    .filter(id => id !== current);
+  return ids.length ? ids[Math.floor(Math.random() * ids.length)] : (current || "cairo-dusk");
 }
 
 function normalize(raw, defaultScene = "cairo-dusk") {
@@ -2446,6 +2943,8 @@ function normalize(raw, defaultScene = "cairo-dusk") {
           at: Math.round(Number(entry.at)),
           minutes: Math.max(1, Math.min(180, Math.round(Number(entry.minutes) || 25))),
           task: typeof entry.task === "string" ? entry.task.slice(0, 60) : "",
+          goal: clamp(entry.goal, 0, 0, 8),
+          done: Math.max(0, Math.round(Number(entry.done) || 0)),
         }))
     : [];
   const recentScenes = Array.isArray(s.recentScenes)
@@ -2473,6 +2972,57 @@ function normalize(raw, defaultScene = "cairo-dusk") {
       ? Math.max(0, Math.min(durations[timerMode], timerRemaining))
       : durations[timerMode],
   };
+  const prayerRaw = (s.prayer && typeof s.prayer === "object") ? s.prayer : {};
+  const latRaw = prayerRaw.lat == null ? NaN : Number(prayerRaw.lat);
+  const lonRaw = prayerRaw.lon == null ? NaN : Number(prayerRaw.lon);
+  const cacheRaw = (prayerRaw.cache && typeof prayerRaw.cache === "object") ? prayerRaw.cache : null;
+  const cacheTimings = cacheRaw && cacheRaw.timings &&
+    ["fajr", "dhuhr", "asr", "maghrib", "isha"].every(name => /^\d{2}:\d{2}$/.test(String(cacheRaw.timings[name] || "")))
+    ? {
+        fajr: cacheRaw.timings.fajr,
+        sunrise: typeof cacheRaw.timings.sunrise === "string" ? cacheRaw.timings.sunrise.slice(0, 5) : "",
+        dhuhr: cacheRaw.timings.dhuhr,
+        asr: cacheRaw.timings.asr,
+        maghrib: cacheRaw.timings.maghrib,
+        isha: cacheRaw.timings.isha,
+      }
+    : null;
+  const tuneRaw = (prayerRaw.tune && typeof prayerRaw.tune === "object") ? prayerRaw.tune : {};
+  const tune = {};
+  ["fajr", "dhuhr", "asr", "maghrib", "isha"].forEach(name => {
+    const value = Number(tuneRaw[name]);
+    tune[name] = Number.isFinite(value) ? Math.max(-30, Math.min(30, Math.round(value))) : 0;
+  });
+  const prayer = {
+    source: ["auto", "online", "offline"].includes(prayerRaw.source) ? prayerRaw.source : "auto",
+    city: PRAYER_CITIES.some(city => city.id === prayerRaw.city) ? prayerRaw.city : "",
+    lat: Number.isFinite(latRaw) && Math.abs(latRaw) <= 90 ? latRaw : null,
+    lon: Number.isFinite(lonRaw) && Math.abs(lonRaw) <= 180 ? lonRaw : null,
+    tzOffset: prayerRaw.tzOffset == null || !Number.isFinite(Number(prayerRaw.tzOffset))
+      ? null : Math.round(Number(prayerRaw.tzOffset)),
+    method: PRAYER_METHODS[prayerRaw.method] ? prayerRaw.method : "mwl",
+    methodTouched: prayerRaw.methodTouched === true,
+    madhab: prayerRaw.madhab === "hanafi" ? "hanafi" : "shafi",
+    tune,
+    aware: prayerRaw.aware === true,
+    pauseOnPrayer: prayerRaw.pauseOnPrayer === true,
+    geoAsked: prayerRaw.geoAsked === true,
+    cache: cacheTimings && cacheRaw.date === key
+      ? { date: key, key: String(cacheRaw.key || ""), at: Math.max(0, Math.round(Number(cacheRaw.at) || 0)), timings: cacheTimings }
+      : null,
+  };
+  const ideasRaw = Array.isArray(s.breakIdeas) ? s.breakIdeas : null;
+  const breakIdeas = ideasRaw
+    ? ideasRaw
+        .filter(entry => entry && typeof entry.text === "string" && entry.text.trim())
+        .slice(0, 80)
+        .map((entry, i) => ({
+          id: typeof entry.id === "string" && entry.id ? entry.id.slice(0, 40) : "x" + i,
+          text: entry.text.trim().slice(0, 60),
+          enabled: entry.enabled !== false,
+          size: ["short", "any", "long"].includes(entry.size) ? entry.size : "any",
+        }))
+    : DEFAULT_BREAK_IDEAS.map(([text, size], i) => ({ id: "d" + i, text, enabled: true, size }));
   return {
     scene: SCENES.some(scene => scene.id === s.scene) ? s.scene : defaultScene,
     durations,
@@ -2502,6 +3052,11 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     sceneClock: s.sceneClock === true,
     focusMode: s.focusMode === true,
     ringShape: s.ringShape === "square" ? "square" : "circle",
+    sakeenah: s.sakeenah !== false,
+    settingsTab: ["rhythm", "sound", "breaks", "prayer", "data"].includes(s.settingsTab) ? s.settingsTab : "rhythm",
+    prayer,
+    breakIdeas,
+    breakIdea: typeof s.breakIdea === "string" ? s.breakIdea.slice(0, 60) : "",
     seenVersion: typeof s.seenVersion === "string" ? s.seenVersion : (s.seenWhatsNew === true ? "1.2" : ""),
   };
 }
@@ -2526,7 +3081,9 @@ const state = {
   mediaReady: false,
   pendingFinish: false,
   pendingEndAt: 0,
+  sessionStartedAt: 0,
 };
+appBooted = true;
 
 function settingsPayload() {
   return {
@@ -2568,6 +3125,11 @@ function settingsPayload() {
       short: state.durations.short / 60,
       long: state.durations.long / 60,
     },
+    sakeenah: state.sakeenah,
+    settingsTab: state.settingsTab,
+    prayer: state.prayer,
+    breakIdeas: state.breakIdeas,
+    breakIdea: state.breakIdea,
     task: el.task ? el.task.value : "",
   };
 }
@@ -2710,6 +3272,7 @@ function buildScenes() {
     option.type = "button";
     option.className = "scene-option";
     option.dataset.scene = scene.id;
+    option.dataset.light = scene.light ? "1" : "0";
     option.style.setProperty("--swatch", scene.swatch);
     option.style.setProperty("--preview", scene.preview);
 
@@ -2757,6 +3320,17 @@ function sortSceneOptions() {
   order.forEach(id => {
     const option = [...el.sceneGrid.children].find(node => node.dataset.scene === id);
     if (option) el.sceneGrid.appendChild(option);
+  });
+}
+
+function filterScenes(mode) {
+  [...el.sceneGrid.children].forEach(option => {
+    option.hidden = mode !== "all" && option.dataset.light !== (mode === "light" ? "1" : "0");
+  });
+  el.sceneFilters.forEach(button => {
+    const active = button.dataset.sceneFilter === mode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
 }
 
@@ -2830,6 +3404,598 @@ function chooseScene(id) {
   showToast(SCENES.find(s => s.id === id).name + " ✨");
 }
 
+/* ---------- prayer times: offline math first, online when it can ---------- */
+
+const PRAYER_ORDER = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+const PRAYER_LABELS = { fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" };
+
+const dtr = d => d * Math.PI / 180;
+const rtd = r => r * 180 / Math.PI;
+const sind = d => Math.sin(dtr(d));
+const cosd = d => Math.cos(dtr(d));
+const tand = d => Math.tan(dtr(d));
+const asind = x => rtd(Math.asin(x));
+const acosd = x => rtd(Math.acos(x));
+const atand = x => rtd(Math.atan(x));
+
+const ideaBag = [];
+let prayerFetching = false;
+let lastPrayerChip = "";
+let lastPrayerSheetKey = "";
+let lastNudgeKey = "";
+let lastPrayerPauseKey = "";
+let bismillahTimer;
+
+function julianDay(y, m, d) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const a = Math.floor(y / 100);
+  const b = 2 - a + Math.floor(a / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524.5;
+}
+
+function sunPosition(jd) {
+  const d = jd - 2451545.0;
+  const g = (357.529 + 0.98560028 * d) % 360;
+  const q = (280.459 + 0.98564736 * d) % 360;
+  const L = (q + 1.915 * sind(g) + 0.020 * sind(2 * g)) % 360;
+  const e = 23.439 - 0.00000036 * d;
+  const ra = rtd(Math.atan2(cosd(e) * sind(L), cosd(L))) / 15;
+  const decl = asind(sind(e) * sind(L));
+  const eqt = q / 15 - ((ra + 24) % 24);
+  return { decl, eqt };
+}
+
+function hoursToHHMM(hours) {
+  if (hours == null || !Number.isFinite(hours)) return "—";
+  const normalized = ((hours % 24) + 24) % 24;
+  const total = Math.round(normalized * 60) % 1440;
+  return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+}
+
+function shiftHHMM(hhmm, minutes) {
+  if (!minutes) return hhmm;
+  const match = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  if (!match) return hhmm;
+  const total = (((+match[1] * 60 + +match[2] + minutes) % 1440) + 1440) % 1440;
+  return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+}
+
+function formatClock(hhmm) {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  if (!match) return hhmm || "—";
+  const hour = +match[1];
+  return (hour % 12 || 12) + ":" + match[2] + " " + (hour < 12 ? "AM" : "PM");
+}
+
+function tzOffsetMinutes(timeZone, date = new Date()) {
+  if (!timeZone) return -date.getTimezoneOffset();
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone, hour12: false,
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+    }).formatToParts(date);
+    const map = {};
+    parts.forEach(part => { map[part.type] = part.value; });
+    const asUTC = Date.UTC(+map.year, +map.month - 1, +map.day, +map.hour % 24, +map.minute, +map.second);
+    return Math.round((asUTC - date.getTime()) / 60000);
+  } catch {
+    return -date.getTimezoneOffset();
+  }
+}
+
+function offlinePrayerTimes(loc, methodKey = state.prayer.method, madhab = state.prayer.madhab, date = new Date()) {
+  const method = PRAYER_METHODS[methodKey] || PRAYER_METHODS.mwl;
+  const jd = julianDay(date.getFullYear(), date.getMonth() + 1, date.getDate()) - loc.lon / (15 * 24);
+  const { decl, eqt } = sunPosition(jd);
+  const noon = 12 + loc.offset / 60 - loc.lon / 15 - eqt;
+  const hourAngle = alt => {
+    const cosH = (sind(alt) - sind(loc.lat) * sind(decl)) / (cosd(loc.lat) * cosd(decl));
+    if (cosH < -1 || cosH > 1) return null;
+    return acosd(cosH) / 15;
+  };
+  const at = (alt, before) => {
+    const h = hourAngle(alt);
+    return h == null ? null : noon + (before ? -h : h);
+  };
+  const sunrise = at(-0.833, true);
+  const sunset = at(-0.833, false);
+  const night = sunrise != null && sunset != null ? 24 - (sunset - sunrise) : null;
+  let fajr = at(-method.fajr, true);
+  let isha = typeof method.isha === "number" && method.isha >= 60
+    ? (sunset == null ? null : sunset + method.isha / 60)
+    : at(-method.isha, false);
+  if (fajr == null && sunrise != null && night != null) fajr = sunrise - night / 7;
+  if (isha == null && sunset != null && night != null) isha = sunset + night / 7;
+  const asrAlt = atand(1 / ((madhab === "hanafi" ? 2 : 1) + tand(Math.abs(loc.lat - decl))));
+  return {
+    fajr: hoursToHHMM(fajr),
+    sunrise: hoursToHHMM(sunrise),
+    dhuhr: hoursToHHMM(noon),
+    asr: hoursToHHMM(at(asrAlt, false)),
+    maghrib: hoursToHHMM(sunset),
+    isha: hoursToHHMM(isha),
+  };
+}
+
+function prayerLocation(date = new Date()) {
+  const p = state.prayer;
+  if (p.lat == null || p.lon == null) return null;
+  const city = PRAYER_CITIES.find(c => c.id === p.city);
+  const noon = new Date(date);
+  noon.setHours(12, 0, 0, 0);
+  return {
+    lat: p.lat,
+    lon: p.lon,
+    offset: city ? tzOffsetMinutes(city.tz, noon) : (p.tzOffset != null ? p.tzOffset : -noon.getTimezoneOffset()),
+    label: city ? city.name : "your place",
+  };
+}
+
+function prayerEpoch(hhmm, offsetMin, date = new Date()) {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  if (!match) return null;
+  const base = new Date(date.getFullYear(), date.getMonth(), date.getDate(), +match[1], +match[2], 0, 0);
+  // use the browser offset at the target wall time, not right now, so DST days line up
+  return base.getTime() + (-base.getTimezoneOffset() - offsetMin) * 60000;
+}
+
+function prayerCacheKey(loc) {
+  return loc.lat.toFixed(3) + "," + loc.lon.toFixed(3) + "," + state.prayer.method + "," + state.prayer.madhab;
+}
+
+function prayerData(date = new Date()) {
+  const loc = prayerLocation(date);
+  if (!loc) return null;
+  const offline = offlinePrayerTimes(loc, undefined, undefined, date);
+  const cache = state.prayer.cache;
+  const cached = cache && cache.date === dateKeyFrom(date) && cache.key === prayerCacheKey(loc) ? cache : null;
+  const base = cached ? { ...offline, ...cached.timings } : offline;
+  const timings = {};
+  const epoch = {};
+  PRAYER_ORDER.forEach(name => {
+    const tune = state.prayer.tune[name] || 0;
+    timings[name] = shiftHHMM(base[name], tune);
+    const at = prayerEpoch(base[name], loc.offset, date);
+    epoch[name] = at == null ? null : at + tune * 60000;
+  });
+  return {
+    timings, epoch, label: loc.label,
+    source: cached ? "cached" : "offline",
+    cacheAt: cached ? cached.at : 0,
+    method: (PRAYER_METHODS[state.prayer.method] || PRAYER_METHODS.mwl).name,
+  };
+}
+
+function nextPrayerFor(data) {
+  if (!data) return null;
+  const now = Date.now();
+  for (const key of PRAYER_ORDER) {
+    const at = data.epoch[key];
+    if (at && at > now) return { key, name: PRAYER_LABELS[key], at, clock: formatClock(data.timings[key]) };
+  }
+  const tomorrow = new Date(Date.now() + 86400000);
+  const loc = prayerLocation(tomorrow);
+  if (!loc) return null;
+  const off = offlinePrayerTimes(loc, undefined, undefined, tomorrow);
+  const at = prayerEpoch(off.fajr, loc.offset, tomorrow);
+  return at ? { key: "fajr", name: "Fajr", at, clock: formatClock(off.fajr), tomorrow: true } : null;
+}
+
+function formatCountdown(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  if (h > 0) return h + ":" + String(m).padStart(2, "0");
+  return m + ":" + String(s).padStart(2, "0");
+}
+
+function localDateParam() {
+  const now = new Date();
+  return String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear();
+}
+
+async function fetchPrayerTimes(manual = false) {
+  const loc = prayerLocation();
+  if (!loc || prayerFetching) return;
+  if (!manual && state.prayer.source === "offline") return;
+  if (!manual && !navigator.onLine) return;
+  prayerFetching = true;
+  const key = prayerCacheKey(loc);
+  try {
+    const method = PRAYER_METHODS[state.prayer.method] || PRAYER_METHODS.mwl;
+    const url = "https://api.aladhan.com/v1/timings/" + localDateParam() +
+      "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&method=" + method.id;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    let raw = null;
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      const json = await res.json();
+      raw = json && json.data && json.data.timings;
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!raw) throw new Error("no timings");
+    const pick = name => String(raw[name] || "").split(" ")[0].slice(0, 5);
+    const timings = {
+      fajr: pick("Fajr"), sunrise: pick("Sunrise"), dhuhr: pick("Dhuhr"),
+      asr: pick("Asr"), maghrib: pick("Maghrib"), isha: pick("Isha"),
+    };
+    if (!PRAYER_ORDER.every(name => /^\d{2}:\d{2}$/.test(timings[name]))) throw new Error("bad timings");
+    // the public api ignores the asr madhab, so apply the hanafi shadow locally
+    if (state.prayer.madhab === "hanafi") timings.asr = offlinePrayerTimes(loc).asr;
+    const current = prayerLocation();
+    if (!current || prayerCacheKey(current) !== key) return;
+    state.prayer.cache = { date: todayKey(), key, at: Date.now(), timings };
+    persist();
+    renderPrayer();
+    if (manual) showToast("prayer times synced ✨");
+  } catch {
+    renderPrayer();
+    if (manual) showToast("couldn't reach Aladhan · offline math instead");
+  } finally {
+    prayerFetching = false;
+  }
+}
+
+function detectLocation(manual = false) {
+  if (!("geolocation" in navigator)) {
+    if (manual) showToast("location isn't available here");
+    return;
+  }
+  if (manual) showToast("finding your location…");
+  navigator.geolocation.getCurrentPosition(position => {
+    const p = state.prayer;
+    p.lat = +position.coords.latitude.toFixed(4);
+    p.lon = +position.coords.longitude.toFixed(4);
+    p.city = "";
+    p.tzOffset = null;
+    p.cache = null;
+    persist();
+    syncPrayerInputs();
+    renderPrayer();
+    fetchPrayerTimes(false);
+    showToast("location detected ✨");
+  }, () => {
+    if (manual) showToast("couldn't detect · pick a city instead");
+  }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 6 * 3600 * 1000 });
+}
+
+function maybeAutoDetect() {
+  if (!state.sakeenah || prayerLocation() || state.prayer.geoAsked) return;
+  state.prayer.geoAsked = true;
+  persist();
+  setTimeout(() => detectLocation(false), 1200);
+}
+
+function maybePrayerNudge() {
+  if (!state.sakeenah || !state.prayer.aware) return;
+  const next = nextPrayerFor(prayerData());
+  if (!next) return;
+  const left = next.at - Date.now();
+  if (left <= 0 || left > 10 * 60000) return;
+  const key = next.key + ":" + new Date(next.at).toDateString();
+  if (key === lastNudgeKey) return;
+  lastNudgeKey = key;
+  showToast(next.name + " in " + Math.max(1, Math.round(left / 60000)) + " min 🕌");
+}
+
+function prayerSoon(minutes = 12) {
+  if (!state.sakeenah || !state.prayer.aware) return null;
+  const next = nextPrayerFor(prayerData());
+  return next && next.at - Date.now() <= minutes * 60000 ? next : null;
+}
+
+function duePrayer(data, now = Date.now(), windowMs = 90000) {
+  if (!data) return null;
+  for (const key of PRAYER_ORDER) {
+    const at = data.epoch[key];
+    if (at && now >= at && now - at < windowMs) return { key, at };
+  }
+  return null;
+}
+
+function maybePrayerPause() {
+  if (!state.sakeenah || !state.prayer.aware || !state.prayer.pauseOnPrayer) return;
+  if (!state.running || state.mode !== "focus") return;
+  const due = duePrayer(prayerData());
+  if (!due) return;
+  const key = due.key + ":" + new Date(due.at).toDateString();
+  if (key === lastPrayerPauseKey) return;
+  lastPrayerPauseKey = key;
+  pause();
+  showToast(PRAYER_LABELS[due.key] + " time 🕌 · timer paused");
+}
+
+function prayerHeartbeat() {
+  if (document.hidden) return;
+  if (state.prayer.cache && state.prayer.cache.date !== todayKey()) {
+    state.prayer.cache = null;
+    persist();
+    if (navigator.onLine && state.prayer.source !== "offline") fetchPrayerTimes();
+  }
+  renderPrayer();
+  maybePrayerNudge();
+  maybePrayerPause();
+  if (state.sceneClock) syncSceneClock();
+}
+
+function renderPrayer() {
+  if (!el.prayerChip) return;
+  el.prayerChip.hidden = !state.sakeenah;
+  if (!state.sakeenah) return;
+  const data = prayerData();
+  const next = nextPrayerFor(data);
+  const name = next ? next.name : "prayer";
+  const count = next ? next.clock + " · " + formatCountdown(next.at - Date.now()) : (data ? "" : "· set location");
+  const chipKey = name + count;
+  if (chipKey !== lastPrayerChip) {
+    lastPrayerChip = chipKey;
+    el.prayerChipName.textContent = name;
+    el.prayerChipCount.textContent = count;
+  }
+  if (el.prayerBackdrop && !el.prayerBackdrop.hidden) renderPrayerSheet(data, next);
+}
+
+function renderPrayerSheet(data, next) {
+  if (!el.prayerList) return;
+  const key = [data ? data.source : "none", data ? data.label : "", data ? data.method : "",
+    state.prayer.madhab,
+    next ? next.key + ":" + Math.ceil((next.at - Date.now()) / 60000) : "-",
+    PRAYER_ORDER.map(name => state.prayer.tune[name] || 0).join(",")].join("|");
+  if (key === lastPrayerSheetKey) return;
+  lastPrayerSheetKey = key;
+  el.prayerSub.textContent = !data ? "set a location to see times"
+    : next ? "next · " + next.name + " in " + formatCountdown(next.at - Date.now()) + " · " + data.label
+      : "times for " + data.label;
+  el.prayerList.innerHTML = "";
+  if (!data) {
+    const empty = document.createElement("p");
+    empty.className = "prayer-empty";
+    empty.textContent = "open settings → prayer to detect your location or pick a city.";
+    el.prayerList.appendChild(empty);
+    el.prayerSource.textContent = "";
+    return;
+  }
+  PRAYER_ORDER.forEach(name => {
+    const item = document.createElement("div");
+    item.className = "prayer-item" + (next && next.key === name && !next.tomorrow ? " next" : "");
+    const label = document.createElement("span");
+    label.className = "p-name";
+    label.textContent = PRAYER_LABELS[name];
+    if (name === "dhuhr" && new Date().getDay() === 5) {
+      const em = document.createElement("em");
+      em.textContent = "Jumu'ah · Friday prayer";
+      label.appendChild(em);
+    }
+    const time = document.createElement("span");
+    time.className = "p-time";
+    time.textContent = formatClock(data.timings[name]);
+    const left = document.createElement("span");
+    left.className = "p-left";
+    left.textContent = next && next.key === name && !next.tomorrow ? formatCountdown(next.at - Date.now()) : "";
+    item.append(label, time, left);
+    el.prayerList.appendChild(item);
+  });
+  const stamp = data.cacheAt ? new Date(data.cacheAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  el.prayerSource.textContent = data.source === "cached"
+    ? "synced · " + stamp + " · " + data.label + " · " + data.method
+    : "offline math · " + data.label + " · " + data.method + " · follow your mosque";
+}
+
+function openPrayer() {
+  lastPrayerSheetKey = "";
+  const data = prayerData();
+  renderPrayerSheet(data, nextPrayerFor(data));
+  openDialog(el.prayerBackdrop, el.prayerChip);
+}
+function closePrayer() { closeDialog(el.prayerBackdrop); }
+
+function buildPrayerOptions() {
+  if (!el.prayerCity) return;
+  el.prayerCity.innerHTML = "";
+  const custom = document.createElement("option");
+  custom.value = "";
+  custom.textContent = "custom / detected";
+  el.prayerCity.appendChild(custom);
+  PRAYER_CITIES.forEach(city => {
+    const option = document.createElement("option");
+    option.value = city.id;
+    option.textContent = city.name;
+    el.prayerCity.appendChild(option);
+  });
+  el.prayerMethod.innerHTML = "";
+  Object.entries(PRAYER_METHODS).forEach(([key, method]) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = method.name;
+    el.prayerMethod.appendChild(option);
+  });
+}
+
+function syncPrayerInputs() {
+  if (!el.prayerCity) return;
+  const p = state.prayer;
+  el.prayerCity.value = p.city;
+  el.prayerLat.value = p.lat == null ? "" : p.lat;
+  el.prayerLon.value = p.lon == null ? "" : p.lon;
+  el.prayerMethod.value = p.method;
+  el.tuneInputs.forEach(input => { input.value = p.tune[input.dataset.tune] || 0; });
+  el.prayerAware.setAttribute("aria-checked", String(p.aware));
+  el.prayerPause.setAttribute("aria-checked", String(p.pauseOnPrayer));
+  el.sakeenah.setAttribute("aria-checked", String(state.sakeenah));
+  el.prayerSourceButtons.forEach(button => {
+    const active = button.dataset.prayerSource === p.source;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  el.prayerMadhabButtons.forEach(button => {
+    const active = button.dataset.prayerMadhab === p.madhab;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const loc = prayerLocation();
+  el.prayerLocationSub.textContent = loc
+    ? loc.label + " · " + loc.lat.toFixed(2) + ", " + loc.lon.toFixed(2)
+    : "not set · detect or pick a city";
+}
+
+/* ---------- break ideas ---------- */
+
+function pickBreakIdea(size) {
+  const pool = state.breakIdeas.filter(idea => idea.enabled && (idea.size === "any" || idea.size === size));
+  if (!pool.length) return "";
+  for (let i = ideaBag.length - 1; i >= 0; i--) {
+    if (!pool.some(idea => idea.id === ideaBag[i])) ideaBag.splice(i, 1);
+  }
+  if (!ideaBag.length) {
+    const ids = pool.map(idea => idea.id);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    ideaBag.push(...ids);
+  }
+  const id = ideaBag.pop();
+  return pool.find(idea => idea.id === id)?.text || "";
+}
+
+function newBreakIdea(size) {
+  const target = size || (state.mode === "long" ? "long" : "short");
+  state.breakIdea = pickBreakIdea(target);
+  renderBreakIdea();
+  persist();
+  return state.breakIdea;
+}
+
+function renderBreakIdea() {
+  if (!el.breakIdea) return;
+  const show = !!state.breakIdea && state.mode !== "focus";
+  el.breakIdea.hidden = !show;
+  if (show) el.breakIdeaText.textContent = state.breakIdea;
+}
+
+function renderIdeaList(focusId = "", focusSelector = ".switch") {
+  if (!el.ideaList) return;
+  el.ideaList.innerHTML = "";
+  if (!state.breakIdeas.length) {
+    const empty = document.createElement("p");
+    empty.className = "idea-empty";
+    empty.textContent = "no ideas yet · add one above or restore the defaults";
+    el.ideaList.appendChild(empty);
+    if (focusId && el.ideaInput) el.ideaInput.focus();
+    return;
+  }
+  state.breakIdeas.forEach(idea => {
+    const row = document.createElement("div");
+    row.className = "idea-item" + (idea.enabled ? "" : " off");
+    row.dataset.id = idea.id;
+    const text = document.createElement("span");
+    text.className = "idea-text";
+    text.textContent = idea.text;
+    const tag = document.createElement("button");
+    tag.type = "button";
+    tag.className = "idea-tag";
+    tag.textContent = idea.size;
+    tag.setAttribute("aria-label", "Break length for " + idea.text + ": " + idea.size + ", click to change");
+    tag.addEventListener("click", () => {
+      const order = ["short", "any", "long"];
+      idea.size = order[(order.indexOf(idea.size) + 1) % order.length];
+      persist();
+      renderIdeaList(idea.id, ".idea-tag");
+    });
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "switch";
+    toggle.setAttribute("role", "switch");
+    toggle.setAttribute("aria-checked", String(idea.enabled));
+    toggle.setAttribute("aria-label", "Enable " + idea.text);
+    toggle.addEventListener("click", () => {
+      idea.enabled = !idea.enabled;
+      persist();
+      renderIdeaList(idea.id, ".switch");
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "idea-remove";
+    remove.textContent = "✕";
+    remove.setAttribute("aria-label", "Remove " + idea.text);
+    remove.addEventListener("click", () => {
+      const index = state.breakIdeas.indexOf(idea);
+      state.breakIdeas = state.breakIdeas.filter(entry => entry.id !== idea.id);
+      persist();
+      const neighbour = state.breakIdeas[Math.min(index, state.breakIdeas.length - 1)];
+      renderIdeaList(neighbour ? neighbour.id : "", ".idea-remove");
+    });
+    row.append(text, tag, toggle, remove);
+    el.ideaList.appendChild(row);
+  });
+  if (focusId) {
+    const row = [...el.ideaList.children].find(node => node.dataset.id === focusId);
+    const target = row && row.querySelector(focusSelector);
+    if (target) target.focus();
+    else if (el.ideaInput) el.ideaInput.focus();
+  }
+}
+
+function addBreakIdea(value) {
+  const text = value.trim().slice(0, 60);
+  if (!text) return;
+  if (state.breakIdeas.some(idea => idea.text.toLowerCase() === text.toLowerCase())) {
+    showToast("already on the list");
+    return;
+  }
+  state.breakIdeas.push({ id: "c" + Date.now().toString(36), text, enabled: true, size: "any" });
+  persist();
+  renderIdeaList();
+  showToast("idea added ✨");
+}
+
+function restoreDefaultIdeas() {
+  const existing = new Set(state.breakIdeas.map(idea => idea.text.toLowerCase()));
+  let added = 0;
+  DEFAULT_BREAK_IDEAS.forEach(([text, size], i) => {
+    if (existing.has(text.toLowerCase())) return;
+    state.breakIdeas.push({ id: "d" + i + "-" + Date.now().toString(36), text, enabled: true, size });
+    added++;
+  });
+  persist();
+  renderIdeaList();
+  showToast(added ? "defaults restored ✨" : "nothing to restore");
+}
+
+/* ---------- settings tabs + sakeenah touches ---------- */
+
+function syncSettingsTabs(name) {
+  state.settingsTab = name;
+  el.settingsTabs.forEach(button => {
+    const active = button.dataset.settingsTab === name;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+  });
+  Object.entries(el.settingsPanels).forEach(([key, panel]) => { panel.hidden = key !== name; });
+  if (name === "breaks") renderIdeaList();
+  if (name === "prayer") syncPrayerInputs();
+  persist();
+}
+
+function showBismillah() {
+  if (!el.bismillah || !state.sakeenah) return;
+  clearTimeout(bismillahTimer);
+  el.bismillah.classList.remove("show");
+  void el.bismillah.offsetWidth;
+  requestAnimationFrame(() => el.bismillah.classList.add("show"));
+  bismillahTimer = setTimeout(() => el.bismillah.classList.remove("show"), 2200);
+}
+
+function adhkarFor(sessions) {
+  if (!state.sakeenah || !ADHKAR.length) return "";
+  return ADHKAR[Math.max(0, sessions) % ADHKAR.length].ar;
+}
+
 /* ---------- timer ---------- */
 
 function formatTime(seconds) {
@@ -2845,15 +4011,6 @@ let lastFavicon = "";
 let lastStatsText = "";
 let lastMediaKey = "";
 let lastPlaybackState = "";
-
-const BREAK_PROMPTS = [
-  "stretch your shoulders",
-  "drink a glass of water",
-  "look out the window",
-  "rest your eyes for a moment",
-  "take a little walk",
-  "unclench your jaw",
-];
 
 function announce(message) {
   if (!el.srStatus) return;
@@ -2982,12 +4139,15 @@ function render() {
   const filled = inCycle || (state.completed ? state.beforeLong : 0);
   [...el.pips.children].forEach((pip, i) => pip.classList.toggle("done", i < filled));
   el.pips.setAttribute("aria-label", filled + " of " + state.beforeLong + " focus sessions done");
+  el.pips.classList.toggle("long-next", state.beforeLong > 1 && inCycle === state.beforeLong - 1);
   const statsText = state.stats.sessions + "/" + state.dailyGoal + " today · " + Math.round(state.stats.focusSeconds / 60) + " min focus";
   if (el.todayStats && statsText !== lastStatsText) {
     el.todayStats.textContent = statsText;
     lastStatsText = statsText;
   }
   renderEstimate();
+  renderPrayer();
+  renderBreakIdea();
   syncMediaSession();
 }
 
@@ -3000,6 +4160,7 @@ function tick() {
 function start() {
   if (state.running) return;
   unlockAudio();
+  if (!state.sessionStartedAt) state.sessionStartedAt = Date.now();
   state.endAt = Date.now() + state.remaining * 1000;
   state.running = true;
   state.ticker = setInterval(tick, 250);
@@ -3007,6 +4168,7 @@ function start() {
   syncAmbience();
   updateWakeLock();
   announce(state.mode + " timer started");
+  if (state.mode === "focus") showBismillah();
   persist();
   render();
 }
@@ -3035,6 +4197,7 @@ function toggle() { state.running ? pause() : start(); }
 function setMode(mode, clearTarget = false) {
   if (mode === state.mode && !clearTarget) return;
   stop();
+  state.sessionStartedAt = 0;
   if (state.mode === "long" && mode !== "long") state.completed = 0;
   if (state.mode !== mode && state.remaining > 1) state.savedRemaining[state.mode] = state.remaining;
   if (clearTarget) delete state.savedRemaining[mode];
@@ -3047,6 +4210,7 @@ function setMode(mode, clearTarget = false) {
 
 function resetTimer() {
   stop();
+  state.sessionStartedAt = 0;
   delete state.savedRemaining[state.mode];
   state.remaining = state.durations[state.mode];
   announce(state.mode + " timer reset");
@@ -3073,7 +4237,7 @@ function pulseTimer() {
 }
 
 function notifyComplete(wasFocus, message) {
-  if (!state.notify || (!document.hidden && document.hasFocus())) return;
+  if (!state.notify || document.hasFocus()) return;
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   try {
     new Notification(wasFocus ? "Focus session complete ☕" : "Break over 🌱", { body: message });
@@ -3092,29 +4256,36 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
     if (countSession) {
       const at = creditAt || Date.now();
       const key = creditAt ? dateKeyFrom(new Date(creditAt)) : state.stats.date;
+      // never credit more than actually elapsed (a resumed partial is not a full pomodoro of minutes)
+      const elapsed = state.sessionStartedAt && !creditAt
+        ? Math.max(1, Math.round((at - state.sessionStartedAt) / 1000))
+        : state.durations.focus;
+      const creditSeconds = Math.min(state.durations.focus, elapsed);
       state.completed += 1;
       const isToday = key === state.stats.date;
       if (isToday) {
         state.stats.sessions += 1;
-        state.stats.focusSeconds += state.durations.focus;
-        goalHit = state.stats.sessions === state.dailyGoal;
+        state.stats.focusSeconds += creditSeconds;
+        goalHit = state.stats.sessions >= state.dailyGoal && state.stats.sessions - 1 < state.dailyGoal;
       }
       const day = state.history[key] || { sessions: 0, focusSeconds: 0 };
       day.sessions += 1;
-      day.focusSeconds += state.durations.focus;
+      day.focusSeconds += creditSeconds;
       state.history[key] = day;
       const task = el.task.value.trim().slice(0, 60);
-      state.sessionLog.unshift({
-        at,
-        minutes: Math.round(state.durations.focus / 60),
-        task,
-      });
-      state.sessionLog = state.sessionLog.slice(0, 400);
       if (isToday && task) {
         state.taskDone += 1;
         goalReached = state.taskGoal > 0 && !state.taskCelebrated && state.taskDone >= state.taskGoal;
         if (goalReached) state.taskCelebrated = true;
       }
+      state.sessionLog.unshift({
+        at,
+        minutes: Math.max(1, Math.round(creditSeconds / 60)),
+        task,
+        goal: state.taskGoal,
+        done: state.taskDone,
+      });
+      state.sessionLog = state.sessionLog.slice(0, 400);
       const keys = Object.keys(state.history).sort();
       if (keys.length > 365) keys.slice(0, keys.length - 365).forEach(k => delete state.history[k]);
       next = state.completed % state.beforeLong === 0 ? "long" : "short";
@@ -3134,18 +4305,26 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   }
   setMode(next, true);
   delete state.savedRemaining[finishedMode];
+  state.breakIdea = next === "focus" ? "" : pickBreakIdea(next === "long" ? "long" : "short");
+  renderBreakIdea();
   persist();
-  if (state.auto && !skipped && !quiet && !creditAt) start();
+  const holdPrayer = state.auto && !skipped && !quiet && !creditAt && next === "focus" ? prayerSoon(12) : null;
+  if (state.auto && !skipped && !quiet && !creditAt && !holdPrayer) start();
   const task = el.task.value.trim();
-  const prompt = BREAK_PROMPTS[state.stats.sessions % BREAK_PROMPTS.length];
+  const adhkar = wasFocus ? adhkarFor(state.stats.sessions) : "";
   const message = skipped ? "session skipped"
     : goalReached ? "task goal reached ✨"
       : goalHit ? "daily goal reached ✨"
-        : (wasFocus ? (task ? "nice work on " + task + " ☕" : "nice work — take a breath ☕")
-          : (wasLong ? "fresh round, go gentle 🌱" : "break over · " + prompt));
-  showToast(quiet ? "welcome back · " + message : message);
-  announce(message);
-  if (!skipped && !quiet) notifyComplete(wasFocus, message);
+        : (wasFocus
+          ? (task ? "nice work on " + task + " ☕" : "nice work ☕") + (adhkar ? " · " + adhkar : "")
+          : (wasLong ? "fresh round, go gentle 🌱" : "break over · ready when you are"));
+  const quietMessage = "welcome back · " + (creditAt && countSession
+    ? "1 session credited · " + new Date(creditAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    : message);
+  const finalMessage = holdPrayer ? message + " · " + holdPrayer.name + " soon 🕌" : message;
+  showToast(quiet ? quietMessage : finalMessage);
+  announce(quiet ? quietMessage : finalMessage);
+  if (!skipped && !quiet) notifyComplete(wasFocus, finalMessage);
 }
 
 function skip() { finish(false, true); }
@@ -3470,8 +4649,9 @@ function renderHistory() {
         item.title = "Restore “" + entry.task + "” to the task box";
         item.addEventListener("click", () => {
           el.task.value = entry.task;
-          state.taskDone = 0;
-          state.taskCelebrated = false;
+          state.taskGoal = entry.goal || 0;
+          state.taskDone = entry.done || 0;
+          state.taskCelebrated = state.taskGoal > 0 && state.taskDone >= state.taskGoal;
           lastTitle = "";
           persist();
           render();
@@ -3573,7 +4753,7 @@ function buttonLabel(key) {
 
 let focusReturn = null;
 function allSheets() {
-  return [el.backdrop, el.scenesBackdrop, el.historyBackdrop, el.moreBackdrop, el.helpBackdrop].filter(Boolean);
+  return [el.backdrop, el.scenesBackdrop, el.historyBackdrop, el.moreBackdrop, el.helpBackdrop, el.prayerBackdrop].filter(Boolean);
 }
 function openSheets() {
   return allSheets().filter(b => !b.hidden);
@@ -3640,7 +4820,7 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.3 · the mindful rhythm" : "keyboard friends";
+  el.helpSubtitle.textContent = isNew ? "v1.4 · sakeenah" : "keyboard friends";
   if (isNew && state.seenVersion !== CURRENT_VERSION) {
     state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
@@ -3680,6 +4860,9 @@ function openSettings() {
   syncAmbienceButtons();
   syncRingButtons();
   syncPresets();
+  el.sakeenah.setAttribute("aria-checked", String(state.sakeenah));
+  syncPrayerInputs();
+  syncSettingsTabs(state.settingsTab);
   openDialog(el.backdrop, el.settingsBtn);
 }
 
@@ -3705,12 +4888,14 @@ function applyNumericSettings() {
   el.longMin.value = clamp(el.longMin.value, 15, 1, 90);
   el.cycleCount.value = clamp(el.cycleCount.value, 4, 1, 12);
   el.dailyGoal.value = clamp(el.dailyGoal.value, 8, 1, 24);
+  const previous = state.durations[state.mode];
+  const progress = previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0;
   state.durations.focus = el.focusMin.value * 60;
   state.durations.short = el.shortMin.value * 60;
   state.durations.long = el.longMin.value * 60;
   state.beforeLong = el.cycleCount.value;
   state.dailyGoal = el.dailyGoal.value;
-  updateDurations();
+  updateDurations(progress);
   syncPresets();
   persist();
 }
@@ -3738,13 +4923,13 @@ function setFocusMode(active, moveFocus = false) {
 
 buildScenes();
 applyScene(state.scene, false);
-syncSceneClock();
 setFocusMode(state.focusMode);
 syncChangelogBadge();
 syncRingButtons();
 syncSoundButtons();
 syncAmbienceButtons();
 syncPresets();
+buildPrayerOptions();
 el.task.value = saved.task || "";
 if (clean.timer.running) {
   state.remaining = Math.max(0, (clean.timer.endAt - Date.now()) / 1000);
@@ -3756,6 +4941,17 @@ if (clean.timer.running) {
 buildPips();
 render();
 ready = true;
+syncSceneClock();
+el.ambienceVolume.value = state.ambienceVolume;
+syncPrayerInputs();
+renderPrayer();
+setInterval(prayerHeartbeat, 15000);
+maybeAutoDetect();
+const bootLocation = prayerLocation();
+if (navigator.onLine && state.prayer.source !== "offline" && bootLocation &&
+    (!state.prayer.cache || state.prayer.cache.date !== todayKey() || state.prayer.cache.key !== prayerCacheKey(bootLocation))) {
+  fetchPrayerTimes();
+}
 if (clean.timer.running && !state.pendingFinish && Date.now() < clean.timer.endAt) {
   state.endAt = clean.timer.endAt;
   state.running = true;
@@ -3947,6 +5143,117 @@ el.ringButtons.forEach(button => button.addEventListener("click", () => {
 }));
 el.presets.forEach(button => button.addEventListener("click", () => applyPreset(button.dataset.preset)));
 
+el.sakeenah.addEventListener("click", () => {
+  state.sakeenah = !state.sakeenah;
+  el.sakeenah.setAttribute("aria-checked", String(state.sakeenah));
+  renderPrayer();
+  persist();
+});
+el.settingsTabs.forEach(button => button.addEventListener("click", () => syncSettingsTabs(button.dataset.settingsTab)));
+document.querySelector(".settings-tabs").addEventListener("keydown", event => {
+  const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+  if (!step) return;
+  event.preventDefault();
+  const i = el.settingsTabs.findIndex(button => button.classList.contains("active"));
+  const next = el.settingsTabs[(i + step + el.settingsTabs.length) % el.settingsTabs.length];
+  syncSettingsTabs(next.dataset.settingsTab);
+  next.focus();
+});
+el.ideaAdd.addEventListener("click", () => { addBreakIdea(el.ideaInput.value); el.ideaInput.value = ""; });
+el.ideaInput.addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  addBreakIdea(el.ideaInput.value);
+  el.ideaInput.value = "";
+});
+el.ideaReset.addEventListener("click", restoreDefaultIdeas);
+el.breakIdeaNext.addEventListener("click", () => newBreakIdea());
+el.prayerChip.addEventListener("click", openPrayer);
+el.closePrayer.addEventListener("click", closePrayer);
+el.prayerBackdrop.addEventListener("click", event => { if (event.target === el.prayerBackdrop) closePrayer(); });
+el.prayerRefresh.addEventListener("click", () => {
+  if (!prayerLocation()) detectLocation(true);
+  else fetchPrayerTimes(true);
+});
+el.prayerSourceButtons.forEach(button => button.addEventListener("click", () => {
+  state.prayer.source = button.dataset.prayerSource;
+  syncPrayerInputs();
+  persist();
+  if (state.prayer.source !== "offline") fetchPrayerTimes();
+  renderPrayer();
+}));
+el.prayerMadhabButtons.forEach(button => button.addEventListener("click", () => {
+  state.prayer.madhab = button.dataset.prayerMadhab;
+  state.prayer.cache = null;
+  syncPrayerInputs();
+  persist();
+  if (navigator.onLine && state.prayer.source !== "offline") fetchPrayerTimes();
+  renderPrayer();
+}));
+el.tuneInputs.forEach(input => input.addEventListener("change", () => {
+  const value = Math.max(-30, Math.min(30, Math.round(Number(input.value) || 0)));
+  input.value = value;
+  state.prayer.tune[input.dataset.tune] = value;
+  persist();
+  renderPrayer();
+}));
+el.prayerCity.addEventListener("change", () => {
+  const city = PRAYER_CITIES.find(entry => entry.id === el.prayerCity.value);
+  const beforeMethod = state.prayer.method;
+  state.prayer.city = city ? city.id : "";
+  if (city) {
+    state.prayer.lat = city.lat;
+    state.prayer.lon = city.lon;
+    state.prayer.tzOffset = tzOffsetMinutes(city.tz);
+    if (!state.prayer.methodTouched && CITY_METHOD[city.id]) state.prayer.method = CITY_METHOD[city.id];
+  }
+  state.prayer.cache = null;
+  syncPrayerInputs();
+  persist();
+  if (state.prayer.method !== beforeMethod) showToast("method · " + PRAYER_METHODS[state.prayer.method].name);
+  if (navigator.onLine && state.prayer.source !== "offline") fetchPrayerTimes();
+  renderPrayer();
+});
+const commitCoordinates = () => {
+  const lat = Number(el.prayerLat.value);
+  const lon = Number(el.prayerLon.value);
+  state.prayer.city = "";
+  state.prayer.tzOffset = null;
+  state.prayer.lat = el.prayerLat.value !== "" && Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : null;
+  state.prayer.lon = el.prayerLon.value !== "" && Number.isFinite(lon) && Math.abs(lon) <= 180 ? lon : null;
+  state.prayer.cache = null;
+  persist();
+  renderPrayer();
+  if (state.prayer.lat != null && state.prayer.lon != null && navigator.onLine && state.prayer.source !== "offline") fetchPrayerTimes();
+};
+el.prayerLat.addEventListener("change", commitCoordinates);
+el.prayerLon.addEventListener("change", commitCoordinates);
+el.prayerMethod.addEventListener("change", () => {
+  state.prayer.method = el.prayerMethod.value;
+  state.prayer.methodTouched = true;
+  state.prayer.cache = null;
+  persist();
+  if (navigator.onLine && state.prayer.source !== "offline") fetchPrayerTimes();
+  renderPrayer();
+});
+el.prayerDetect.addEventListener("click", () => detectLocation(true));
+el.prayerAware.addEventListener("click", () => {
+  state.prayer.aware = !state.prayer.aware;
+  el.prayerAware.setAttribute("aria-checked", String(state.prayer.aware));
+  persist();
+});
+el.prayerPause.addEventListener("click", () => {
+  state.prayer.pauseOnPrayer = !state.prayer.pauseOnPrayer;
+  el.prayerPause.setAttribute("aria-checked", String(state.prayer.pauseOnPrayer));
+  persist();
+});
+el.sceneFilters.forEach(button => button.addEventListener("click", () => filterScenes(button.dataset.sceneFilter)));
+window.addEventListener("online", () => {
+  if (state.prayer.source !== "offline") fetchPrayerTimes();
+  renderPrayer();
+});
+window.addEventListener("offline", renderPrayer);
+
 function unlockOnce() {
   unlockAudio();
   if (state.ambience) syncAmbience();
@@ -4014,8 +5321,8 @@ document.addEventListener("keydown", event => {
   }
   const open = openSheets()[0];
   if (event.key === "Tab" && open) {
-    const items = [...open.querySelectorAll("button:not([disabled]), input:not([disabled])")]
-      .filter(node => node.getClientRects().length);
+    const items = [...open.querySelectorAll("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href]")]
+      .filter(node => node.tabIndex >= 0 && !node.closest("[hidden]") && node.getClientRects().length);
     if (items.length) {
       const first = items[0], last = items[items.length - 1];
       if (event.shiftKey && (document.activeElement === first || !open.contains(document.activeElement))) {
@@ -4069,17 +5376,27 @@ document.addEventListener("keydown", event => {
   if (key === "c") openScenes();
   if (key === "s") openSettings();
   if (key === "h") openHistory();
+  if (key === "p") openPrayer();
+  if (key === "b") {
+    if (state.mode === "focus") showToast("break ideas live on breaks ☕");
+    else newBreakIdea();
+    return;
+  }
 });
 
 let preMute = null;
 let tabNoticeShown = false;
 window.addEventListener("storage", event => {
-  if (event.key !== STORE_KEY || !event.newValue) return;
+  if (event.key !== STORE_KEY) return;
+  if (event.newValue === null) { location.reload(); return; }
   let incoming;
   try { incoming = JSON.parse(event.newValue); } catch { return; }
   if (!incoming || typeof incoming !== "object") return;
   if (incoming._tab && incoming._tab === TAB_ID) return;
   if (state.running && incoming.timer && incoming.timer.running && incoming.timer.endAt !== state.endAt) {
+    const newer = incoming.timer.endAt > state.endAt ||
+      (incoming.timer.endAt === state.endAt && String(incoming._tab || "") > TAB_ID);
+    if (!newer) return;
     state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
     state.running = false;
     clearInterval(state.ticker);
