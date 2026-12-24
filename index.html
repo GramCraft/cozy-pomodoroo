@@ -1606,7 +1606,7 @@ body.has-new .more-grid [data-action="help"]::after {
   flex: 1; min-width: 0; font-size: .82rem; font-weight: 600;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.session-log .log-mins { flex: 0 0 auto; font-size: .7rem; font-weight: 700; color: var(--muted); }
+.session-log .log-mins { flex: 0 0 auto; font-size: .7rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ============================================================
    v1.4 — sakeenah: prayer times, break ideas, tabbed settings
@@ -1802,13 +1802,6 @@ body.has-new .more-grid [data-action="help"]::after {
 /* --- the timer itself is the play button --- */
 .timer { cursor: pointer; }
 .timer:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
-body.focus-mode .timer::after {
-  content: "tap to start";
-  position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%);
-  font-size: .64rem; font-weight: 700; letter-spacing: .08em;
-  color: var(--muted); opacity: .65; white-space: nowrap;
-}
-body.focus-mode.is-running .timer::after { content: "tap to pause"; }
 
 /* --- +5 minutes --- */
 .extend-btn { width: auto; min-width: 44px; padding: 0 11px; font-size: .74rem; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -1882,6 +1875,35 @@ body.focus-mode.is-running .timer::after { content: "tap to pause"; }
 .heat-cell.today { outline: 1.5px solid var(--accent); outline-offset: 1px; }
 .heatmap-legend { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 8px; font-size: .62rem; font-weight: 700; color: var(--muted); }
 .heatmap-legend .heat-cell { width: 9px; height: 9px; }
+
+/* ============================================================
+   v1.5.1 — every minute counts: honest time & pause hints
+   ============================================================ */
+
+/* --- what's new: clear split between highlights and small improvements --- */
+.whatsnew-grid:not(.compact) .whatsnew-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.whatsnew-grid.compact .whatsnew-item { padding: 9px 11px; font-size: .76rem; }
+.whatsnew-grid.compact .whatsnew-icon {
+  width: 26px; height: 26px; font-size: .82rem;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+#panel-whatsnew .group-label { margin-bottom: 6px; }
+#panel-whatsnew .whatsnew-grid { margin-top: 10px; }
+
+/* --- pause-aware hint under the focus timer --- */
+.timer-hint { display: none; }
+body.focus-mode .timer-hint {
+  display: block;
+  position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%);
+  font-size: .64rem; font-weight: 700; letter-spacing: .08em;
+  color: var(--muted); opacity: .65; white-space: nowrap; pointer-events: none;
+}
+
+/* --- undivided mark in today's session log --- */
+.session-log .log-mark {
+  flex: 0 0 auto; font-size: .7rem; font-weight: 800;
+  color: var(--accent-text, var(--accent));
+}
 
 @media (forced-colors: active) {
   .ring-track { stroke: CanvasText; }
@@ -1974,6 +1996,7 @@ body.is-hidden .particle {
         </div>
         <div class="bismillah" id="bismillah" aria-hidden="true">بِسْمِ اللَّهِ</div>
         <div class="pips" id="pips" role="img" aria-label="Completed focus sessions"></div>
+        <span class="timer-hint" id="timer-hint" aria-hidden="true"></span>
       </div>
 
       <div class="stage stage-bottom">
@@ -2090,6 +2113,10 @@ body.is-hidden .particle {
         <div class="row">
           <span class="label">auto-start<span class="sub">roll straight into the next session</span></span>
           <button id="auto-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Auto-start next session"></button>
+        </div>
+        <div class="row">
+          <span class="label">step away, clock waits<span class="sub">pause focus when you leave this tab</span></span>
+          <button id="away-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Pause focus when you leave this tab"></button>
         </div>
         <div class="row">
           <span class="label">scene shuffle<span class="sub">a fresh mood every session</span></span>
@@ -2406,18 +2433,21 @@ body.is-hidden .particle {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div class="hero-copy"><strong>little worlds</strong><span>new scenes · caught ideas · softer edges</span></div>
-          <span class="version-pill">v1.5</span>
+          <div class="hero-copy"><strong>every minute counts</strong><span>honest time · the clock waits for you</span></div>
+          <span class="version-pill">v1.5.1</span>
         </div>
+        <span class="group-label">the big ones</span>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌍</span><div>18 new scenes<em>six families, thirty-nine little worlds</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>scene families<em>home, nature, water, night, city, quiet</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">💡</span><div>idea catcher<em>catch it now, read it on the break</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏱️</span><div>tap the timer<em>start &amp; pause without hunting for buttons</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">➕</span><div>five more minutes<em>stretch or trim any session</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🔊</span><div>chime volume<em>your ending sound, your level</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📊</span><div>five-week heatmap<em>your rhythm at a glance</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🧹</span><div>little fixes<em>task count, break fallback, prayer accuracy, tabs</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏳</span><div>real focus minutes<em>pauses &amp; away time no longer pad your stats, and extra minutes count</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌿</span><div>step away, clock waits<em>optional pause when you leave this tab · the clock waits for you</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✦</span><div>undivided moments<em>a quiet nod to focus without interruption · no streaks, no pressure</em></div></div>
+        </div>
+        <span class="group-label">little improvements</span>
+        <div class="whatsnew-grid compact">
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🗂️</span><div>one clock everywhere<em>tabs &amp; reloads stay in sync</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">➕</span><div>plus five that sticks<em>stretch a session · extensions saved</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕌</span><div>prayer times that travel<em>right date for any city</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🧹</span><div>little fixes<em>cycle pips, chime previews, pause hints, accessibility</em></div></div>
         </div>
       </div>
     </div>
@@ -3440,7 +3470,7 @@ const PRESETS = {
 };
 
 const STORE_KEY = "cozy-pomodoro-v1";
-const CURRENT_VERSION = "1.5";
+const CURRENT_VERSION = "1.5.1";
 const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
 const PRAYER_METHODS = {
@@ -3701,6 +3731,8 @@ const el = {
   breakIdeaText: document.getElementById("break-idea-text"),
   breakIdeaNext: document.getElementById("break-idea-next"),
   bismillah: document.getElementById("bismillah"),
+  timerHint: document.getElementById("timer-hint"),
+  away: document.getElementById("away-toggle"),
 };
 
 function clamp(value, fallback, min, max) {
@@ -3747,10 +3779,13 @@ function syncSceneClock(force = false) {
   applyScene(candidates[Math.floor(Math.random() * candidates.length)] || pool[0]);
 }
 
+function recentSceneIds() {
+  return state.recentScenes.length ? state.recentScenes.slice() : SCENES.slice(0, 4).map(scene => scene.id);
+}
 function randomScene(current, filter) {
   let pool;
   if (filter && filter !== "all" && filter !== "recent") pool = SCENES.filter(scene => scene.category === filter).map(scene => scene.id);
-  else if (filter === "recent") pool = state.recentScenes.slice();
+  else if (filter === "recent") pool = recentSceneIds();
   else pool = appBooted && state.sceneClock ? clockPool() : SCENES.map(scene => scene.id);
   const ids = pool.filter(id => id !== current);
   return ids.length ? ids[Math.floor(Math.random() * ids.length)] : (current || "cairo-dusk");
@@ -3783,17 +3818,23 @@ function normalize(raw, defaultScene = "cairo-dusk") {
       focusSeconds: Math.max(today.focusSeconds, stats.focusSeconds),
     };
   }
+  const caps = { focus: 90 * 60, short: 60 * 60, long: 90 * 60 };
   const sessionLog = Array.isArray(s.sessionLog)
     ? s.sessionLog
         .filter(entry => entry && typeof entry === "object" && Number.isFinite(Number(entry.at)) && Number(entry.at) > 0)
         .slice(0, 400)
-        .map(entry => ({
-          at: Math.round(Number(entry.at)),
-          minutes: Math.max(1, Math.min(180, Math.round(Number(entry.minutes) || 25))),
-          task: typeof entry.task === "string" ? entry.task.slice(0, 60) : "",
-          goal: clamp(entry.goal, 0, 0, 8),
-          done: Math.max(0, Math.round(Number(entry.done) || 0)),
-        }))
+        .map(entry => {
+          const minutes = Math.max(1, Math.min(180, Math.round(Number(entry.minutes) || 25)));
+          return {
+            at: Math.round(Number(entry.at)),
+            minutes,
+            active: Math.max(1, Math.min(4 * 3600, Math.round(Number(entry.active) || minutes * 60))),
+            unbroken: Math.max(0, Math.min(4 * 3600, Math.round(Number(entry.unbroken) || 0))),
+            task: typeof entry.task === "string" ? entry.task.slice(0, 60) : "",
+            goal: clamp(entry.goal, 0, 0, 8),
+            done: Math.max(0, Math.round(Number(entry.done) || 0)),
+          };
+        })
     : [];
   const recentScenes = Array.isArray(s.recentScenes)
     ? [...new Set(s.recentScenes.filter(id => SCENES.some(scene => scene.id === id)))].slice(0, 4)
@@ -3806,19 +3847,25 @@ function normalize(raw, defaultScene = "cairo-dusk") {
   const savedRemaining = {};
   ["focus", "short", "long"].forEach(mode => {
     const value = Number(s.savedRemaining?.[mode]);
-    if (Number.isFinite(value) && value > 0) savedRemaining[mode] = Math.min(durations[mode], Math.round(value));
+    if (Number.isFinite(value) && value > 0) savedRemaining[mode] = Math.min(caps[mode], Math.round(value));
   });
   const timerRaw = (s.timer && typeof s.timer === "object") ? s.timer : {};
   const timerMode = ["focus", "short", "long"].includes(timerRaw.mode) ? timerRaw.mode : "focus";
   const endAt = Number(timerRaw.endAt);
   const timerRemaining = Number(timerRaw.remaining);
+  const activeRaw = Number(timerRaw.activeSeconds);
+  const unbrokenRaw = Number(timerRaw.unbrokenSeconds);
   const timer = {
     mode: timerMode,
     running: timerRaw.running === true && Number.isFinite(endAt) && endAt > 0,
     endAt: timerRaw.running === true && Number.isFinite(endAt) && endAt > 0 ? endAt : 0,
     remaining: Number.isFinite(timerRemaining)
-      ? Math.max(0, Math.min(durations[timerMode], timerRemaining))
+      ? Math.max(0, Math.min(caps[timerMode], timerRemaining))
       : durations[timerMode],
+    activeSeconds: Number.isFinite(activeRaw) && activeRaw > 0 ? Math.min(4 * 3600, Math.round(activeRaw)) : 0,
+    unbrokenSeconds: Number.isFinite(unbrokenRaw) && unbrokenRaw > 0 ? Math.min(4 * 3600, Math.round(unbrokenRaw)) : 0,
+    // v1.5.1 saves always include activeSeconds; legacy ones don't and keep the old fallback
+    activeTracked: timerRaw.activeSeconds != null,
   };
   const prayerRaw = (s.prayer && typeof s.prayer === "object") ? s.prayer : {};
   const latRaw = prayerRaw.lat == null ? NaN : Number(prayerRaw.lat);
@@ -3855,8 +3902,10 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     aware: prayerRaw.aware === true,
     pauseOnPrayer: prayerRaw.pauseOnPrayer === true,
     geoAsked: prayerRaw.geoAsked === true,
-    cache: cacheTimings && cacheRaw.date === key
-      ? { date: key, key: String(cacheRaw.key || ""), at: Math.max(0, Math.round(Number(cacheRaw.at) || 0)), timings: cacheTimings }
+    cache: cacheTimings && typeof cacheRaw.date === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(cacheRaw.date) &&
+      Math.abs((new Date(cacheRaw.date + "T12:00:00") - new Date(key + "T12:00:00")) / 86400000) <= 1
+      ? { date: cacheRaw.date, key: String(cacheRaw.key || ""), at: Math.max(0, Math.round(Number(cacheRaw.at) || 0)), timings: cacheTimings }
       : null,
   };
   const ideasRaw = Array.isArray(s.breakIdeas) ? s.breakIdeas : null;
@@ -3906,6 +3955,7 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     ambienceMatch: s.ambienceMatch === true,
     wakeLock: s.wakeLock !== false,
     auto: s.auto === true,
+    awayPause: s.awayPause === true,
     notify: s.notify === true,
     sceneAuto: s.sceneAuto === true,
     sceneClock: s.sceneClock === true,
@@ -3933,6 +3983,11 @@ const state = {
   },
   mode: clean.timer.mode,
   remaining: clean.timer.remaining,
+  activeSeconds: clean.timer.activeSeconds,
+  unbrokenSeconds: clean.timer.unbrokenSeconds,
+  activeTracked: clean.timer.activeTracked,
+  lastActiveAt: 0,
+  awaySince: 0,
   running: false,
   endAt: 0,
   ticker: null,
@@ -3965,6 +4020,8 @@ function settingsPayload() {
       running: state.running,
       endAt: state.running ? state.endAt : 0,
       remaining: state.running ? Math.max(0, (state.endAt - Date.now()) / 1000) : state.remaining,
+      activeSeconds: Math.round(state.activeSeconds),
+      unbrokenSeconds: Math.round(state.unbrokenSeconds),
     },
     sound: state.sound,
     soundStyle: state.soundStyle,
@@ -3976,6 +4033,7 @@ function settingsPayload() {
     ambienceMatch: state.ambienceMatch,
     wakeLock: state.wakeLock,
     auto: state.auto,
+    awayPause: state.awayPause,
     notify: state.notify,
     sceneAuto: state.sceneAuto,
     sceneClock: state.sceneClock,
@@ -4019,11 +4077,12 @@ function adoptSharedSettings(fresh) {
   const oldFull = state.durations[state.mode];
   ["scene", "durations", "beforeLong", "dailyGoal", "taskGoal", "sound", "soundStyle", "chimeVolume",
     "ambience", "ambienceKind", "ambienceVolume", "ambienceFollow", "ambienceMatch", "wakeLock",
-    "auto", "notify", "sceneAuto", "sceneClock", "ringShape", "sakeenah", "prayer",
+    "auto", "awayPause", "notify", "sceneAuto", "sceneClock", "ringShape", "sakeenah", "prayer",
     "breakIdeas", "ideas", "sceneFilter"].forEach(key => { state[key] = fresh[key]; });
   if (!state.running) {
+    const cap = state.mode === "short" ? 60 * 60 : 90 * 60;
     if (Math.abs(state.remaining - oldFull) < 1) state.remaining = state.durations[state.mode];
-    else state.remaining = Math.min(state.remaining, state.durations[state.mode]);
+    else state.remaining = Math.min(state.remaining, cap);
   }
   if (fresh.scene !== oldScene) {
     silent = true;
@@ -4079,8 +4138,8 @@ function importData(file) {
       const data = JSON.parse(reader.result);
       const payload = (data && data.state) ? data.state : data;
       if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("bad file");
-      const known = ["durations", "timer", "scene", "stats", "history", "savedRemaining", "settings", "version"];
-      if (!known.some(key => key in payload) && !(data && data.version === 1)) throw new Error("unrecognized file");
+      const core = ["durations", "timer", "scene", "stats", "history", "savedRemaining"];
+      if (!(data && data.state) && !core.some(key => key in payload)) throw new Error("unrecognized file");
       const cleanImport = normalize(payload);
       const task = typeof data.task === "string" ? data.task : (typeof payload.task === "string" ? payload.task : "");
       cleanImport.task = task.slice(0, 60);
@@ -4251,7 +4310,7 @@ function renderRecentScenes() {
   if (!section) return;
   const grid = section.querySelector(".scene-grid");
   grid.innerHTML = "";
-  const ids = state.recentScenes.length ? state.recentScenes : SCENES.slice(0, 4).map(scene => scene.id);
+  const ids = recentSceneIds();
   ids.forEach(id => {
     const scene = SCENES.find(entry => entry.id === id);
     if (scene) grid.appendChild(sceneOption(scene));
@@ -4452,9 +4511,28 @@ function tzOffsetMinutes(timeZone, date = new Date()) {
   }
 }
 
+function localDateForZone(timeZone, date = new Date()) {
+  if (!timeZone) return dateKeyFrom(date);
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(date);
+    const map = {};
+    parts.forEach(part => { map[part.type] = part.value; });
+    return map.year + "-" + map.month + "-" + map.day;
+  } catch {
+    return dateKeyFrom(date);
+  }
+}
+function prayerDateKey(date = new Date()) {
+  const city = PRAYER_CITIES.find(entry => entry.id === state.prayer.city);
+  return localDateForZone(city ? city.tz : null, date);
+}
+
 function offlinePrayerTimes(loc, methodKey = state.prayer.method, madhab = state.prayer.madhab, date = new Date()) {
   const method = PRAYER_METHODS[methodKey] || PRAYER_METHODS.mwl;
-  const jd = julianDay(date.getFullYear(), date.getMonth() + 1, date.getDate()) - loc.lon / (15 * 24);
+  const [y, m, d] = prayerDateKey(date).split("-").map(Number);
+  const jd = julianDay(y, m, d) - loc.lon / (15 * 24);
   const { decl, eqt } = sunPosition(jd);
   const noon = 12 + loc.offset / 60 - loc.lon / 15 - eqt;
   const hourAngle = alt => {
@@ -4506,12 +4584,12 @@ function prayerLocation(date = new Date()) {
   return loc;
 }
 
-function prayerEpoch(hhmm, offsetMin, date = new Date()) {
+function prayerEpoch(hhmm, offsetMin, key) {
   const match = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
   if (!match) return null;
-  const base = new Date(date.getFullYear(), date.getMonth(), date.getDate(), +match[1], +match[2], 0, 0);
-  // use the browser offset at the target wall time, not right now, so DST days line up
-  return base.getTime() + (-base.getTimezoneOffset() - offsetMin) * 60000;
+  const [y, m, d] = String(key || todayKey()).split("-").map(Number);
+  // wall-clock time in the location's timezone, independent of the browser's DST rules
+  return Date.UTC(y, m - 1, d, +match[1], +match[2], 0, 0) - offsetMin * 60000;
 }
 
 function prayerCacheKey(loc) {
@@ -4521,7 +4599,8 @@ function prayerCacheKey(loc) {
 function prayerData(date = new Date()) {
   const loc = prayerLocation(date);
   if (!loc) return null;
-  const cacheKey = dateKeyFrom(date) + "|" + loc.lat.toFixed(3) + "," + loc.lon.toFixed(3) + "," + loc.offset + "," + loc.label + "|" +
+  const localKey = prayerDateKey(date);
+  const cacheKey = localKey + "|" + loc.lat.toFixed(3) + "," + loc.lon.toFixed(3) + "," + loc.offset + "," + loc.label + "|" +
     state.prayer.method + "|" + state.prayer.madhab + "|" +
     PRAYER_ORDER.map(name => state.prayer.tune[name] || 0).join(",") + "|" +
     (state.prayer.cache ? state.prayer.cache.at : 0);
@@ -4529,14 +4608,14 @@ function prayerData(date = new Date()) {
   if (hit) return hit;
   const offline = offlinePrayerTimes(loc, undefined, undefined, date);
   const cache = state.prayer.cache;
-  const cached = cache && cache.date === dateKeyFrom(date) && cache.key === prayerCacheKey(loc) ? cache : null;
+  const cached = cache && cache.date === localKey && cache.key === prayerCacheKey(loc) ? cache : null;
   const base = cached ? { ...offline, ...cached.timings } : offline;
   const timings = {};
   const epoch = {};
   PRAYER_ORDER.forEach(name => {
     const tune = state.prayer.tune[name] || 0;
     timings[name] = shiftHHMM(base[name], tune);
-    const at = prayerEpoch(base[name], loc.offset, date);
+    const at = prayerEpoch(base[name], loc.offset, localKey);
     epoch[name] = at == null ? null : at + tune * 60000;
   });
   const result = {
@@ -4557,11 +4636,13 @@ function nextPrayerFor(data) {
     const at = data.epoch[key];
     if (at && at > now) return { key, name: PRAYER_LABELS[key], at, clock: formatClock(data.timings[key]) };
   }
-  const tomorrow = new Date(Date.now() + 86400000);
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(12, 0, 0, 0);
   const tomorrowData = prayerData(tomorrow);
   if (!tomorrowData) return null;
   const at = tomorrowData.epoch.fajr;
-  return at ? { key: "fajr", name: "Fajr", at, clock: formatClock(tomorrowData.timings.fajr), tomorrow: true } : null;
+  return at && at > now ? { key: "fajr", name: "Fajr", at, clock: formatClock(tomorrowData.timings.fajr), tomorrow: true } : null;
 }
 
 function formatCountdown(ms) {
@@ -4574,8 +4655,8 @@ function formatCountdown(ms) {
 }
 
 function localDateParam() {
-  const now = new Date();
-  return String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear();
+  const [y, m, d] = prayerDateKey().split("-");
+  return d + "-" + m + "-" + y;
 }
 
 async function fetchPrayerTimes(manual = false) {
@@ -4610,7 +4691,7 @@ async function fetchPrayerTimes(manual = false) {
     if (state.prayer.madhab === "hanafi") timings.asr = offlinePrayerTimes(loc).asr;
     const current = prayerLocation();
     if (!current || prayerCacheKey(current) !== key) return;
-    state.prayer.cache = { date: todayKey(), key, at: Date.now(), timings };
+    state.prayer.cache = { date: prayerDateKey(), key, at: Date.now(), timings };
     persist();
     renderPrayer();
     if (manual) showToast("prayer times synced ✨");
@@ -4646,7 +4727,7 @@ function detectLocation(manual = false) {
 }
 
 function maybePrayerNudge() {
-  if (!state.sakeenah || !state.prayer.aware) return;
+  if (document.hidden || !state.sakeenah || !state.prayer.aware) return;
   const next = nextPrayerFor(prayerData());
   if (!next) return;
   const left = next.at - Date.now();
@@ -4672,10 +4753,10 @@ function duePrayer(data, now = Date.now(), windowMs = 90000) {
   return null;
 }
 
-function maybePrayerPause() {
+function maybePrayerPause(windowMs = 90000) {
   if (!state.sakeenah || !state.prayer.aware || !state.prayer.pauseOnPrayer) return;
   if (!state.running || state.mode !== "focus") return;
-  const due = duePrayer(prayerData());
+  const due = duePrayer(prayerData(), Date.now(), windowMs);
   if (!due) return;
   const key = due.key + ":" + new Date(due.at).toDateString();
   if (key === lastPrayerPauseKey) return;
@@ -4685,16 +4766,15 @@ function maybePrayerPause() {
 }
 
 function prayerHeartbeat() {
-  if (document.hidden) return;
-  if (state.prayer.cache && state.prayer.cache.date !== todayKey()) {
+  if (state.prayer.cache && state.prayer.cache.date !== prayerDateKey()) {
     state.prayer.cache = null;
     persist();
     if (navigator.onLine && state.prayer.source !== "offline") fetchPrayerTimes();
   }
-  renderPrayer();
+  if (!document.hidden) renderPrayer();
   maybePrayerNudge();
   maybePrayerPause();
-  if (state.sceneClock) syncSceneClock();
+  if (state.sceneClock && !document.hidden) syncSceneClock();
 }
 
 function renderPrayer() {
@@ -5143,6 +5223,7 @@ let lastStatsText = "";
 let lastMediaKey = "";
 let lastPlaybackState = "";
 let lastTaskValue = "";
+let lastTimerHint = "";
 
 function announce(message) {
   if (!el.srStatus) return;
@@ -5256,12 +5337,29 @@ function render() {
   }
   el.ring.style.strokeDashoffset = ringLength() * (1 - Math.min(1, state.remaining / state.durations[state.mode]));
 
-  const verb = state.running ? "pause" : (state.remaining < state.durations[state.mode] ? "resume" : "start");
+  const verb = state.running ? "pause"
+    : (state.remaining < state.durations[state.mode] || state.activeSeconds > 1 ? "resume" : "start");
   const what = state.mode === "focus" ? "focus" : "break";
   const buttonKey = verb + what;
   if (buttonKey !== lastButton) {
     el.start.innerHTML = verb + " " + what + ' <span aria-hidden="true">' + (state.running ? "❚❚" : "→") + "</span>";
+    if (el.timer) {
+      el.timer.setAttribute("aria-label", state.running ? "Pause timer" : (verb === "resume" ? "Resume timer" : "Start timer"));
+      el.timer.setAttribute("aria-pressed", String(state.running));
+    }
     lastButton = buttonKey;
+  }
+
+  if (el.timerHint) {
+    const banked = Math.round(state.activeSeconds);
+    const hint = state.running ? "tap to pause"
+      : (banked >= 5 && state.mode === "focus"
+        ? "paused · " + (banked >= 60 ? Math.round(banked / 60) + "m" : banked + "s") + " focused · tap to resume"
+        : "tap to start");
+    if (hint !== lastTimerHint) {
+      el.timerHint.textContent = hint;
+      lastTimerHint = hint;
+    }
   }
 
   el.modes.forEach(button => {
@@ -5286,7 +5384,20 @@ function render() {
   syncMediaSession();
 }
 
+function flushActive(now = Date.now(), forceHidden = false) {
+  if (!state.running || state.mode !== "focus") { state.lastActiveAt = 0; return; }
+  if (document.hidden && !forceHidden) { state.lastActiveAt = 0; return; }
+  const last = state.lastActiveAt || now;
+  state.lastActiveAt = document.hidden ? 0 : now;
+  const dt = Math.max(0, (now - last) / 1000);
+  if (dt > 0) {
+    state.activeSeconds = Math.min(state.activeSeconds + dt, 4 * 3600);
+    state.unbrokenSeconds = Math.min(state.unbrokenSeconds + dt, 4 * 3600);
+  }
+}
+
 function tick() {
+  flushActive();
   state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
   if (state.remaining <= 0) finish();
   else render();
@@ -5295,15 +5406,18 @@ function tick() {
 function start() {
   if (state.running) return;
   unlockAudio();
-  if (!state.sessionStartedAt) state.sessionStartedAt = Date.now();
+  const fresh = !state.sessionStartedAt;
+  if (fresh) state.sessionStartedAt = Date.now();
   state.endAt = Date.now() + state.remaining * 1000;
   state.running = true;
+  state.activeTracked = true;
+  state.lastActiveAt = Date.now();
   state.ticker = setInterval(tick, 250);
   el.body.classList.add("is-running");
   syncAmbience();
   updateWakeLock();
   announce(state.mode + " timer started");
-  if (state.mode === "focus") showBismillah();
+  if (state.mode === "focus" && fresh) showBismillah();
   persist();
   render();
 }
@@ -5312,12 +5426,15 @@ function pause() {
   if (!state.running) return;
   state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
   stop();
+  state.unbrokenSeconds = 0;
   render();
 }
 
 function stop() {
+  flushActive();
   if (state.running) state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
   state.running = false;
+  state.lastActiveAt = 0;
   clearInterval(state.ticker);
   state.ticker = null;
   el.body.classList.remove("is-running");
@@ -5333,7 +5450,11 @@ function setMode(mode, clearTarget = false) {
   if (mode === state.mode && !clearTarget) return;
   stop();
   state.sessionStartedAt = 0;
-  if (state.mode === "long" && mode !== "long") state.completed = 0;
+  if (state.mode !== mode) {
+    state.activeSeconds = 0;
+    state.unbrokenSeconds = 0;
+    state.activeTracked = false;
+  }
   if (state.mode !== mode && state.remaining > 1) state.savedRemaining[state.mode] = state.remaining;
   if (clearTarget) delete state.savedRemaining[mode];
   state.mode = mode;
@@ -5346,6 +5467,8 @@ function setMode(mode, clearTarget = false) {
 function resetTimer() {
   stop();
   state.sessionStartedAt = 0;
+  state.activeSeconds = 0;
+  state.unbrokenSeconds = 0;
   delete state.savedRemaining[state.mode];
   state.remaining = state.durations[state.mode];
   announce(state.mode + " timer reset");
@@ -5356,9 +5479,16 @@ function resetTimer() {
 function extendSession(minutes) {
   const delta = Math.round(minutes * 60);
   if (!delta) return;
-  const next = Math.max(60, state.remaining + delta);
-  if (next === state.remaining) return;
+  const cap = state.mode === "short" ? 60 * 60 : 90 * 60;
+  const floor = delta > 0 ? state.remaining : 1;
+  const next = Math.min(cap, Math.max(floor, state.remaining + delta));
+  if (Math.abs(next - state.remaining) < 1) {
+    showToast(delta > 0 ? "already at the time limit" : "can't trim any further");
+    return;
+  }
+  flushActive();
   state.remaining = next;
+  state.savedRemaining[state.mode] = state.remaining;
   if (state.running) state.endAt = Date.now() + state.remaining * 1000;
   persist();
   render();
@@ -5409,16 +5539,21 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   const finishedMode = state.mode;
   const wasFocus = state.mode === "focus";
   const wasLong = state.mode === "long";
+  const unbroken = Math.round(state.unbrokenSeconds);
+  let creditSeconds = 0;
   let next = "focus";
   if (wasFocus) {
     if (countSession) {
       const at = creditAt || Date.now();
       const key = creditAt ? dateKeyFrom(new Date(creditAt)) : state.stats.date;
-      // never credit more than actually elapsed (a resumed partial is not a full pomodoro of minutes)
-      const elapsed = state.sessionStartedAt && !creditAt
+      // real active focus time: pauses, away time and reload gaps never pad the stats
+      const tracked = Math.round(state.activeSeconds);
+      const fallback = state.sessionStartedAt && !creditAt
         ? Math.max(1, Math.round((at - state.sessionStartedAt) / 1000))
         : state.durations.focus;
-      const creditSeconds = Math.min(state.durations.focus, elapsed);
+      // once active-time tracking is on, never fall back to wall-clock time for a session you were away from
+      const creditBase = state.activeTracked ? tracked : (tracked || fallback);
+      creditSeconds = Math.max(1, Math.min(creditBase, state.durations.focus + 90 * 60, 4 * 3600));
       state.completed += 1;
       const isToday = key === state.stats.date;
       if (isToday) {
@@ -5439,6 +5574,8 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
       state.sessionLog.unshift({
         at,
         minutes: Math.max(1, Math.round(creditSeconds / 60)),
+        active: creditSeconds,
+        unbroken,
         task,
         goal: state.taskGoal,
         done: state.taskDone,
@@ -5461,6 +5598,9 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
     else if (state.sceneClock) syncSceneClock();
   }
   setMode(next, true);
+  state.activeSeconds = 0;
+  state.unbrokenSeconds = 0;
+  state.lastActiveAt = 0;
   delete state.savedRemaining[finishedMode];
   state.breakIdea = next === "focus" ? "" : pickBreakIdea(next === "long" ? "long" : "short");
   renderBreakIdea();
@@ -5469,11 +5609,17 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   if (state.auto && !skipped && !quiet && !creditAt && !holdPrayer) start();
   const task = el.task.value.trim();
   const adhkar = wasFocus ? adhkarFor(state.stats.sessions) : "";
+  const actualMin = Math.round(creditSeconds / 60);
+  const plannedMin = Math.round(state.durations.focus / 60);
+  const focusNote = wasFocus && !skipped && !quiet
+    ? (actualMin !== plannedMin ? " · " + actualMin + "m real focus"
+      : (unbroken >= 600 ? " · " + Math.round(unbroken / 60) + "m undivided" : ""))
+    : "";
   const message = skipped ? "session skipped"
-    : goalReached ? "task goal reached ✨"
-      : goalHit ? "daily goal reached ✨"
+    : goalReached ? "task goal reached ✨" + focusNote
+      : goalHit ? "daily goal reached ✨" + focusNote
         : (wasFocus
-          ? (task ? "nice work on " + task + " ☕" : "nice work ☕") + (adhkar ? " · " + adhkar : "")
+          ? (task ? "nice work on " + task + " ☕" : "nice work ☕") + focusNote + (adhkar ? " · " + adhkar : "")
           : (wasLong ? "fresh round, go gentle 🌱" : "break over · ready when you are"));
   const quietMessage = "welcome back · " + (creditAt && countSession
     ? "1 session credited · " + new Date(creditAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
@@ -5489,8 +5635,8 @@ function skip() { finish(false, true); }
 
 /* ---------- tiny sounds, no audio files needed ---------- */
 
-function unlockAudio() {
-  if (!state.sound && !state.ambience) return;
+function unlockAudio(force = false) {
+  if (!force && !state.sound && !state.ambience) return;
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
@@ -5526,8 +5672,8 @@ function tone(freq, at, length, volume, type = "sine", attack = 0.025, overtone 
   }
 }
 
-function chime(isFocus) {
-  if (!state.sound || !state.audio) return;
+function chime(isFocus, force = false) {
+  if ((!state.sound && !force) || !state.audio) return;
   const ctx = state.audio;
   if (ctx.state === "suspended") ctx.resume();
   const at = ctx.currentTime + 0.02;
@@ -5837,9 +5983,12 @@ function renderHistory() {
       const hasTask = !!entry.task;
       const item = document.createElement(hasTask ? "button" : "div");
       item.className = "log-item" + (hasTask ? "" : " plain");
+      const actualMin = entry.active ? Math.round(entry.active / 60) : entry.minutes;
+      const unbrokenText = entry.unbroken >= 600 ? Math.round(entry.unbroken / 60) + "m undivided" : "";
+      const detail = " · " + actualMin + "m real focus" + (unbrokenText ? " · " + unbrokenText : "");
+      item.title = (hasTask ? "Restore “" + entry.task + "” to the task box" : "a quiet focus session") + detail;
       if (hasTask) {
         item.type = "button";
-        item.title = "Restore “" + entry.task + "” to the task box";
         item.addEventListener("click", () => {
           el.task.value = entry.task;
           lastTaskValue = entry.task;
@@ -5862,8 +6011,16 @@ function renderHistory() {
       name.textContent = hasTask ? entry.task : "a quiet focus session";
       const mins = document.createElement("span");
       mins.className = "log-mins";
-      mins.textContent = entry.minutes + "m";
-      item.append(time, name, mins);
+      mins.textContent = actualMin + "m";
+      if (unbrokenText) {
+        const mark = document.createElement("span");
+        mark.className = "log-mark";
+        mark.textContent = "✦";
+        mark.title = unbrokenText;
+        item.append(time, name, mark, mins);
+      } else {
+        item.append(time, name, mins);
+      }
       el.sessionLog.appendChild(item);
     });
   }
@@ -5910,10 +6067,11 @@ function updateDurations(progressOverride = null) {
     ? progressOverride
     : (previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0);
   stop();
+  const caps = { focus: 90 * 60, short: 60 * 60, long: 90 * 60 };
   const kept = {};
   ["focus", "short", "long"].forEach(mode => {
     const val = Number(state.savedRemaining?.[mode]);
-    if (Number.isFinite(val) && val > 1 && val < state.durations[mode]) kept[mode] = Math.round(val);
+    if (Number.isFinite(val) && val > 1 && val <= caps[mode]) kept[mode] = Math.round(val);
   });
   state.savedRemaining = kept;
   buildPips();
@@ -5926,7 +6084,7 @@ function applyPreset(key) {
   const p = PRESETS[key];
   if (!p) return;
   const previous = state.durations[state.mode];
-  const progress = previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0;
+  const progress = previous > 0 ? Math.max(0, Math.min(1, 1 - state.remaining / previous)) : 0;
   state.durations = { focus: p.focus * 60, short: p.short * 60, long: p.long * 60 };
   state.beforeLong = p.cycle;
   el.focusMin.value = p.focus;
@@ -6016,7 +6174,7 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.5 · little worlds" : "keyboard friends";
+  el.helpSubtitle.textContent = isNew ? "v1.5.1 · every minute counts" : "keyboard friends";
   if (isNew && state.seenVersion !== CURRENT_VERSION) {
     state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
@@ -6051,6 +6209,7 @@ function syncSettingsControls() {
   el.sound.setAttribute("aria-checked", String(state.sound));
   el.chimeVolume.value = state.chimeVolume;
   el.auto.setAttribute("aria-checked", String(state.auto));
+  el.away.setAttribute("aria-checked", String(state.awayPause));
   el.notify.setAttribute("aria-checked", String(state.notify));
   el.sceneAuto.setAttribute("aria-checked", String(state.sceneAuto));
   el.sceneClock.setAttribute("aria-checked", String(state.sceneClock));
@@ -6096,7 +6255,7 @@ function applyNumericSettings() {
   el.cycleCount.value = clamp(el.cycleCount.value, 4, 1, 12);
   el.dailyGoal.value = clamp(el.dailyGoal.value, 8, 1, 24);
   const previous = state.durations[state.mode];
-  const progress = previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0;
+  const progress = previous > 0 ? Math.max(0, Math.min(1, 1 - state.remaining / previous)) : 0;
   state.durations.focus = el.focusMin.value * 60;
   state.durations.short = el.shortMin.value * 60;
   state.durations.long = el.longMin.value * 60;
@@ -6138,7 +6297,13 @@ syncPresets();
 buildPrayerOptions();
 el.task.value = saved.task || "";
 lastTaskValue = el.task.value;
-if (clean.timer.running) {
+const bootAwayPaused = clean.timer.running && state.awayPause && clean.timer.mode === "focus";
+if (bootAwayPaused) {
+  // step away, clock waits: restore the paused session instead of running or finishing it
+  state.remaining = clean.timer.remaining;
+  state.unbrokenSeconds = 0;
+  state.endAt = 0;
+} else if (clean.timer.running) {
   state.remaining = Math.max(0, (clean.timer.endAt - Date.now()) / 1000);
   if (state.remaining <= 0) {
     state.pendingFinish = true;
@@ -6149,6 +6314,7 @@ buildPips();
 render();
 renderIdeaBadge();
 ready = true;
+if (bootAwayPaused) persist();
 syncSceneClock();
 el.ambienceVolume.value = state.ambienceVolume;
 syncPrayerInputs();
@@ -6156,12 +6322,15 @@ renderPrayer();
 setInterval(prayerHeartbeat, 15000);
 const bootLocation = prayerLocation();
 if (navigator.onLine && state.prayer.source !== "offline" && bootLocation &&
-    (!state.prayer.cache || state.prayer.cache.date !== todayKey() || state.prayer.cache.key !== prayerCacheKey(bootLocation))) {
+    (!state.prayer.cache || state.prayer.cache.date !== prayerDateKey() || state.prayer.cache.key !== prayerCacheKey(bootLocation))) {
   fetchPrayerTimes();
 }
-if (clean.timer.running && !state.pendingFinish && Date.now() < clean.timer.endAt) {
+if (clean.timer.running && !bootAwayPaused && !state.pendingFinish && Date.now() < clean.timer.endAt) {
   state.endAt = clean.timer.endAt;
   state.running = true;
+  state.sessionStartedAt = Date.now() - Math.max(0, (state.durations[state.mode] - state.remaining) * 1000);
+  state.activeTracked = true;
+  state.lastActiveAt = Date.now();
   state.ticker = setInterval(tick, 250);
   el.body.classList.add("is-running");
   syncAmbience();
@@ -6284,8 +6453,8 @@ el.soundButtons.forEach(button => button.addEventListener("click", () => {
   state.soundStyle = button.dataset.soundStyle;
   syncSoundButtons();
   persist();
-  unlockAudio();
-  chime(true);
+  unlockAudio(true);
+  chime(true, true);
 }));
 el.chimeVolume.addEventListener("input", () => {
   state.chimeVolume = clamp(el.chimeVolume.value, 70, 0, 100);
@@ -6295,6 +6464,11 @@ el.chimeVolume.addEventListener("change", () => { unlockAudio(); chime(true); })
 el.auto.addEventListener("click", () => {
   state.auto = !state.auto;
   el.auto.setAttribute("aria-checked", String(state.auto));
+  persist();
+});
+el.away.addEventListener("click", () => {
+  state.awayPause = !state.awayPause;
+  el.away.setAttribute("aria-checked", String(state.awayPause));
   persist();
 });
 el.notify.addEventListener("click", async () => {
@@ -6567,14 +6741,31 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 document.addEventListener("visibilitychange", () => {
   el.body.classList.toggle("is-hidden", document.hidden);
-  if (!document.hidden) {
-    refreshDay();
-    if (state.running) tick();
-    else render();
-    syncAmbience();
-    updateWakeLock();
+  if (document.hidden) {
+    flushActive(Date.now(), true);
+    state.unbrokenSeconds = 0;
+    if (state.running && state.mode === "focus" && state.awayPause) {
+      state.awaySince = Date.now();
+      pause();
+      showToast("paused while you were away · resume when ready");
+    } else {
+      persist();
+    }
+    return;
   }
+  if (state.awaySince) {
+    const mins = Math.max(1, Math.round((Date.now() - state.awaySince) / 60000));
+    showToast("away for " + mins + " min · the clock waited for you");
+    state.awaySince = 0;
+  }
+  maybePrayerPause(5 * 60000);
+  refreshDay();
+  if (state.running) tick();
+  else render();
+  syncAmbience();
+  updateWakeLock();
 });
+window.addEventListener("pagehide", () => { flushActive(Date.now(), true); persist(); });
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -6658,11 +6849,16 @@ window.addEventListener("storage", event => {
   try { incoming = JSON.parse(event.newValue); } catch { return; }
   if (!incoming || typeof incoming !== "object") return;
   if (incoming._tab && incoming._tab === TAB_ID) return;
-  if (state.running && incoming.timer && incoming.timer.running && incoming.timer.endAt !== state.endAt) {
+  if (state.running && incoming.timer && incoming.timer.running &&
+      incoming.timer.mode === state.mode && incoming.timer.endAt !== state.endAt) {
     const newer = incoming.timer.endAt > state.endAt ||
       (incoming.timer.endAt === state.endAt && String(incoming._tab || "") > TAB_ID);
     if (!newer) return;
-    state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
+    flushActive();
+    state.remaining = Math.max(0, (incoming.timer.endAt - Date.now()) / 1000);
+    state.activeSeconds = Math.min(4 * 3600, Math.max(0, Math.round(Number(incoming.timer.activeSeconds) || 0)));
+    state.unbrokenSeconds = Math.min(4 * 3600, Math.max(0, Math.round(Number(incoming.timer.unbrokenSeconds) || 0)));
+    state.activeTracked = true;
     state.running = false;
     clearInterval(state.ticker);
     state.ticker = null;
