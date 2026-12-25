@@ -4096,9 +4096,6 @@ function normalize(raw, defaultScene = "cairo-dusk") {
           };
         })
     : [];
-  const recentScenes = Array.isArray(s.recentScenes)
-    ? [...new Set(s.recentScenes.filter(id => SCENES.some(scene => scene.id === id)))].slice(0, 4)
-    : [];
   const durations = {
     focus: clamp(s.durations?.focus, 25, 1, 90) * 60,
     short: clamp(s.durations?.short, 5, 1, 60) * 60,
@@ -4202,7 +4199,6 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     taskDone: Math.max(0, Math.round(Number(s.taskDone) || 0)),
     taskCelebrated: s.taskCelebrated === true,
     sessionLog,
-    recentScenes,
     savedRemaining,
     timer,
     sound: s.sound !== false,
@@ -4272,7 +4268,6 @@ function settingsPayload() {
     taskDone: state.taskDone,
     taskCelebrated: state.taskCelebrated,
     sessionLog: state.sessionLog,
-    recentScenes: state.recentScenes,
     savedRemaining: state.savedRemaining,
     timer: {
       mode: state.mode,
@@ -4333,7 +4328,7 @@ function refreshDay() {
 function adoptSharedSettings(fresh) {
   const oldScene = state.scene;
   const oldFull = state.durations[state.mode];
-  ["scene", "completed", "taskGoal", "taskDone", "taskCelebrated", "recentScenes", "durations", "beforeLong", "dailyGoal", "sound", "soundStyle", "chimeVolume",
+  ["scene", "completed", "taskGoal", "taskDone", "taskCelebrated", "durations", "beforeLong", "dailyGoal", "sound", "soundStyle", "chimeVolume",
     "ambience", "ambienceKind", "ambienceVolume", "ambienceFollow", "ambienceMatch", "wakeLock",
     "auto", "awayPause", "notify", "sceneAuto", "ringShape", "sakeenah", "prayer",
     "breakIdeas", "ideas", "sceneFilter"].forEach(key => { state[key] = fresh[key]; });
@@ -4603,7 +4598,6 @@ function applyScene(id, animate = true) {
   const scene = SCENES.find(s => s.id === id);
   if (!scene) return;
   state.scene = id;
-  state.recentScenes = [id, ...state.recentScenes.filter(seen => seen !== id)].slice(0, 4);
   el.body.dataset.scene = id;
   el.body.dataset.light = scene.light ? "true" : "false";
   el.body.style.setProperty("--halo-opacity", String(scene.halo || 0));
@@ -5457,7 +5451,7 @@ function formatTime(seconds) {
 
 function formatDuration(seconds) {
   const s = Math.max(0, Math.round(Number(seconds) || 0));
-  if (s < 60) return Math.max(1, s) + "s";
+  if (s < 60) return s + "s";
   const m = Math.floor(s / 60);
   const rem = s % 60;
   if (m < 5 && rem) return m + "m " + rem + "s";
@@ -5593,8 +5587,9 @@ function render() {
       const pt = el.ring.getPointAtLength(len * ringProgress);
       el.ringComet.setAttribute("cx", pt.x.toFixed(2));
       el.ringComet.setAttribute("cy", pt.y.toFixed(2));
+      const hasProgress = state.remaining < state.durations[state.mode] - 0.5;
       el.ringComet.classList.toggle("is-running", state.running);
-      el.ringComet.style.opacity = (state.running || ringProgress > 0.001) ? "1" : "0";
+      el.ringComet.style.opacity = (state.running || hasProgress) ? "1" : "0";
     } catch { /* ignore */ }
   }
 
@@ -5809,7 +5804,7 @@ function claimFinish() {
 function finish(countSession = true, skipped = false, quiet = false, creditAt = null) {
   refreshDay();
   flushActive();
-  const ownsFinish = !quiet && claimFinish();
+  const ownsFinish = !quiet && (skipped || claimFinish());
   let goalReached = false;
   let goalHit = false;
   const finishedMode = state.mode;
@@ -5913,7 +5908,11 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   if (!quiet && !skipped) notifyComplete(wasFocus, finalMessage);
 }
 
-function skip() { finish(false, true); }
+function skip() {
+  const fresh = !state.running && state.remaining >= state.durations[state.mode] - 0.5 && state.activeSeconds < 1;
+  if (fresh) { showToast("nothing to skip yet"); return; }
+  finish(false, true);
+}
 
 /* ---------- tiny sounds, no audio files needed ---------- */
 
