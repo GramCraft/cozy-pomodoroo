@@ -5624,8 +5624,9 @@ function render() {
     button.setAttribute("aria-pressed", String(active));
   });
 
-  const inCycle = state.completed % state.beforeLong;
-  const filled = inCycle || (state.completed ? state.beforeLong : 0);
+  const visualCompleted = state.mode === "focus" ? state.completed : state.completed + 1;
+  const inCycle = visualCompleted % state.beforeLong;
+  const filled = inCycle || (visualCompleted ? state.beforeLong : 0);
   [...el.pips.children].forEach((pip, i) => pip.classList.toggle("done", i < filled));
   el.pips.setAttribute("aria-label", filled + " of " + state.beforeLong + " focus sessions done");
   el.pips.classList.toggle("long-next", state.beforeLong > 1 && inCycle === state.beforeLong - 1);
@@ -5825,7 +5826,6 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
       // once active-time tracking is on, never fall back to wall-clock time for a session you were away from
       const creditBase = state.activeTracked ? tracked : (tracked || fallback);
       creditSeconds = Math.max(1, Math.min(creditBase, state.durations.focus + 90 * 60, 4 * 3600));
-      state.completed += 1;
       const isToday = key === state.stats.date;
       if (isToday) {
         state.stats.sessions += 1;
@@ -5854,18 +5854,16 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
       state.sessionLog = state.sessionLog.slice(0, 400);
       const keys = Object.keys(state.history).sort();
       if (keys.length > 365) keys.slice(0, keys.length - 365).forEach(k => delete state.history[k]);
-      next = state.completed % state.beforeLong === 0 ? "long" : "short";
-    } else {
-      // skipped focus: advance the cycle toward the long break, but do not credit focus minutes/stats
-      state.completed += 1;
-      next = state.completed % state.beforeLong === 0 ? "long" : "short";
     }
+    // advance cycle after the break (short/long) completes, not after focus
+    next = (state.completed + 1) % state.beforeLong === 0 ? "long" : "short";
     persist();
   } else if (wasLong) {
-    if (!skipped) {
-      state.completed = 0;
-      persist();
-    }
+    state.completed = 0;
+    persist();
+  } else {
+    state.completed += 1;
+    persist();
   }
   if (!quiet) {
     if (ownsFinish) { chime(wasFocus); pulseTimer(); }
@@ -5908,11 +5906,7 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   if (!quiet && !skipped) notifyComplete(wasFocus, finalMessage);
 }
 
-function skip() {
-  const fresh = !state.running && state.remaining >= state.durations[state.mode] - 0.5 && state.activeSeconds < 1;
-  if (fresh) { showToast("nothing to skip yet"); return; }
-  finish(false, true);
-}
+function skip() { finish(false, true); }
 
 /* ---------- tiny sounds, no audio files needed ---------- */
 
