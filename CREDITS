@@ -1,0 +1,32 @@
+cozy pomodoroo — sound credits
+================================
+
+The ambient bed in cozy pomodoroo is built from ten real-world field recordings.
+Every source recording below is released under Creative Commons CC0 1.0
+(public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+
+No sound in the ambience mixer is synthesised, generated, or AI-produced.
+The short UI chimes remain generated in the browser with the Web Audio API.
+
+Loops are derived from the sources listed below (HQ preview stream). Each loop
+was edited as follows: an excerpt was trimmed, crossfaded into a seamless loop,
+loudness-normalised, limited for true-peak safety, and encoded as stereo
+48 kHz OGG Opus at 64 kbps. The mastered loops are embedded directly in
+index.html as base64-encoded OGG Opus data (no external sounds folder needed).
+
+Layer  | Source recording                                    | Author          | Licence | Source URL
+-------+-----------------------------------------------------+-----------------+---------+------------------------------------------
+rain   | "Rain on skylight window, interior (2012)" (616530) | TRP             | CC0 1.0 | https://freesound.org/s/616530/
+wind   | "breeze.wav" (181801)                               | keweldog        | CC0 1.0 | https://freesound.org/s/181801/
+fire   | "Crackling Fire" (414767)                           | samarobryn      | CC0 1.0 | https://freesound.org/s/414767/
+waves  | "Gentle ocean waves fizzing bubbles 2.WAV" (610325) | jackmichaelking | CC0 1.0 | https://freesound.org/s/610325/
+water  | "small fountain" (415027)                           | roman_cgr       | CC0 1.0 | https://freesound.org/s/415027/
+leaves | "Forest, close up of trees rustling in the wind.wav" (523389) | Anya_Media | CC0 1.0 | https://freesound.org/s/523389/
+night  | "Suburb Crickets at Night" (244177)                 | PhilllChabbb    | CC0 1.0 | https://freesound.org/s/244177/
+cafe   | "Cafe/Coffee shop" (823831)                         | Ultra-Edward    | CC0 1.0 | https://freesound.org/s/823831/
+vinyl  | "unpressed_vinyl.wav" (130393)                      | veezay          | CC0 1.0 | https://freesound.org/s/130393/
+hum    | "Fridge Tone" (237399)                              | squareal        | CC0 1.0 | https://freesound.org/s/237399/
+
+All source recordings are the work of their respective authors above and were
+dedicated to the public domain under CC0. Attribution is not required by CC0;
+it is included here as a courtesy and to keep provenance clear.
