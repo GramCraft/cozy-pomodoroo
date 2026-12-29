@@ -298,6 +298,12 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
   opacity: 0;
   animation: ripple var(--dur, 7s) ease-out var(--delay, 0s) infinite;
 }
+.p-loop {
+  border: var(--frame, 6px) solid var(--c1);
+  border-radius: 50%;
+  background: transparent;
+  opacity: var(--o, 1);
+}
 .p-streak {
   width: var(--w, 14%); height: var(--h, 3px);
   border-radius: 999px;
@@ -831,6 +837,114 @@ body[data-scene="winter-lake"] {
   --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 24, .48);
   --on-accent: #10283a;
 }
+body[data-scene="glasshouse-morning"] {
+  --bg: linear-gradient(150deg, #f4f7ea 0%, #dcebd6 52%, #fbf6e9 100%);
+  --ink: #2c3a2b; --muted: #5d705b;
+  --panel: rgba(255, 255, 250, .74); --line: rgba(70, 105, 70, .13);
+  --accent: #7fae7a; --accent-2: #d9a75c; --accent-text: #557f51; --track: rgba(90, 140, 85, .14);
+  --glow-a: rgba(170, 215, 150, .36); --glow-b: rgba(255, 220, 155, .30);
+  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(60, 85, 55, .16);
+  --on-accent: #122414;
+}
+body[data-scene="bakery-dawn"] {
+  --bg: linear-gradient(150deg, #1c120d 0%, #4d2c1a 55%, #24140d 100%);
+  --ink: #fff0df; --muted: #d3b197;
+  --panel: rgba(48, 29, 19, .82); --line: rgba(255, 200, 145, .15);
+  --accent: #f2b36b; --accent-2: #ffdfb0; --track: rgba(255, 210, 160, .11);
+  --glow-a: rgba(240, 165, 90, .30); --glow-b: rgba(180, 105, 60, .24);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(16, 7, 2, .48);
+  --on-accent: #2c1807;
+}
+body[data-scene="orchard-hammock"] {
+  --bg: linear-gradient(150deg, #f2f4df 0%, #d7e6b8 52%, #f7e6b5 100%);
+  --ink: #33422c; --muted: #657353;
+  --panel: rgba(255, 255, 246, .74); --line: rgba(90, 115, 60, .14);
+  --accent: #88a858; --accent-2: #e0a85a; --accent-text: #5d7937; --track: rgba(125, 150, 75, .15);
+  --glow-a: rgba(205, 225, 145, .36); --glow-b: rgba(255, 215, 140, .30);
+  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(75, 95, 45, .16);
+  --on-accent: #1b2610;
+}
+body[data-scene="cloud-forest"] {
+  --bg: linear-gradient(150deg, #e8f2e8 0%, #b8d6c4 52%, #eef6ef 100%);
+  --ink: #1f3b2f; --muted: #4d6b5c;
+  --panel: rgba(250, 255, 252, .74); --line: rgba(45, 100, 75, .13);
+  --accent: #4f9a7a; --accent-2: #2f725c; --accent-text: #2a6b55; --track: rgba(60, 125, 95, .14);
+  --glow-a: rgba(140, 205, 180, .36); --glow-b: rgba(215, 235, 225, .34);
+  --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(40, 85, 65, .17);
+  --on-accent: #0d241b;
+}
+body[data-scene="riad-courtyard"] {
+  --bg: linear-gradient(150deg, #f8efe0 0%, #eed8b8 52%, #fbf4e8 100%);
+  --ink: #3c2f25; --muted: #6e5b48;
+  --panel: rgba(255, 251, 242, .76); --line: rgba(140, 100, 65, .13);
+  --accent: #c68a5a; --accent-2: #3f7b88; --accent-text: #9e6338; --track: rgba(175, 125, 80, .15);
+  --glow-a: rgba(245, 205, 155, .36); --glow-b: rgba(130, 190, 200, .26);
+  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(110, 75, 40, .16);
+  --on-accent: #2a1a0c;
+}
+body[data-scene="rainy-reading-room"] {
+  --bg: linear-gradient(150deg, #191410 0%, #3a2c22 55%, #1f1712 100%);
+  --ink: #f5e9d8; --muted: #c5ae96;
+  --panel: rgba(45, 34, 26, .82); --line: rgba(240, 205, 165, .14);
+  --accent: #d9a66a; --accent-2: #9cc2d8; --track: rgba(240, 205, 165, .10);
+  --glow-a: rgba(220, 170, 105, .28); --glow-b: rgba(125, 165, 190, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(14, 8, 4, .48);
+  --on-accent: #2b1c0c;
+}
+body[data-scene="record-shop"] {
+  --bg: linear-gradient(150deg, #160f18 0%, #332136 55%, #1b1320 100%);
+  --ink: #f8e9ee; --muted: #c5aeb9;
+  --panel: rgba(43, 28, 46, .82); --line: rgba(245, 180, 205, .14);
+  --accent: #f09a86; --accent-2: #8fd0d8; --track: rgba(240, 165, 180, .10);
+  --glow-a: rgba(240, 150, 135, .28); --glow-b: rgba(130, 195, 210, .24);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(16, 6, 18, .48);
+  --on-accent: #2c1418;
+}
+body[data-scene="laundromat-night"] {
+  --bg: linear-gradient(155deg, #0c1418 0%, #17303a 55%, #101d24 100%);
+  --ink: #e6f4f4; --muted: #9bb8bc;
+  --panel: rgba(15, 35, 42, .82); --line: rgba(155, 225, 225, .14);
+  --accent: #8fd4d0; --accent-2: #f0d28a; --track: rgba(165, 230, 230, .10);
+  --glow-a: rgba(120, 205, 200, .26); --glow-b: rgba(230, 200, 130, .20);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 12, 18, .48);
+  --on-accent: #0d2628;
+}
+body[data-scene="planetarium"] {
+  --bg: linear-gradient(150deg, #070913 0%, #171d44 55%, #0a0d1e 100%);
+  --ink: #edf0ff; --muted: #a6afd3;
+  --panel: rgba(17, 22, 50, .84); --line: rgba(185, 170, 255, .15);
+  --accent: #b9a7f5; --accent-2: #8ed8f0; --track: rgba(185, 175, 255, .10);
+  --glow-a: rgba(150, 135, 240, .30); --glow-b: rgba(100, 175, 220, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(2, 4, 18, .52);
+  --on-accent: #151030;
+}
+body[data-scene="fire-lookout"] {
+  --bg: linear-gradient(150deg, #0a1418 0%, #233029 55%, #161b17 100%);
+  --ink: #f6eedf; --muted: #b7b6a3;
+  --panel: rgba(26, 35, 29, .84); --line: rgba(245, 190, 125, .14);
+  --accent: #f2b56b; --accent-2: #9ed0c8; --track: rgba(245, 195, 130, .10);
+  --glow-a: rgba(235, 155, 85, .28); --glow-b: rgba(95, 160, 150, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(5, 12, 8, .50);
+  --on-accent: #2b1c09;
+}
+body[data-scene="harbor-ferry"] {
+  --bg: linear-gradient(155deg, #0b2030 0%, #1e4a5a 55%, #182b3a 100%);
+  --ink: #eaf6fa; --muted: #a4c2cd;
+  --panel: rgba(13, 39, 52, .82); --line: rgba(170, 230, 240, .14);
+  --accent: #8fd8d0; --accent-2: #ffc98a; --track: rgba(170, 235, 235, .10);
+  --glow-a: rgba(115, 205, 200, .26); --glow-b: rgba(250, 180, 110, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 12, 22, .48);
+  --on-accent: #0b242b;
+}
+body[data-scene="midnight-pool"] {
+  --bg: linear-gradient(150deg, #041822 0%, #0d3a44 55%, #071f2b 100%);
+  --ink: #e4f7f7; --muted: #95c0c4;
+  --panel: rgba(8, 37, 46, .82); --line: rgba(145, 235, 230, .14);
+  --accent: #6fe0d8; --accent-2: #b8fff0; --track: rgba(155, 240, 235, .10);
+  --glow-a: rgba(90, 215, 205, .28); --glow-b: rgba(85, 150, 205, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 18, .50);
+  --on-accent: #06242a;
+}
 
 /* ============================================================
    layout — the timer IS the page, not a little box inside it
@@ -949,7 +1063,7 @@ body.focus-mode footer {
 }
 body.focus-mode .stage { display: none; }
 body.focus-mode main { grid-template-rows: minmax(0, 1fr); padding-bottom: 46px; }
-body.focus-mode .timer { width: min(86vw, 620px, calc(100dvh - 120px)); }
+body.focus-mode .timer { width: min(86vw, 620px, calc(100dvh - 120px)); margin-block: 0; }
 body.focus-mode .time { font-size: clamp(3rem, 25cqw, 11rem); }
 
 main {
@@ -962,6 +1076,8 @@ main {
   padding: 8px 0;
 }
 .stage {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -998,8 +1114,11 @@ main {
 
 .timer {
   position: relative;
-  width: min(100%, 430px, 56vh, calc(100dvh - 470px));
+  z-index: 2;
+  isolation: isolate;
+  width: min(100%, 430px, 56vh, calc(100dvh - 500px));
   aspect-ratio: 1;
+  margin-block: clamp(12px, 2.2vh, 26px);
   display: grid;
   place-items: center;
   container-type: inline-size;
@@ -1032,7 +1151,7 @@ main {
 }
 body[data-mode="short"] .ring-progress,
 body[data-mode="long"] .ring-progress { stroke: var(--accent-2); }
-.timer-face { display: grid; place-items: center; width: 100%; }
+.timer-face { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; }
 .time {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1399,6 +1518,18 @@ footer {
   z-index: 20;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.action { display: flex; align-items: center; gap: 12px; text-align: left; }
+.toast.action span { min-width: 0; }
+.toast.action.show { pointer-events: auto; }
+.toast-action {
+  flex: 0 0 auto; padding: 5px 11px; border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-text, var(--accent));
+  font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer;
+}
+.toast-action:hover { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.toast-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (max-width: 560px) {
   .scene-grid { grid-template-columns: 1fr; }
@@ -1407,7 +1538,7 @@ footer {
   .segment button { flex: 1; }
   .mode { padding: 10px 14px; font-size: .74rem; }
   .shortcut { display: none; }
-  .timer { width: min(100%, 340px, 48vh, calc(100dvh - 420px)); }
+  .timer { width: min(100%, 340px, 48vh, calc(100dvh - 440px)); }
   .primary-btn { min-width: 190px; }
   .secondary-btn { min-width: 96px; height: 34px; font-size: .75rem; }
 }
@@ -1424,7 +1555,8 @@ footer {
 .secondary-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
 @media (max-height: 700px) {
-  .timer { width: min(100%, 340px, 48vh, calc(100dvh - 430px)); }
+  .timer { width: min(100%, 340px, 48vh, calc(100dvh - 450px)); margin-block: 8px; }
+  body.focus-mode .timer { width: min(86vw, 620px, calc(100dvh - 120px)); margin-block: 0; }
   .stage { gap: 8px; }
   main { padding: 4px 0; }
 }
@@ -1503,6 +1635,10 @@ footer {
   transition: height .5s var(--ease);
 }
 .day.empty .bar { background: var(--track); box-shadow: none; }
+.day.partial .bar {
+  background: color-mix(in srgb, var(--accent) 32%, var(--track));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+}
 .day .val { font-size: .66rem; font-weight: 700; color: var(--muted); }
 .day .lbl { font-size: .68rem; font-weight: 700; color: var(--muted); }
 .day.today .lbl { color: var(--accent-text, var(--accent)); }
@@ -1941,6 +2077,7 @@ body.has-new .more-grid [data-action="help"]::after {
 .heat-cell.l1 { background: color-mix(in srgb, var(--accent) 32%, var(--track)); }
 .heat-cell.l2 { background: color-mix(in srgb, var(--accent) 62%, var(--track)); }
 .heat-cell.l3 { background: var(--accent); box-shadow: 0 0 8px var(--glow-a); }
+.heat-cell.lp { background: color-mix(in srgb, var(--accent) 18%, var(--track)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
 .heat-cell.blank { background: transparent; }
 .heat-cell.today { outline: 1.5px solid var(--accent); outline-offset: 1px; }
 .heatmap-legend { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 8px; font-size: .62rem; font-weight: 700; color: var(--muted); }
@@ -2095,6 +2232,53 @@ body.is-hidden .ring-comet {
   .ring-comet { display: none !important; }
   .session-ripple { display: none !important; }
 }
+
+/* ============================================================
+   v1.5.3 — ambience mixer, new scenes & small fixes
+   ============================================================ */
+
+.ambience-clear {
+  border: 0; background: transparent; padding: 0;
+  color: var(--accent-text, var(--accent));
+  font: inherit; font-size: inherit; font-weight: 800;
+  cursor: pointer;
+}
+.ambience-clear:hover { text-decoration: underline; }
+.ambience-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.ambience-layers {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-top: 10px;
+}
+.amb-layer {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  transition: border-color .25s, background .25s;
+}
+.amb-layer.on { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.amb-layer-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.amb-layer .amb-name { font-size: .84rem; font-weight: 700; }
+.amb-layer .amb-name em {
+  display: block; margin-top: 1px;
+  font-style: normal; font-size: .66rem; font-weight: 600; color: var(--muted);
+}
+.amb-layer .amb-slider-row {
+  display: flex; align-items: center; gap: 9px;
+  margin-top: 9px;
+}
+.amb-layer .volume-slider { flex: 1; width: auto; min-width: 0; height: 5px; }
+.amb-layer .amb-vol {
+  flex: 0 0 auto; min-width: 36px; text-align: right;
+  font-size: .68rem; font-weight: 700; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.amb-layer:not(.on) .amb-slider-row { opacity: .5; }
+.amb-layer .switch { width: 38px; height: 22px; }
+.amb-layer .switch::after { top: 3px; left: 3px; width: 16px; height: 16px; }
+.amb-layer .switch[aria-checked="true"]::after { transform: translateX(16px); }
 </style>
 </head>
 <body data-scene="cairo-dusk" data-light="false" data-mode="focus">
@@ -2190,6 +2374,7 @@ body.is-hidden .ring-comet {
           <span class="idea-emoji" aria-hidden="true">☕</span>
           <span class="idea-text" id="break-idea-text"></span>
           <button id="break-idea-next" class="icon-btn" type="button" aria-label="Another break idea" title="Another idea (b)">↻</button>
+          <button id="break-idea-hide" class="icon-btn" type="button" aria-label="Hide break activities" title="Hide break activities (v)">–</button>
         </div>
         <div class="caught-ideas" id="caught-ideas" hidden></div>
       </div>
@@ -2316,16 +2501,7 @@ body.is-hidden .ring-comet {
           <button id="ambience-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Background ambience"></button>
         </div>
         <div class="row">
-          <span class="label">ambience sound<span class="sub">made with soft synth noise</span></span>
-          <div class="segment" role="group" aria-label="Ambience sound">
-            <button type="button" data-ambience-kind="rain" class="active" aria-pressed="true">rain</button>
-            <button type="button" data-ambience-kind="wind" aria-pressed="false">wind</button>
-            <button type="button" data-ambience-kind="fire" aria-pressed="false">fire</button>
-            <button type="button" data-ambience-kind="waves" aria-pressed="false">waves</button>
-          </div>
-        </div>
-        <div class="row">
-          <label class="label" for="ambience-volume">ambience volume<span class="sub">just above a whisper</span></label>
+          <label class="label" for="ambience-volume">master volume<span class="sub">overall level for the whole room</span></label>
           <input id="ambience-volume" class="volume-slider" type="range" min="0" max="100" />
         </div>
         <div class="row">
@@ -2333,7 +2509,7 @@ body.is-hidden .ring-comet {
           <button id="ambience-follow" class="switch" type="button" role="switch" aria-checked="true" aria-label="Pause ambience with timer"></button>
         </div>
         <div class="row">
-          <span class="label">match ambience to scene<span class="sub">rain for the window, fire for the camp</span></span>
+          <span class="label">match ambience to scene<span class="sub">a gentle mix for every scene</span></span>
           <button id="ambience-match" class="switch" type="button" role="switch" aria-checked="false" aria-label="Match ambience to scene"></button>
         </div>
         <div class="row">
@@ -2345,10 +2521,30 @@ body.is-hidden .ring-comet {
           <button id="notify-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Desktop notifications"></button>
         </div>
       </div>
+
+      <span class="group-label">ambience mixer</span>
+      <span class="presets-hint">mix as many as you like · set the volume of each layer · <button id="ambience-clear" class="ambience-clear" type="button">clear all</button></span>
+      <div class="ambience-layers" id="ambience-layers" role="group" aria-label="Ambience sounds"></div>
+      <div class="rows">
+        <div class="row">
+          <span class="label">save this mix for the scene<span class="sub">match ambience to scene will use it</span></span>
+          <button id="ambience-save" class="primary-btn compact" type="button">save mix ✨</button>
+        </div>
+        <div class="row">
+          <span class="label">use this mix as default<span class="sub">for scenes without a saved mix</span></span>
+          <button id="ambience-default" class="primary-btn compact" type="button">save default</button>
+        </div>
+      </div>
       </div>
 
       <div class="settings-panel" id="spanel-breaks" role="tabpanel" aria-labelledby="stab-breaks" data-settings-panel="breaks" hidden>
       <span class="group-label">break activities</span>
+      <div class="rows">
+        <div class="row">
+          <span class="label">show break activities<span class="sub">rest ideas &amp; caught ideas on breaks</span></span>
+          <button id="show-break-ideas" class="switch" type="button" role="switch" aria-checked="true" aria-label="Show break activities on breaks"></button>
+        </div>
+      </div>
       <span class="presets-hint">a little something to do while you rest · shown when a break begins</span>
       <div class="idea-add">
         <input id="idea-input" type="text" maxlength="60" placeholder="add your own idea…" aria-label="New break idea" />
@@ -2576,6 +2772,8 @@ body.is-hidden .ring-comet {
           <div class="row"><span class="label">space<span class="sub">play / pause</span></span></div>
           <div class="row"><span class="label">r<span class="sub">reset timer</span></span></div>
           <div class="row"><span class="label">x<span class="sub">skip session</span></span></div>
+          <div class="row"><span class="label">u<span class="sub">undo a skip</span></span></div>
+          <div class="row"><span class="label">v<span class="sub">hide or show break activities</span></span></div>
           <div class="row"><span class="label">m<span class="sub">mute chime &amp; ambience</span></span></div>
           <div class="row"><span class="label">d<span class="sub">focus mode</span></span></div>
           <div class="row"><span class="label">f<span class="sub">fullscreen</span></span></div>
@@ -2595,20 +2793,22 @@ body.is-hidden .ring-comet {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div class="hero-copy"><strong>a smoother rhythm</strong><span>new scenes, clean transitions &amp; better flow</span></div>
-          <span class="version-pill">v1.5.2</span>
+          <div class="hero-copy"><strong>a cozier mix</strong><span>layer your ambience, 12 new scenes &amp; calmer breaks</span></div>
+          <span class="version-pill">v1.5.3</span>
         </div>
         <span class="group-label">the big ones</span>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏭️</span><div>skip that keeps your rhythm<em>skipping a focus moves you toward the long break (minutes stay honest)</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎞️</span><div>soft light transitions<em>scenes, the ring and sessions ease in with calm motion</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🖼️</span><div>6 new scenes<em>spring dawn, summer noon, monsoon, autumn dusk, harvest kitchen, winter lake</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎚️</span><div>ambience mixer<em>layer rain, wind, fire, waves, night &amp; cafe — each with its own volume switch</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🖼️</span><div>12 new scenes<em>glasshouse morning, bakery before dawn, planetarium, fire lookout, harbor ferry, midnight pool &amp; more</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏭️</span><div>skips that keep your focus<em>part of a skipped focus is saved, so your minutes are never lost</em></div></div>
         </div>
         <span class="group-label">little improvements</span>
         <div class="whatsnew-grid compact">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>gentle glow<em>a tiny comet on the ring and a soft session ripple</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🏷️</span><div>scene filters that fit<em>every category stays visible and easy to pick</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🧹</span><div>little fixes<em>cycle sync, saved time scaling, and cleaner transitions</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">➕</span><div>steady +5<em>adding time while a focus runs keeps the ring and comet in place</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🔆</span><div>halo breathing room<em>the timer glow no longer covers the task row on big screens</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">☕</span><div>breaks, at your pace<em>hide break activities in settings without losing your list</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🍫</span><div>cocoa corner, redrawn<em>a proper mug with a handle, a saucer and rising steam</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>finer touches<em>an undo button on the skip toast, partial-focus bars &amp; a default ambience mix</em></div></div>
         </div>
       </div>
     </div>
@@ -2739,17 +2939,30 @@ const SCENES = [
     preview: "linear-gradient(135deg, #17100d, #4a3025 60%, #e6b48d)", hint: "slow and cozy", halo: .1,
     layers: {
       far: [
-        P("patch", "20%", "20%", "34%", "55%", { c1: "rgba(255,225,195,.15)", blur: "12px" }),
-        P("patch", "30%", "15%", "40%", "60%", { c1: "rgba(255,225,195,.11)", blur: "12px" })
+        P("patch", "10%", "14%", "46%", "52%", { c1: "rgba(255,220,185,.15)", blur: "30px" }),
+        P("patch", "58%", "22%", "34%", "40%", { c1: "rgba(230,150,90,.10)", blur: "26px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes),
+        P("frame", "62%", "14%", "24%", "36%", { frame: "6px", c1: "rgba(92,62,44,.5)", c2: "rgba(255,205,150,.22)", c3: "rgba(70,40,28,.5)" }),
+        P("cross", "62%", "14%", "24%", "36%", { bar: "2px", c1: "rgba(92,62,44,.42)" }),
+        P("orb", "70%", "20%", "6%", null, { c1: "#ffe8c0", c2: "#e8a45c", glow: "34px", o: ".85" })
       ],
       mid: [
-        P("patch", "10%", "76%", "30%", "12%", { c1: "rgba(255,205,155,.14)", blur: "18px" }),
-        P("shape", "8%", "78%", "32%", "5%", { c1: "rgba(240,210,180,.42)", c2: "rgba(120,75,50,.32)", round: true, radius: "50%" }),
-        P("shape", "11%", "53%", "22%", "26%", { c1: "#7a4e34", c2: "#bb7d54", round: true, radius: "8px 8px 42% 42% / 6px 6px 22% 22%" }),
-        P("shape", "11%", "47%", "22%", "4.5%", { c1: "#5b3423", c2: "#2e1a12", round: true, radius: "50%" }),
-        P("flat", "14%", "54%", "16%", "1%", { c1: "rgba(255,235,215,.25)" })
+        P("shape", 0, "74%", "100%", "26%", { c1: "rgba(126,82,54,.32)", c2: "rgba(52,32,22,.66)" }),
+        P("flat", 0, "74%", "100%", "1.2%", { c1: "rgba(255,215,175,.2)" }),
+        P("shape", "20%", "74%", "34%", "7%", { c1: "#c79a70", c2: "#7a4e34", round: true, radius: "50%" }),
+        P("flat", "24%", "74.6%", "26%", "1%", { c1: "rgba(255,235,215,.32)", round: true, radius: "50%" }),
+        P("loop", "39.5%", "58%", "8%", "12%", { c1: "#a56945", frame: "7px" }),
+        P("shape", "25%", "50%", "17%", "24%", { c1: "#a86b48", c2: "#5c3522", round: true, radius: "12% 12% 42% 42% / 10% 10% 30% 30%" }),
+        P("flat", "27.4%", "54%", "1.8%", "13%", { c1: "rgba(255,235,215,.16)", round: true, radius: "50%" }),
+        P("shape", "24.4%", "46.5%", "18.2%", "6%", { c1: "#d7a882", c2: "#8a5638", round: true, radius: "50%" }),
+        P("shape", "26.4%", "48%", "14.2%", "3.6%", { c1: "#4a2718", c2: "#2a140c", round: true, radius: "50%" }),
+        P("flat", "29%", "48.5%", "6%", "0.9%", { c1: "rgba(255,220,190,.28)", round: true, radius: "50%" }),
+        P("shape", "47%", "72.5%", "6.4%", "3.8%", { c1: "#d9a468", c2: "#9c6a3c", round: true, radius: "50%" })
       ],
-      near: [], weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "11%", w: "22%", y: "52%" })]
+      near: [
+        P("shape", 0, "88%", "100%", "12%", { c1: "rgba(36,22,15,.5)", c2: "rgba(16,10,6,.86)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "27%", w: "13%", y: "44%" })]
     }
   },
   {
@@ -3091,14 +3304,29 @@ const SCENES = [
       mid: [
         P("flat", "6%", "10%", "1.6%", "74%", { c1: "rgba(75,130,100,.45)" }),
         P("flat", "10%", "18%", "1.2%", "66%", { c1: "rgba(95,150,115,.38)" }),
-        P("shape", "14%", "50%", "72%", "34%", { c1: "rgba(95,160,145,.35)", c2: "rgba(55,120,105,.48)", round: true, radius: "48% 52% 46% 54% / 44% 48% 52% 56%" }),
+        P("shape", "12%", "47%", "76%", "38%", { c1: "rgba(170,185,155,.45)", c2: "rgba(115,135,110,.3)", round: true, radius: "48% 52% 46% 54% / 44% 48% 52% 56%" }),
+        P("shape", "14.5%", "50%", "71%", "33%", { c1: "rgba(95,175,160,.55)", c2: "rgba(42,112,112,.62)", round: true, radius: "48% 52% 46% 54% / 44% 48% 52% 56%" }),
+        P("flat", "21%", "54%", "16%", "1.8%", { c1: "rgba(225,250,244,.4)", round: true, radius: "50%" }),
+        P("flat", "58%", "76%", "18%", "1.4%", { c1: "rgba(220,248,240,.28)", round: true, radius: "50%" }),
         P("ring", "32%", "58%", "18%", null, { c1: "rgba(230,250,242,.65)", frame: "2px", dur: "7s" }),
-        P("ring", "54%", "64%", "14%", null, { c1: "rgba(230,250,242,.55)", frame: "2px", dur: "9s", delay: "-4s" })
+        P("ring", "54%", "64%", "14%", null, { c1: "rgba(230,250,242,.55)", frame: "2px", dur: "9s", delay: "-4s" }),
+        P("shape", "21.2%", "59.4%", "3.4%", "4.4%", { c1: "#e8804e", c2: "#c95f3a", clip: "polygon(100% 50%, 0 0, 0 100%)" }),
+        P("shape", "24%", "58.6%", "11%", "5.4%", { c1: "#f6a066", c2: "#d8663a", round: true, radius: "50%" }),
+        P("flat", "29%", "60%", "2.8%", "1.6%", { c1: "rgba(255,242,228,.85)", round: true, radius: "50%" }),
+        P("flat", "26.4%", "59.8%", "1.5%", "1.2%", { c1: "rgba(90,45,30,.55)", round: true, radius: "50%" }),
+        P("shape", "61%", "67.6%", "3%", "4%", { c1: "#f0d8c6", c2: "#d9b89e", clip: "polygon(0 50%, 100% 0, 100% 100%)" }),
+        P("shape", "52%", "67%", "9.6%", "4.8%", { c1: "#fbf2e6", c2: "#e2cdb6", round: true, radius: "50%" }),
+        P("flat", "55.6%", "67.8%", "2.6%", "1.5%", { c1: "#e0694a", round: true, radius: "50%" }),
+        P("flat", "54.4%", "68.6%", "1.3%", "1%", { c1: "rgba(70,50,40,.55)", round: true, radius: "50%" }),
+        P("shape", "38.4%", "73.4%", "2.4%", "2.8%", { c1: "#f0b45a", c2: "#c9873c", clip: "polygon(100% 50%, 0 0, 0 100%)" }),
+        P("shape", "40.4%", "73%", "6.4%", "3.4%", { c1: "#ffd27a", c2: "#e09a48", round: true, radius: "50%" })
       ],
       near: [
         P("shape", "68%", "77%", "14%", "8%", { c1: "#9aaea3", c2: "#6d8277", round: true, radius: "50%", o: ".9" }),
         P("shape", "56%", "84%", "8%", "5%", { c1: "#8fa398", c2: "#63786e", round: true, radius: "50%", o: ".75" }),
-        P("bloom", "22%", "70%", "8%", null, { c1: "#e8a0a8", petal: "rgba(255,225,230,.9)" }),
+        P("flat", "64%", "68%", "9%", "3.4%", { c1: "rgba(95,140,100,.7)", round: true, radius: "50%" }),
+        P("bloom", "22%", "69%", "6.4%", null, { c1: "#e8a0a8", petal: "rgba(255,225,230,.9)" }),
+        P("flat", "24.4%", "73.2%", "5.4%", "2%", { c1: "rgba(95,140,100,.6)", round: true, radius: "50%" }),
         P("shape", 0, "84%", "100%", "16%", { c1: "rgba(150,175,155,.2)", c2: "rgba(120,150,130,.32)" })
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "petals", c1: "rgba(255,205,215,.85)" })]
@@ -3169,18 +3397,42 @@ const SCENES = [
         P("frame", "58%", "10%", "30%", "34%", { frame: "7px", c1: "rgba(150,110,50,.35)", c2: "rgba(255,248,220,.85)", c3: "rgba(240,210,150,.5)" }),
         P("cross", "58%", "10%", "30%", "34%", { bar: "2px", c1: "rgba(150,110,50,.35)" }),
         P("beam", "52%", "16%", "34%", "58%", { c1: "rgba(255,230,160,.28)", clip: "polygon(46% 0, 66% 0, 100% 100%, 0 100%)", blur: "8px" }),
+        P("shape", "10%", "22%", "30%", "2.2%", { c1: "#b08a54", c2: "#87663a", round: true, radius: "4px" }),
+        P("shape", "12.5%", "15.5%", "5%", "6.8%", { c1: "#f0d4a8", c2: "#c0904e", round: true, radius: "22% 22% 12% 12%" }),
+        P("flat", "12.2%", "14.4%", "5.6%", "1.6%", { c1: "#8a6a40", round: true, radius: "4px" }),
+        P("shape", "19%", "17.6%", "4.4%", "4.8%", { c1: "#e8b87a", c2: "#b07e40", round: true, radius: "24% 24% 12% 12%" }),
+        P("flat", "18.8%", "16.6%", "4.8%", "1.4%", { c1: "#6e563a", round: true, radius: "4px" }),
+        P("shape", "25.4%", "16.4%", "4.8%", "6%", { c1: "#d8e0b8", c2: "#9aa878", round: true, radius: "26% 26% 12% 12%" }),
+        P("bloom", "24.6%", "10%", "6.4%", null, { c1: "#e8c878", petal: "rgba(170,200,130,.9)", o: ".9" }),
         P("flat", 0, "70%", "100%", "3%", { c1: "rgba(150,110,50,.22)" }),
-        P("shape", "22%", "59%", "14%", "14%", { c1: "#e8dcc0", c2: "#b8a888", round: true, radius: "40% 40% 30% 30% / 60% 60% 20% 20%" }),
-        P("flat", "18%", "61%", "3%", "2%", { c1: "#b8a888", round: true, radius: "50%" }),
-        P("flat", "24%", "63%", "8%", "0.8%", { c1: "rgba(255,255,255,.5)" })
+        P("loop", "28.2%", "53.4%", "5.6%", null, { c1: "#8a7a5c", frame: "2.4px" }),
+        P("shape", "24%", "58%", "14%", "13.5%", { c1: "#efe3c8", c2: "#b09e7c", round: true, radius: "44% 44% 28% 28% / 62% 62% 18% 18%" }),
+        P("shape", "37.4%", "61%", "5%", "5.4%", { c1: "#e0d4b8", c2: "#a89674", clip: "polygon(0 30%, 100% 0, 100% 34%, 0 62%)" }),
+        P("orb", "29.6%", "56.6%", "2.8%", null, { c1: "#fff4d8", c2: "#c8b68e", glow: "6px" }),
+        P("flat", "26%", "62%", "9%", "0.8%", { c1: "rgba(255,255,255,.5)" }),
+        P("orb", "63.4%", "62.4%", "4.6%", null, { c1: "#ffb45a", c2: "#e08a3a", glow: "10px" }),
+        P("orb", "67.6%", "62%", "4.4%", null, { c1: "#f07a5a", c2: "#c04a3a", glow: "10px" }),
+        P("orb", "71.6%", "63.2%", "4%", null, { c1: "#c8d67a", c2: "#8aa254", glow: "10px" }),
+        P("shape", "61%", "66.4%", "16%", "6%", { c1: "#dcb98c", c2: "#9c7a52", round: true, radius: "8% 8% 48% 48% / 10% 10% 90% 90%" }),
+        P("flat", "62%", "66.2%", "14%", "1.2%", { c1: "rgba(255,245,220,.5)", round: true, radius: "999px" }),
+        P("flat", "69%", "35.4%", "7%", "6.6%", { c1: "#c98a62", c2: "#8a5a3a", round: true, radius: "18% 18% 42% 42%" }),
+        P("shape", "68.6%", "30.4%", "8%", "6.4%", { c1: "#8ab878", c2: "#4e8a58", clip: CLIP.leaf })
       ],
       near: [
-        P("shape", 0, "73%", "100%", "27%", { c1: "#d8c8a0", c2: "#b8a478" }),
+        P("shape", 0, "73%", "100%", "27%", { c1: "#dccca4", c2: "#b6a276" }),
+        P("flat", 0, "73%", "100%", "0.7%", { c1: "rgba(255,248,225,.55)" }),
+        P("flat", "4%", "78%", "22%", "8%", { c1: "rgba(120,90,40,.14)", round: true, radius: "6px" }),
+        P("flat", "4%", "88%", "22%", "7%", { c1: "rgba(120,90,40,.1)", round: true, radius: "6px" }),
+        P("flat", "14.2%", "81.4%", "1.6%", "1.4%", { c1: "rgba(100,75,35,.4)", round: true, radius: "50%" }),
+        P("flat", "14.2%", "91%", "1.6%", "1.4%", { c1: "rgba(100,75,35,.35)", round: true, radius: "50%" }),
         P("flat", "10%", "76%", "22%", "4%", { c1: "rgba(120,90,40,.12)", round: true, radius: "50%" }),
         P("bloom", "8%", "10%", "8%", null, { c1: "#a8c49a", petal: "rgba(150,190,130,.8)", o: ".85" }),
         P("flat", "11.5%", "8%", "0.4%", "6%", { c1: "rgba(90,120,70,.4)" })
       ],
-      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "22%", w: "14%", y: "54%" })]
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "steam", x: "22%", w: "14%", y: "54%" }),
+        P("weather", 0, 0, null, null, { kind: "dust", y: "52%", c1: "rgba(255,225,170,.55)" })
+      ]
     }
   },
   {
@@ -3348,16 +3600,35 @@ const SCENES = [
         P("line", 0, "52%", "100%", "2px", { c1: "rgba(170,210,230,.28)" }),
         P("water", 0, "54%", "100%", "46%", { c1: "rgba(160,210,230,.07)", gap: "22px" }),
         P("shape", 0, "56%", "100%", "44%", { c1: "rgba(10,30,40,.3)", c2: "rgba(5,20,28,.6)" }),
-        P("flat", "20%", "66%", "60%", "4%", { c1: "rgba(110,90,70,.8)" }),
-        P("flat", "22%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.8)" }),
-        P("flat", "47%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.8)" }),
-        P("flat", "72%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.8)" }),
-        P("flat", "76%", "44%", "1%", "26%", { c1: "rgba(60,70,75,.9)" }),
+        P("ring", "56%", "60%", "7%", null, { c1: "rgba(180,220,240,.35)", frame: "1.4px", dur: "5s" }),
+        P("ring", "64%", "68%", "5%", null, { c1: "rgba(180,220,240,.3)", frame: "1.4px", dur: "7s", delay: "-3s" }),
+        P("ring", "48%", "74%", "6%", null, { c1: "rgba(180,220,240,.26)", frame: "1.4px", dur: "6s", delay: "-1.5s" }),
+        P("flat", "84%", "50%", "0.8%", "8%", { c1: "rgba(255,220,160,.22)" }),
+        P("orb", "83.4%", "46%", "1.8%", null, { c1: "#ffe8b8", c2: "#f0b060", glow: "12px" }),
+        P("flat", "89%", "52%", "0.6%", "6%", { c1: "rgba(255,220,160,.18)" }),
+        P("orb", "88.4%", "48%", "1.5%", null, { c1: "#ffe8b8", c2: "#f0b060", glow: "10px" }),
+        P("shape", "12%", "52.4%", "20%", "2.4%", { c1: "#6a5140", c2: "#3e2e22", round: true, radius: "4px" }),
+        P("shape", "12%", "60%", "20%", "3.4%", { c1: "#755a46", c2: "#46342a", round: true, radius: "4px" }),
+        P("flat", "14%", "63.4%", "1.4%", "12.6%", { c1: "rgba(45,32,24,.85)" }),
+        P("flat", "28.6%", "63.4%", "1.4%", "12.6%", { c1: "rgba(45,32,24,.85)" }),
+        P("flat", "20%", "66%", "60%", "4%", { c1: "rgba(110,90,70,.85)" }),
+        P("rail", "20%", "66%", "60%", "4%", { c1: "rgba(60,45,35,.4)", gap: "22px" }),
+        P("flat", "20%", "66%", "60%", "0.6%", { c1: "rgba(235,220,200,.32)" }),
+        P("flat", "22%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.85)" }),
+        P("flat", "47%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.85)" }),
+        P("flat", "72%", "70%", "2.4%", "12%", { c1: "rgba(80,65,50,.85)" }),
+        P("beam", "71.6%", "42%", "11%", "24%", { c1: "rgba(255,225,165,.22)", clip: "polygon(50% 0, 100% 100%, 0 100%)", blur: "9px" }),
+        P("flat", "76%", "44%", "1.1%", "26%", { c1: "rgba(60,70,75,.95)" }),
+        P("flat", "75.4%", "42.4%", "2.2%", "1.2%", { c1: "rgba(60,70,75,.95)", round: true, radius: "4px" }),
         P("orb", "74.6%", "40%", "3.8%", null, { c1: "rgba(255,230,170,.95)", c2: "rgba(240,170,90,.4)", glow: "36px" })
       ],
       near: [
+        P("rail", 0, "60%", "100%", "4%", { c1: "rgba(80,95,105,.28)", gap: "40px" }),
         P("rows", 0, "80%", "100%", "20%", { c1: "rgba(60,50,40,.35)", gap: "14px" }),
-        P("shape", 0, "92%", "100%", "8%", { c1: "rgba(10,16,20,.6)", c2: "rgba(5,8,10,.9)" })
+        P("shape", 0, "92%", "100%", "8%", { c1: "rgba(10,16,20,.6)", c2: "rgba(5,8,10,.9)" }),
+        P("shape", "2%", "74%", "5%", "18%", { c1: "#1c2c30", c2: "#0c181c", clip: CLIP.grass, o: ".9" }),
+        P("shape", "8%", "78%", "4%", "14%", { c1: "#223438", c2: "#0e1c20", clip: CLIP.grass, o: ".85" }),
+        P("shape", "91%", "76%", "5%", "16%", { c1: "#1c2c30", c2: "#0c181c", clip: CLIP.grass, o: ".88" })
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "rain" })]
     }
@@ -3371,15 +3642,30 @@ const SCENES = [
         P("patch", "60%", "10%", "34%", "26%", { c1: "rgba(140,150,255,.1)", blur: "30px" })
       ],
       mid: [
-        P("shape", 0, "70%", "100%", "30%", { c1: "rgba(16,24,48,.5)", c2: "rgba(6,10,24,.85)", clip: CLIP.hills }),
-        P("meteor", "60%", "18%", "16%", "2px", { c1: "rgba(220,230,255,.9)", dur: "9s", delay: "-2s" }),
-        P("meteor", "30%", "8%", "12%", "1.6px", { c1: "rgba(200,215,255,.8)", dur: "12s", delay: "-6s" }),
-        P("meteor", "76%", "32%", "10%", "1.4px", { c1: "rgba(255,240,200,.8)", dur: "14s", delay: "-10s" })
+        P("shape", 0, "62%", "100%", "38%", { c1: "rgba(28,38,76,.45)", c2: "rgba(10,16,38,.8)", clip: CLIP.hills }),
+        P("shape", 0, "70%", "100%", "30%", { c1: "rgba(16,24,48,.55)", c2: "rgba(6,10,24,.88)", clip: CLIP.hills }),
+        P("shape", "30%", "82%", "40%", "9%", { c1: "rgba(90,115,200,.3)", c2: "rgba(25,38,85,.45)", round: true, radius: "50%" }),
+        P("flat", "44%", "84%", "12%", "0.9%", { c1: "rgba(210,225,255,.35)", round: true, radius: "999px" }),
+        P("flat", "49%", "86%", "6%", "0.8%", { c1: "rgba(190,210,255,.28)", round: true, radius: "999px" }),
+        P("line", "14%", "22%", "10%", "1px", { c1: "rgba(200,215,255,.3)" }),
+        P("line", "25%", "15.4%", "7%", "1px", { c1: "rgba(200,215,255,.26)" }),
+        P("orb", "22.4%", "20%", "1.2%", null, { c1: "#ffffff", c2: "#b9c6ff", glow: "12px" }),
+        P("orb", "18%", "15%", "0.9%", null, { c1: "#ffffff", c2: "#b9c6ff", glow: "10px" }),
+        P("orb", "30.4%", "22.4%", "0.9%", null, { c1: "#ffffff", c2: "#cfe0ff", glow: "10px" }),
+        P("shape", "66%", "68%", "14%", "11%", { c1: "#1e2a56", c2: "#0c1228", clip: CLIP.tent }),
+        P("flat", "72.4%", "78%", "1.2%", "1%", { c1: "rgba(6,10,22,.8)" }),
+        P("orb", "63.4%", "75.6%", "2.6%", null, { c1: "#ffe0a8", c2: "#e89a50", glow: "20px" }),
+        P("shape", "38%", "68%", "4%", "28%", { c1: "#0e1626", c2: "#141f36", clip: CLIP.pine, o: ".9" }),
+        P("shape", "46%", "72%", "3%", "24%", { c1: "#0e1626", c2: "#141f36", clip: CLIP.pine, o: ".85" }),
+        P("meteor", "60%", "18%", "16%", "2.4px", { c1: "rgba(225,235,255,.95)", dur: "9s", delay: "-2s" }),
+        P("meteor", "30%", "8%", "12%", "1.8px", { c1: "rgba(200,215,255,.85)", dur: "12s", delay: "-6s" }),
+        P("meteor", "76%", "32%", "10%", "1.6px", { c1: "rgba(255,240,200,.85)", dur: "14s", delay: "-10s" })
       ],
       near: [
-        P("flat", 0, "86%", "100%", "14%", { c1: "rgba(5,9,18,.85)" }),
-        P("kelp", "4%", "74%", "5%", "26%", { c1: "rgba(10,18,30,.9)", c2: "rgba(14,24,40,.8)", clip: CLIP.grass, dur: "7s" }),
-        P("kelp", "10%", "78%", "3.6%", "22%", { c1: "rgba(10,18,30,.85)", c2: "rgba(14,24,40,.7)", clip: CLIP.grass, dur: "9s", delay: "-3s" })
+        P("flat", 0, "90%", "100%", "10%", { c1: "rgba(4,8,16,.92)" }),
+        P("kelp", "4%", "70%", "5%", "22%", { c1: "rgba(8,14,26,.95)", c2: "rgba(14,24,40,.8)", clip: CLIP.grass, dur: "7s" }),
+        P("kelp", "10%", "74%", "3.6%", "18%", { c1: "rgba(8,14,26,.9)", c2: "rgba(14,24,40,.7)", clip: CLIP.grass, dur: "9s", delay: "-3s" }),
+        P("kelp", "88%", "72%", "4.6%", "20%", { c1: "rgba(8,14,26,.9)", c2: "rgba(14,24,40,.7)", clip: CLIP.grass, dur: "8s", delay: "-5s" })
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "60%", c1: "rgba(200,210,255,.6)" })]
     }
@@ -3648,12 +3934,27 @@ const SCENES = [
         P("line", 0, "58%", "100%", "2px", { c1: "rgba(120,220,210,.45)" }),
         P("water", 0, "60%", "100%", "40%", { c1: "rgba(120,220,210,.12)", gap: "24px" }),
         P("shape", 0, "60%", "100%", "40%", { c1: "rgba(80,170,165,.10)", c2: "rgba(40,120,120,.28)" }),
-        P("beam", "40%", "60%", "24%", "40%", { c1: "rgba(220,255,250,.18)", clip: "polygon(35% 0,65% 0,100% 100%,0 100%)", blur: "10px" })
+        P("beam", "40%", "60%", "24%", "40%", { c1: "rgba(220,255,250,.18)", clip: "polygon(35% 0,65% 0,100% 100%,0 100%)", blur: "10px" }),
+        P("flat", "30%", "20%", "14%", "4%", { c1: "rgba(255,255,255,.6)", round: true, radius: "50%" }),
+        P("flat", "34%", "17.6%", "8%", "3.4%", { c1: "rgba(255,255,255,.55)", round: true, radius: "50%" }),
+        P("flat", "56%", "26%", "10%", "3%", { c1: "rgba(255,255,255,.45)", round: true, radius: "50%" }),
+        P("shape", "45%", "20%", "6%", "3%", { c1: "rgba(255,255,255,.85)", clip: "polygon(0 70%, 50% 0, 100% 70%, 50% 40%)" }),
+        P("shape", "56%", "15%", "4.4%", "2.4%", { c1: "rgba(255,255,255,.78)", clip: "polygon(0 70%, 50% 0, 100% 70%, 50% 40%)" })
       ],
       near: [
         P("shape", "0%", "6%", "100%", "16%", { c1: "#d8c7a0", c2: "#b89f74", clip: CLIP.awning, o: ".9" }),
-        P("flat", "10%", "82%", "24%", "5%", { c1: "rgba(120,90,60,.18)", round: true, radius: "50%" }),
-        P("shape", 0, "88%", "100%", "12%", { c1: "rgba(120,170,160,.12)", c2: "rgba(80,130,125,.25)" })
+        P("shape", 0, "86%", "100%", "14%", { c1: "#dccba6", c2: "#b39a70" }),
+        P("flat", 0, "86%", "100%", "0.8%", { c1: "rgba(255,248,225,.5)" }),
+        P("flat", "29.4%", "36%", "0.8%", "50%", { c1: "rgba(240,232,214,.85)" }),
+        P("shape", "19%", "31%", "21%", "14%", { c1: "#f6e8c8", c2: "#e8b06a", clip: "polygon(50% 0, 100% 100%, 0 100%)" }),
+        P("flat", "22%", "31%", "15%", "14%", { c1: "rgba(214,130,96,.45)", clip: "polygon(50% 0, 100% 100%, 0 100%)", o: ".7" }),
+        P("shape", "6%", "66%", "17%", "5%", { c1: "#f2e6c8", c2: "#c9a878", round: true, radius: "8px" }),
+        P("shape", "6%", "58%", "5%", "10%", { c1: "#f2e6c8", c2: "#c9a878", round: true, radius: "8px 8px 4px 4px" }),
+        P("flat", "8%", "71%", "1.2%", "15%", { c1: "rgba(120,95,60,.55)" }),
+        P("flat", "20.4%", "71%", "1.2%", "15%", { c1: "rgba(120,95,60,.55)" }),
+        P("shape", "66%", "77.6%", "4.4%", "8.4%", { c1: "rgba(252,242,206,.85)", c2: "rgba(240,180,90,.75)", round: true, radius: "10% 10% 34% 34%" }),
+        P("flat", "67.4%", "72%", "0.6%", "7%", { c1: "rgba(230,110,90,.8)" }),
+        P("flat", "10%", "82%", "24%", "5%", { c1: "rgba(120,90,60,.16)", round: true, radius: "50%" })
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "bubbles", c1: "rgba(200,250,245,.7)" })]
     }
@@ -3752,8 +4053,525 @@ const SCENES = [
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "snow" })]
     }
+  },
+  {
+    id: "glasshouse-morning", category: "home", name: "glasshouse morning", swatch: "#7fae7a", ambience: "rain",
+    preview: "linear-gradient(135deg, #f4f7ea, #cfe3c6 58%, #7fae7a)", hint: "rain on glass, green all around", halo: .26, light: true,
+    layers: {
+      far: [
+        P("orb", "74%", "10%", "16%", null, { c1: "#fffbe8", c2: "#e8d59a", glow: "70px" }),
+        P("patch", "10%", "18%", "34%", "22%", { c1: "rgba(255,255,245,.5)", blur: "24px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("frame", "6%", "10%", "88%", "68%", { frame: "5px", c1: "rgba(115,150,110,.32)", c2: "rgba(245,252,238,.42)", c3: "rgba(205,228,196,.34)" }),
+        P("rail", "6%", "10%", "88%", "68%", { c1: "rgba(115,150,110,.18)", gap: "52px" }),
+        P("cross", "6%", "10%", "88%", "68%", { bar: "2px", bx: "50%", by: "52%", c1: "rgba(115,150,110,.18)" }),
+        P("beam", "58%", "14%", "26%", "64%", { c1: "rgba(255,250,210,.24)", clip: "polygon(22% 0, 58% 0, 100% 100%, 0 100%)", blur: "8px" }),
+        P("shape", "12%", "62%", "18%", "16%", { c1: "rgba(86,140,88,.55)", c2: "rgba(42,95,62,.75)", clip: CLIP.leaf }),
+        P("shape", "76%", "56%", "16%", "22%", { c1: "rgba(96,150,92,.5)", c2: "rgba(42,95,62,.72)", clip: CLIP.leaf }),
+        P("shape", "64%", "66%", "10%", "14%", { c1: "rgba(120,165,100,.55)", c2: "rgba(55,110,70,.72)", clip: CLIP.leaf }),
+        P("bloom", "34%", "56%", "7%", null, { c1: "#e8b06a", petal: "rgba(255,245,225,.9)", o: ".85" }),
+        P("bloom", "46%", "68%", "5%", null, { c1: "#e8b06a", petal: "rgba(255,245,225,.88)", o: ".8" })
+      ],
+      near: [
+        P("rows", 0, "72%", "100%", "28%", { c1: "rgba(90,135,85,.16)", gap: "12px" }),
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(105,145,95,.22)", c2: "rgba(55,95,65,.4)" }),
+        P("shape", "8%", "68%", "6%", "18%", { c1: "#6f9a70", c2: "#3e6f52", clip: CLIP.grass, o: ".85" }),
+        P("shape", "52%", "64%", "8%", "22%", { c1: "#7aa678", c2: "#43755a", clip: CLIP.grass, o: ".85" }),
+        P("shape", "88%", "70%", "6%", "16%", { c1: "#6f9a70", c2: "#3e6f52", clip: CLIP.grass, o: ".8" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "rain" })]
+    }
+  },
+  {
+    id: "bakery-dawn", category: "home", name: "bakery before dawn", swatch: "#f2b36b", ambience: "cafe",
+    preview: "linear-gradient(135deg, #1c120d, #6b3f22 55%, #f2b36b)", hint: "warm bread, blue hour", halo: .16,
+    layers: {
+      far: [
+        P("orb", "72%", "12%", "14%", null, { c1: "#ffe7bc", c2: "#d98e48", glow: "64px" }),
+        P("patch", "50%", "22%", "40%", "30%", { c1: "rgba(255,190,120,.18)", blur: "28px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("frame", "54%", "12%", "32%", "38%", { frame: "6px", c1: "rgba(120,75,42,.5)", c2: "rgba(90,120,150,.35)", c3: "rgba(35,50,75,.5)" }),
+        P("cross", "54%", "12%", "32%", "38%", { bar: "2px", c1: "rgba(120,75,42,.4)" }),
+        P("shape", "8%", "40%", "54%", "8%", { c1: "#5a3520", c2: "#321c10", round: true, radius: "6px" }),
+        P("shape", "12%", "55%", "50%", "9%", { c1: "#4a2b19", c2: "#2a170d", round: true, radius: "6px" }),
+        P("shape", "16%", "30%", "4%", "24%", { c1: "rgba(120,75,42,.5)", c2: "rgba(70,40,22,.7)" }),
+        P("shape", "50%", "30%", "4%", "24%", { c1: "rgba(120,75,42,.5)", c2: "rgba(70,40,22,.7)" }),
+        P("shape", "10%", "68%", "54%", "20%", { c1: "#6b4328", c2: "#3a2213" }),
+        P("flat", "8%", "68%", "58%", "2.4%", { c1: "rgba(230,180,120,.34)" }),
+        P("shape", "16%", "33%", "12%", "7%", { c1: "#e0a05c", c2: "#a5652f", round: true, radius: "50% 50% 40% 40%" }),
+        P("shape", "32%", "34%", "11%", "6%", { c1: "#d99a58", c2: "#9e5f2c", round: true, radius: "50% 50% 40% 40%" }),
+        P("shape", "44%", "33%", "10%", "7%", { c1: "#e6a862", c2: "#a5652f", round: true, radius: "50% 50% 40% 40%" }),
+        P("shape", "25%", "58%", "13%", "6%", { c1: "#d99a58", c2: "#9e5f2c", round: true, radius: "50% 50% 40% 40%" }),
+        P("patch", "12%", "28%", "48%", "20%", { c1: "rgba(255,190,110,.16)", blur: "18px" })
+      ],
+      near: [
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(80,45,24,.6)", c2: "rgba(30,16,8,.85)" }),
+        P("shape", "70%", "70%", "20%", "12%", { c1: "#c98a4c", c2: "#7a4b26", round: true, radius: "10% 10% 45% 45%" }),
+        P("shape", "74%", "64%", "12%", "8%", { c1: "#e2a760", c2: "#a5652f", round: true, radius: "50% 50% 40% 40%" })
+      ],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "steam", x: "12%", w: "44%", y: "28%" }),
+        P("weather", 0, 0, null, null, { kind: "dust", y: "44%", c1: "rgba(255,214,150,.55)" })
+      ]
+    }
+  },
+  {
+    id: "orchard-hammock", category: "nature", name: "orchard hammock", swatch: "#88a858", ambience: "wind",
+    preview: "linear-gradient(135deg, #f2f4df, #cfe0a8 56%, #88a858)", hint: "dappled shade, slow sway", halo: .30, light: true,
+    layers: {
+      far: [
+        P("orb", "70%", "10%", "18%", null, { c1: "#fff9dc", c2: "#e8d58c", glow: "80px" }),
+        P("patch", "8%", "16%", "32%", "18%", { c1: "rgba(255,255,240,.5)", blur: "24px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("shape", 0, "60%", "100%", "40%", { c1: "rgba(145,165,100,.22)", c2: "rgba(95,120,65,.4)", clip: CLIP.hills }),
+        P("shape", "14%", "34%", "3.4%", "44%", { c1: "#7a6248", c2: "#543f2f" }),
+        P("shape", "80%", "30%", "3.8%", "48%", { c1: "#7a6248", c2: "#543f2f" }),
+        P("shape", "8%", "18%", "24%", "26%", { c1: "rgba(120,160,85,.55)", c2: "rgba(70,110,55,.72)", round: true, radius: "50%" }),
+        P("shape", "70%", "14%", "26%", "28%", { c1: "rgba(130,170,90,.5)", c2: "rgba(75,115,58,.72)", round: true, radius: "50%" }),
+        P("bloom", "18%", "28%", "7%", null, { c1: "#f0cbd0", petal: "rgba(255,245,245,.92)", o: ".88" }),
+        P("bloom", "32%", "20%", "6%", null, { c1: "#f0cbd0", petal: "rgba(255,245,245,.9)", o: ".82" }),
+        P("bloom", "78%", "26%", "8%", null, { c1: "#f0cbd0", petal: "rgba(255,245,245,.92)", o: ".86" }),
+        P("line", "15%", "46.6%", "14%", "2px", { c1: "rgba(120,95,65,.55)" }),
+        P("line", "15%", "58.6%", "13%", "2px", { c1: "rgba(120,95,65,.5)" }),
+        P("line", "71%", "44.6%", "13%", "2px", { c1: "rgba(120,95,65,.55)" }),
+        P("line", "72%", "56.6%", "12%", "2px", { c1: "rgba(120,95,65,.5)" }),
+        P("shape", "27.4%", "53%", "44%", "13%", { c1: "#efd9a2", c2: "#c39e60", round: true, radius: "0 0 50% 50% / 0 0 100% 100%" }),
+        P("line", "38%", "57%", "22%", "2px", { c1: "rgba(150,115,70,.35)" }),
+        P("line", "37%", "60%", "24%", "2px", { c1: "rgba(150,115,70,.3)" }),
+        P("flat", "28.4%", "52.6%", "42%", "2%", { c1: "#d9b87a", round: true, radius: "999px" }),
+        P("shape", "31%", "51.4%", "9%", "5%", { c1: "#f8ecd2", c2: "#d9c49a", round: true, radius: "45% 45% 40% 40%" }),
+        P("flat", "29.4%", "62.4%", "40%", "1.4%", { c1: "rgba(120,95,65,.35)", round: true, radius: "999px" }),
+        P("flat", "35%", "66%", "0.6%", "8%", { c1: "rgba(110,85,58,.5)" }),
+        P("flat", "63%", "65%", "0.6%", "9%", { c1: "rgba(110,85,58,.5)" })
+      ],
+      near: [
+        P("rows", 0, "72%", "100%", "28%", { c1: "rgba(105,140,75,.16)", gap: "16px" }),
+        P("shape", 0, "86%", "100%", "14%", { c1: "rgba(120,155,90,.22)", c2: "rgba(75,110,60,.42)" }),
+        P("shape", "6%", "66%", "6%", "22%", { c1: "#7aa85e", c2: "#4c7d48", clip: CLIP.grass, o: ".82" }),
+        P("shape", "90%", "68%", "6%", "20%", { c1: "#7aa85e", c2: "#4c7d48", clip: CLIP.grass, o: ".8" })
+      ],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "leaves", c1: "rgba(150,185,100,.75)" }),
+        P("weather", 0, 0, null, null, { kind: "petals", c1: "rgba(255,235,235,.8)" })
+      ]
+    }
+  },
+  {
+    id: "cloud-forest", category: "nature", name: "cloud forest", swatch: "#4f9a7a", ambience: "rain",
+    preview: "linear-gradient(135deg, #e8f2e8, #aacfbc 56%, #4f9a7a)", hint: "mist, ferns and falling water", halo: .24, light: true,
+    layers: {
+      far: [
+        P("orb", "74%", "10%", "14%", null, { c1: "#fbfff4", c2: "#cfe6cf", glow: "60px" }),
+        P("patch", "8%", "24%", "36%", "20%", { c1: "rgba(255,255,250,.5)", blur: "28px" }),
+        P("patch", "46%", "40%", "42%", "18%", { c1: "rgba(255,255,250,.36)", blur: "30px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("shape", 0, "44%", "100%", "56%", { c1: "rgba(95,145,120,.24)", c2: "rgba(45,95,78,.52)", clip: CLIP.peaks }),
+        P("shape", "10%", "38%", "20%", "34%", { c1: "rgba(80,135,105,.45)", c2: "rgba(40,90,70,.7)", round: true, radius: "50%" }),
+        P("shape", "64%", "32%", "24%", "40%", { c1: "rgba(85,140,110,.45)", c2: "rgba(40,90,70,.7)", round: true, radius: "50%" }),
+        P("shape", "46%", "26%", "18%", "32%", { c1: "rgba(100,155,120,.4)", c2: "rgba(45,95,75,.65)", round: true, radius: "50%" }),
+        P("beam", "44%", "48%", "10%", "40%", { c1: "rgba(220,250,245,.55)", clip: "polygon(28% 0, 72% 0, 100% 100%, 0 100%)", blur: "2px" }),
+        P("water", "32%", "84%", "36%", "12%", { c1: "rgba(190,240,230,.35)", gap: "10px" }),
+        P("patch", "36%", "78%", "28%", "12%", { c1: "rgba(190,245,235,.26)", blur: "16px" })
+      ],
+      near: [
+        P("shape", 0, "78%", "100%", "22%", { c1: "rgba(50,95,72,.4)", c2: "rgba(24,52,42,.7)" }),
+        P("shape", "4%", "56%", "18%", "26%", { c1: "rgba(85,145,95,.7)", c2: "rgba(38,88,60,.85)", clip: CLIP.leaf }),
+        P("shape", "78%", "58%", "18%", "26%", { c1: "rgba(95,150,98,.65)", c2: "rgba(40,90,62,.85)", clip: CLIP.leaf }),
+        P("shape", "12%", "66%", "5%", "24%", { c1: "#5f9670", c2: "#326a50", clip: CLIP.grass, o: ".85" }),
+        P("shape", "76%", "68%", "5%", "22%", { c1: "#5f9670", c2: "#326a50", clip: CLIP.grass, o: ".85" }),
+        P("bloom", "24%", "68%", "5%", null, { c1: "#e8c878", petal: "rgba(255,248,225,.88)", o: ".82" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "rain" })]
+    }
+  },
+  {
+    id: "riad-courtyard", category: "quiet", name: "riad courtyard", swatch: "#c68a5a", ambience: "wind",
+    preview: "linear-gradient(135deg, #f8efe0, #e9cda6 58%, #c68a5a)", hint: "tiles, water and shade", halo: .22, light: true,
+    layers: {
+      far: [
+        P("patch", "24%", "16%", "52%", "30%", { c1: "rgba(255,250,235,.5)", blur: "28px" }),
+        P("orb", "46%", "12%", "10%", null, { c1: "rgba(255,250,230,.85)", c2: "rgba(245,215,170,.4)", glow: "50px" })
+      ],
+      mid: [
+        P("shape", "2%", "18%", "22%", "72%", { c1: "rgba(215,170,125,.35)", c2: "rgba(145,95,60,.62)", clip: CLIP.arch, o: ".88" }),
+        P("shape", "76%", "18%", "22%", "72%", { c1: "rgba(215,170,125,.35)", c2: "rgba(145,95,60,.62)", clip: CLIP.arch, o: ".88" }),
+        P("shape", "28%", "14%", "44%", "76%", { c1: "rgba(225,185,140,.28)", c2: "rgba(155,105,68,.5)", clip: CLIP.arch, o: ".8" }),
+        P("lattice", "6%", "28%", "18%", "40%", { c1: "rgba(150,100,65,.3)", gap: "22px" }),
+        P("lattice", "76%", "28%", "18%", "40%", { c1: "rgba(150,100,65,.3)", gap: "22px" }),
+        P("flat", "34%", "22%", "0.4%", "14%", { c1: "rgba(150,100,60,.4)" }),
+        P("orb", "32.4%", "27%", "3.4%", null, { c1: "#fff0c8", c2: "#e6a85a", glow: "30px" }),
+        P("flat", "62%", "30%", "0.4%", "12%", { c1: "rgba(150,100,60,.4)" }),
+        P("orb", "60.4%", "35%", "3%", null, { c1: "#fff0c8", c2: "#e6a85a", glow: "26px" }),
+        P("shape", "30%", "74%", "40%", "12%", { c1: "rgba(235,220,200,.45)", c2: "rgba(150,115,85,.4)", round: true, radius: "50%" }),
+        P("water", "34%", "80%", "32%", "8%", { c1: "rgba(140,215,210,.3)", gap: "9px" }),
+        P("ring", "40%", "78%", "20%", null, { c1: "rgba(140,215,210,.35)", frame: "1.6px", dur: "9s" }),
+        P("shape", "8%", "70%", "12%", "16%", { c1: "#b86f52", c2: "#7d4634", round: true, radius: "10% 10% 45% 45%" }),
+        P("shape", "80%", "68%", "12%", "18%", { c1: "#b86f52", c2: "#7d4634", round: true, radius: "10% 10% 45% 45%" }),
+        P("bloom", "10%", "60%", "9%", null, { c1: "#e8a05a", petal: "rgba(255,235,210,.88)", o: ".86" }),
+        P("bloom", "82%", "58%", "9%", null, { c1: "#e8a05a", petal: "rgba(255,235,210,.88)", o: ".84" })
+      ],
+      near: [
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(195,145,100,.5)", c2: "rgba(130,85,55,.75)" }),
+        P("rows", 0, "88%", "100%", "12%", { c1: "rgba(120,80,55,.18)", gap: "10px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "48%", c1: "rgba(255,230,185,.6)" })]
+    }
+  },
+  {
+    id: "rainy-reading-room", category: "quiet", name: "rainy reading room", swatch: "#d9a66a", ambience: "rain",
+    preview: "linear-gradient(135deg, #191410, #4a3526 55%, #d9a66a)", hint: "one lamp, a good book", halo: .14,
+    layers: {
+      far: [
+        P("dots", "54%", "12%", "38%", "44%", DOTS.bokeh),
+        P("patch", "8%", "22%", "34%", "44%", { c1: "rgba(255,200,125,.16)", blur: "26px" }),
+        P("patch", "60%", "20%", "32%", "40%", { c1: "rgba(130,170,205,.12)", blur: "24px" })
+      ],
+      mid: [
+        P("frame", "58%", "12%", "32%", "46%", { frame: "6px", c1: "rgba(90,65,42,.55)", c2: "rgba(45,70,95,.35)", c3: "rgba(20,35,55,.55)" }),
+        P("cross", "58%", "12%", "32%", "46%", { bar: "2px", c1: "rgba(90,65,42,.42)" }),
+        P("shape", "8%", "34%", "30%", "44%", { c1: "#5a3f2a", c2: "#3a2719" }),
+        P("rows", "9%", "38%", "28%", "38%", { c1: "rgba(220,180,120,.2)", gap: "20px" }),
+        P("flat", "10%", "42%", "3%", "7%", { c1: "#a86a4a" }),
+        P("flat", "14%", "42%", "2.4%", "8%", { c1: "#6a8a6a" }),
+        P("flat", "17%", "42%", "3%", "7%", { c1: "#c9a05a" }),
+        P("flat", "21%", "42%", "2.4%", "8%", { c1: "#7a6a9a" }),
+        P("flat", "26%", "42%", "3%", "7%", { c1: "#b86a5a" }),
+        P("flat", "16%", "54%", "10%", "2%", { c1: "rgba(255,225,168,.8)" }),
+        P("beam", "10%", "30%", "38%", "60%", { c1: "rgba(255,200,120,.18)", clip: "polygon(12% 0, 40% 0, 100% 100%, 0 100%)", blur: "10px" }),
+        P("shape", "22%", "62%", "26%", "26%", { c1: "rgba(150,85,55,.85)", c2: "rgba(85,45,28,.92)", round: true, radius: "18% 18% 12% 12% / 22% 22% 10% 10%" }),
+        P("shape", "44%", "54%", "18%", "34%", { c1: "rgba(130,72,45,.88)", c2: "rgba(75,38,24,.95)", round: true, radius: "35% 35% 12% 12% / 24% 24% 8% 8%" }),
+        P("flat", "48%", "76%", "38%", "2.2%", { c1: "rgba(80,50,30,.8)" }),
+        P("flat", "66%", "70%", "0.6%", "6%", { c1: "rgba(80,50,30,.8)" }),
+        P("shape", "64%", "65%", "8%", "6%", { c1: "#c9965a", c2: "#8a5e32", round: true, radius: "40% 40% 10% 10%" }),
+        P("flat", "67%", "68%", "3%", "4%", { c1: "#f0e8d8", round: true, radius: "20% 20% 45% 45%" }),
+        P("orb", "66%", "64%", "5%", null, { c1: "#fff2cc", c2: "#e8b060", glow: "40px" })
+      ],
+      near: [
+        P("shape", "14%", "88%", "72%", "12%", { c1: "rgba(140,75,55,.3)", c2: "rgba(70,35,25,.55)", round: true, radius: "50%" }),
+        P("shape", 0, "92%", "100%", "8%", { c1: "rgba(60,35,22,.5)", c2: "rgba(25,14,8,.85)" }),
+        P("flat", "72%", "88%", "18%", "2%", { c1: "rgba(215,170,110,.6)" }),
+        P("flat", "74%", "84%", "14%", "2.4%", { c1: "rgba(190,140,90,.55)" }),
+        P("flat", "76%", "80%", "10%", "2.4%", { c1: "rgba(160,115,75,.5)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "rain", x: "58%", w: "32%", y: "12%" })]
+    }
+  },
+  {
+    id: "record-shop", category: "city", name: "record shop", swatch: "#f09a86", ambience: "cafe",
+    preview: "linear-gradient(135deg, #160f18, #3f273f 55%, #f09a86)", hint: "crates, crackle and neon", halo: .14,
+    layers: {
+      far: [
+        P("patch", "10%", "18%", "30%", "34%", { c1: "rgba(240,120,180,.18)", blur: "26px" }),
+        P("patch", "62%", "22%", "30%", "32%", { c1: "rgba(110,200,225,.16)", blur: "26px" }),
+        P("dots", 0, "40%", "100%", "60%", DOTS.bokeh),
+        P("orb", "18%", "10%", "3.4%", null, { c1: "#fff0e8", c2: "#f09a86", glow: "26px" })
+      ],
+      mid: [
+        P("frame", "4%", "20%", "26%", "52%", { frame: "1px", c1: "rgba(240,170,190,.14)", c2: "rgba(45,28,50,.35)", c3: "rgba(20,12,24,.5)" }),
+        P("rail", "4%", "20%", "26%", "52%", { c1: "rgba(240,170,190,.1)", gap: "44px" }),
+        P("shape", "34%", "48%", "26%", "7%", { c1: "#4a2f45", c2: "#2a1928" }),
+        P("shape", "34%", "62%", "26%", "7%", { c1: "#4a2f45", c2: "#2a1928" }),
+        P("flat", "36%", "42%", "5.4%", "5.4%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("ring", "37.4%", "43.4%", "3.4%", null, { c1: "rgba(240,170,190,.35)", frame: "1px" }),
+        P("flat", "44%", "42%", "5.4%", "5.4%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("ring", "45.4%", "43.4%", "3.4%", null, { c1: "rgba(140,210,225,.35)", frame: "1px" }),
+        P("flat", "52%", "42%", "5.4%", "5.4%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("ring", "53.4%", "43.4%", "3.4%", null, { c1: "rgba(245,205,140,.35)", frame: "1px" }),
+        P("shape", "38%", "68%", "46%", "10%", { c1: "#5a3a48", c2: "#321f2c" }),
+        P("flat", "40%", "60%", "4.6%", "4.6%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("flat", "47%", "61%", "4.6%", "4.6%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("flat", "54%", "60%", "4.6%", "4.6%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("flat", "61%", "61%", "4.6%", "4.6%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("flat", "68%", "60%", "4.6%", "4.6%", { c1: "#24141f", round: true, radius: "50%" }),
+        P("shape", "62%", "76%", "26%", "8%", { c1: "#3e2838", c2: "#22141f" }),
+        P("flat", "66%", "70%", "16%", "4.6%", { c1: "#1c1018", round: true, radius: "4px" }),
+        P("flat", "73%", "64%", "0.6%", "7%", { c1: "rgba(220,200,210,.4)" }),
+        P("flat", "69%", "69%", "9%", "5.4%", { c1: "#100810", round: true, radius: "50%" }),
+        P("flat", "72%", "69%", "2.4%", "2.4%", { c1: "#f09a86", round: true, radius: "50%" }),
+        P("neon", "66%", "18%", "18%", "8%", { c1: "rgba(240,140,200,.8)", flick: "7s" })
+      ],
+      near: [
+        P("shape", 0, "86%", "100%", "14%", { c1: "rgba(35,20,32,.62)", c2: "rgba(14,8,14,.9)" }),
+        P("flat", "68%", "88%", "26%", "2%", { c1: "rgba(240,170,190,.2)" }),
+        P("shape", "4%", "76%", "16%", "10%", { c1: "#b86a5a", c2: "#6e3a34", round: true, radius: "10% 10% 0 0" }),
+        P("shape", "8%", "70%", "8%", "8%", { c1: "#5a8a6a", c2: "#2f5a44", clip: CLIP.leaf })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "42%", c1: "rgba(245,190,200,.5)" })]
+    }
+  },
+  {
+    id: "laundromat-night", category: "city", name: "laundromat at night", swatch: "#8fd4d0", ambience: "wind",
+    preview: "linear-gradient(135deg, #0c1418, #214854 55%, #8fd4d0)", hint: "spin cycle lullaby", halo: .12,
+    layers: {
+      far: [
+        P("patch", "14%", "18%", "44%", "40%", { c1: "rgba(150,225,225,.14)", blur: "28px" }),
+        P("patch", "66%", "22%", "24%", "34%", { c1: "rgba(240,210,140,.12)", blur: "24px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("shape", "6%", "34%", "26%", "42%", { c1: "rgba(90,130,140,.4)", c2: "rgba(35,65,78,.72)", round: true, radius: "6px" }),
+        P("shape", "36%", "34%", "26%", "42%", { c1: "rgba(90,130,140,.4)", c2: "rgba(35,65,78,.72)", round: true, radius: "6px" }),
+        P("shape", "66%", "34%", "26%", "42%", { c1: "rgba(90,130,140,.4)", c2: "rgba(35,65,78,.72)", round: true, radius: "6px" }),
+        P("flat", "12%", "50%", "14%", "14%", { c1: "#162a32", round: true, radius: "50%" }),
+        P("flat", "42%", "50%", "14%", "14%", { c1: "#162a32", round: true, radius: "50%" }),
+        P("flat", "72%", "50%", "14%", "14%", { c1: "#162a32", round: true, radius: "50%" }),
+        P("ring", "14%", "52%", "10%", null, { c1: "rgba(165,235,230,.5)", frame: "2px", dur: "6s" }),
+        P("ring", "44%", "52%", "10%", null, { c1: "rgba(165,235,230,.46)", frame: "2px", dur: "7s" }),
+        P("ring", "74%", "52%", "10%", null, { c1: "rgba(165,235,230,.46)", frame: "2px", dur: "6.5s" }),
+        P("shape", "12%", "40%", "3%", "5%", { c1: "#2a4854", c2: "#162a32", round: true, radius: "50%" }),
+        P("shape", "42%", "40%", "3%", "5%", { c1: "#2a4854", c2: "#162a32", round: true, radius: "50%" }),
+        P("shape", "72%", "40%", "3%", "5%", { c1: "#2a4854", c2: "#162a32", round: true, radius: "50%" }),
+        P("flat", "6%", "32%", "86%", "2%", { c1: "rgba(180,225,230,.22)" }),
+        P("neon", "68%", "16%", "20%", "8%", { c1: "rgba(245,215,145,.75)", flick: "9s" }),
+        P("shape", "6%", "76.6%", "88%", "4.4%", { c1: "rgba(64,100,112,.5)", c2: "rgba(28,52,62,.8)", round: true, radius: "6px" }),
+        P("flat", "6%", "76.4%", "88%", "0.8%", { c1: "rgba(180,225,230,.24)", round: true, radius: "999px" })
+      ],
+      near: [
+        P("rows", 0, "82%", "100%", "18%", { c1: "rgba(150,210,215,.1)", gap: "16px" }),
+        P("shape", 0, "92%", "100%", "8%", { c1: "rgba(15,35,42,.55)", c2: "rgba(5,15,20,.9)" }),
+        P("flat", "10%", "77.6%", "22%", "1.6%", { c1: "rgba(45,72,82,.9)", round: true, radius: "4px" }),
+        P("shape", "10%", "82%", "22%", "3%", { c1: "#4a6a76", c2: "#2a444e", round: true, radius: "5px" }),
+        P("flat", "12%", "85%", "1.4%", "7%", { c1: "rgba(30,50,58,.9)" }),
+        P("flat", "28.6%", "85%", "1.4%", "7%", { c1: "rgba(30,50,58,.9)" }),
+        P("flat", "13%", "79.8%", "5.4%", "2%", { c1: "rgba(232,168,168,.75)", round: true, radius: "3px" }),
+        P("flat", "13.6%", "81.2%", "5%", "1.8%", { c1: "rgba(232,224,200,.7)", round: true, radius: "3px" }),
+        P("flat", "19.4%", "79.8%", "5%", "2.4%", { c1: "rgba(160,200,215,.7)", round: true, radius: "3px" }),
+        P("loop", "22.6%", "83.4%", "6.4%", null, { c1: "#b08a62", frame: "2.4px" }),
+        P("shape", "21%", "86%", "10%", "8.4%", { c1: "#c49a6c", c2: "#7e5a3a", round: true, radius: "12% 12% 42% 42%" }),
+        P("flat", "20.6%", "85.4%", "10.8%", "1.6%", { c1: "#d9b488", round: true, radius: "999px" }),
+        P("rows", "21.6%", "88%", "8.8%", "5%", { c1: "rgba(90,60,36,.28)", gap: "8px" })
+      ],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "steam", x: "8%", w: "84%", y: "42%", c1: "rgba(200,240,240,.18)" }),
+        P("weather", 0, 0, null, null, { kind: "dust", y: "40%", c1: "rgba(180,235,235,.45)" }),
+        P("weather", 0, 0, null, null, { kind: "bubbles", x: "10%", w: "80%", y: "76%", c1: "rgba(210,245,245,.55)" })
+      ]
+    }
+  },
+  {
+    id: "planetarium", category: "night", name: "planetarium", swatch: "#b9a7f5", ambience: "night",
+    preview: "linear-gradient(135deg, #070913, #20275a 55%, #b9a7f5)", hint: "a dome full of stars", halo: .18,
+    layers: {
+      far: [
+        P("shape", "2%", "30%", "96%", "86%", { c1: "rgba(30,36,92,.6)", c2: "rgba(5,7,24,.94)", round: true, radius: "50% 50% 0 0 / 78% 78% 0 0" }),
+        P("patch", "26%", "22%", "48%", "40%", { c1: "rgba(120,110,230,.2)", blur: "38px" }),
+        P("ring", "14%", "28%", "72%", null, { c1: "rgba(170,185,255,.14)", frame: "1px", dur: "12s" }),
+        P("ring", "7%", "38%", "22%", null, { c1: "rgba(185,170,255,.4)", frame: "1px", dur: "14s" }),
+        P("orb", "16.4%", "45%", "2.6%", null, { c1: "#ffe0b0", c2: "#c9a8ff", glow: "18px" }),
+        P("ring", "62%", "44%", "24%", null, { c1: "rgba(150,215,255,.34)", frame: "1px", dur: "17s" }),
+        P("orb", "72.6%", "51%", "3%", null, { c1: "#e6f4ff", c2: "#9ec8ff", glow: "20px" })
+      ],
+      mid: [
+        P("dots", "8%", "26%", "84%", "60%", DOTS.stars),
+        P("sweep", "30%", "42%", "54%", "32%", { c1: "rgba(150,205,255,.12)", blur: "20px", dur: "16s" }),
+        P("patch", "34%", "24%", "32%", "30%", { c1: "rgba(140,160,255,.2)", blur: "30px" }),
+        P("beam", "31%", "28%", "38%", "40%", { c1: "rgba(135,160,255,.13)", clip: "polygon(46% 100%, 54% 100%, 100% 0, 0 0)", blur: "30px" }),
+        P("beam", "40%", "36%", "22%", "32%", { c1: "rgba(185,205,255,.16)", clip: "polygon(46% 100%, 54% 100%, 100% 0, 0 0)", blur: "16px" }),
+        P("shape", "46.4%", "65%", "7.2%", "5.4%", { c1: "#4652a0", c2: "#1c2350", round: true, radius: "40% 40% 30% 30%" }),
+        P("orb", "48%", "66%", "4%", null, { c1: "#e6f2ff", c2: "#8ea8e8", glow: "28px" }),
+        P("flat", "48.6%", "70%", "2.8%", "7%", { c1: "#1a2148" }),
+        P("flat", "41%", "77%", "18%", "3.4%", { c1: "#13183a", round: true, radius: "8px" }),
+        P("flat", "45%", "79%", "10%", "1%", { c1: "rgba(180,195,255,.2)", round: true, radius: "999px" }),
+        P("flat", "47%", "61%", "0.8%", "4%", { c1: "rgba(185,200,255,.3)" })
+      ],
+      near: [
+        P("shape", 0, "88%", "100%", "12%", { c1: "rgba(10,14,36,.6)", c2: "rgba(3,5,16,.95)" }),
+        P("shape", "4%", "80%", "20%", "20%", { c1: "rgba(8,11,28,.9)", c2: "rgba(4,6,18,.98)", round: true, radius: "50% 50% 0 0 / 70% 70% 0 0" }),
+        P("shape", "38%", "82%", "24%", "18%", { c1: "rgba(8,11,28,.92)", c2: "rgba(4,6,18,.98)", round: true, radius: "50% 50% 0 0 / 70% 70% 0 0" }),
+        P("shape", "76%", "80%", "20%", "20%", { c1: "rgba(8,11,28,.9)", c2: "rgba(4,6,18,.98)", round: true, radius: "50% 50% 0 0 / 70% 70% 0 0" }),
+        P("line", 0, "80%", "100%", "2px", { c1: "rgba(150,165,255,.16)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "50%", c1: "rgba(175,185,255,.55)" })]
+    }
+  },
+  {
+    id: "fire-lookout", category: "night", name: "fire lookout", swatch: "#f2b56b", ambience: "fire",
+    preview: "linear-gradient(135deg, #0a1418, #2b3a2e 55%, #f2b56b)", hint: "high above the dark trees", halo: .16,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "56%", DOTS.stars),
+        P("orb", "70%", "10%", "12%", null, { c1: "#f4fbff", c2: "#c2d8e2", glow: "64px" }),
+        P("shape", 0, "52%", "100%", "48%", { c1: "rgba(28,48,58,.4)", c2: "rgba(8,18,24,.82)", clip: CLIP.peaks }),
+        P("patch", "18%", "44%", "30%", "26%", { c1: "rgba(240,160,85,.16)", blur: "26px" })
+      ],
+      mid: [
+        P("shape", "4%", "58%", "10%", "34%", { c1: "#0c2028", c2: "#122d2e", clip: CLIP.pine, o: ".9" }),
+        P("shape", "16%", "64%", "7%", "28%", { c1: "#0c2028", c2: "#122d2e", clip: CLIP.pine, o: ".84" }),
+        P("shape", "82%", "56%", "11%", "36%", { c1: "#0c2028", c2: "#122d2e", clip: CLIP.pine, o: ".9" }),
+        P("flat", "42%", "64%", "2%", "28%", { c1: "rgba(40,34,28,.85)" }),
+        P("flat", "55%", "64%", "2%", "28%", { c1: "rgba(40,34,28,.85)" }),
+        P("flat", "38%", "76%", "23%", "1.4%", { c1: "rgba(40,34,28,.7)" }),
+        P("flat", "38%", "68%", "23%", "1.4%", { c1: "rgba(40,34,28,.55)" }),
+        P("shape", "37%", "52%", "24%", "15%", { c1: "#3a2a20", c2: "#1c140f", clip: CLIP.cabin }),
+        P("flat", "34%", "64%", "30%", "2.4%", { c1: "rgba(70,52,36,.9)" }),
+        P("rail", "34%", "52%", "30%", "12%", { c1: "rgba(90,68,45,.45)", gap: "16px" }),
+        P("flat", "43%", "58%", "5%", "6%", { c1: "rgba(255,205,130,.75)", round: true, radius: "10% 10% 0 0" }),
+        P("orb", "43.4%", "56%", "4.2%", null, { c1: "#fff0c8", c2: "#e8a050", glow: "34px" }),
+        P("flat", "56%", "58%", "4%", "5%", { c1: "rgba(255,205,130,.6)", round: true, radius: "10% 10% 0 0" }),
+        P("orb", "56.4%", "56.4%", "3.4%", null, { c1: "#fff0c8", c2: "#e8a050", glow: "26px" }),
+        P("patch", "36%", "50%", "26%", "22%", { c1: "rgba(245,165,85,.2)", blur: "20px" })
+      ],
+      near: [
+        P("shape", 0, "80%", "100%", "20%", { c1: "rgba(12,28,28,.5)", c2: "rgba(4,12,12,.92)" }),
+        P("shape", "0%", "68%", "14%", "32%", { c1: "#091b20", c2: "#10272a", clip: CLIP.pine, o: ".96" }),
+        P("shape", "88%", "70%", "12%", "30%", { c1: "#091b20", c2: "#10272a", clip: CLIP.pine, o: ".96" })
+      ],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "embers", x: "40%", w: "18%", y: "58%", c1: "#ffb56b" }),
+        P("weather", 0, 0, null, null, { kind: "dust", y: "48%", c1: "rgba(255,205,145,.5)" })
+      ]
+    }
+  },
+  {
+    id: "harbor-ferry", category: "water", name: "harbor ferry", swatch: "#8fd8d0", ambience: "waves",
+    preview: "linear-gradient(135deg, #0b2030, #23566a 55%, #8fd8d0)", hint: "salt air and a slow crossing", halo: .2,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "48%", DOTS.stars),
+        P("orb", "74%", "10%", "12%", null, { c1: "#f6fdff", c2: "#b8d9e2", glow: "64px" }),
+        P("patch", "12%", "46%", "36%", "20%", { c1: "rgba(130,205,210,.14)", blur: "26px" }),
+        P("line", 0, "54%", "100%", "2px", { c1: "rgba(165,225,230,.32)" })
+      ],
+      mid: [
+        P("water", 0, "54%", "100%", "46%", { c1: "rgba(140,225,225,.1)", gap: "22px" }),
+        P("shape", 0, "54%", "100%", "46%", { c1: "rgba(10,48,62,.22)", c2: "rgba(4,22,34,.6)" }),
+        P("shape", "74%", "36%", "6%", "19%", { c1: "#16343e", c2: "#0c2028", clip: CLIP.tower }),
+        P("flat", "76.2%", "33%", "1.6%", "3.4%", { c1: "rgba(255,220,150,.6)" }),
+        P("orb", "76.4%", "31%", "2.2%", null, { c1: "#fff4d0", c2: "#ffc870", glow: "24px" }),
+        P("line", "2%", "83%", "24%", "2px", { c1: "rgba(200,240,240,.32)" }),
+        P("line", "4%", "86%", "16%", "2px", { c1: "rgba(200,240,240,.24)" }),
+        P("shape", "8%", "68%", "44%", "13%", { c1: "#e8eeee", c2: "#68858d", round: true, radius: "8% 8% 46% 46% / 10% 10% 92% 92%" }),
+        P("flat", "11%", "77%", "38%", "2%", { c1: "rgba(40,88,102,.5)", round: true, radius: "999px" }),
+        P("shape", "18%", "56%", "28%", "12.6%", { c1: "#f2f5f1", c2: "#9db1b4", round: true, radius: "12% 12% 4% 4%" }),
+        P("flat", "19.4%", "57.6%", "25%", "1.2%", { c1: "rgba(255,255,255,.6)", round: true, radius: "999px" }),
+        P("flat", "21%", "60%", "4.4%", "4.2%", { c1: "rgba(255,215,140,.72)", round: true, radius: "22% 22% 0 0" }),
+        P("flat", "28%", "60%", "4.4%", "4.2%", { c1: "rgba(255,215,140,.68)", round: true, radius: "22% 22% 0 0" }),
+        P("flat", "35%", "60%", "4.4%", "4.2%", { c1: "rgba(255,215,140,.62)", round: true, radius: "22% 22% 0 0" }),
+        P("flat", "41.4%", "60%", "3.4%", "4%", { c1: "rgba(255,215,140,.56)", round: true, radius: "22% 22% 0 0" }),
+        P("shape", "28%", "47.6%", "11%", "9%", { c1: "#dbe4e4", c2: "#8ea3a7", round: true, radius: "16% 16% 4% 4%" }),
+        P("flat", "29.6%", "49.6%", "7.6%", "2.6%", { c1: "rgba(255,215,140,.62)", round: true, radius: "20% 20% 0 0" }),
+        P("flat", "33%", "42.6%", "3.4%", "8%", { c1: "#2a5866", round: true, radius: "24% 24% 8% 8%" }),
+        P("flat", "33%", "45.6%", "3.4%", "1.6%", { c1: "#c96a5a" }),
+        P("line", "25%", "63%", "31%", "2px", { c1: "rgba(225,238,238,.45)" }),
+        P("flat", "27%", "63%", "0.6%", "5%", { c1: "rgba(225,238,238,.35)" }),
+        P("flat", "38%", "63%", "0.6%", "5%", { c1: "rgba(225,238,238,.35)" }),
+        P("flat", "50%", "63%", "0.6%", "5%", { c1: "rgba(225,238,238,.35)" }),
+        P("flat", "54%", "46%", "0.6%", "22%", { c1: "rgba(220,235,235,.55)" }),
+        P("shape", "54.4%", "46%", "4.6%", "2.6%", { c1: "#e8a05a", c2: "#c97a44", clip: "polygon(0 0, 100% 50%, 0 100%)" }),
+        P("loop", "17.6%", "72.4%", "3.2%", null, { c1: "#e8a05a", frame: "2px" }),
+        P("flat", "50%", "34%", "0.4%", "20%", { c1: "rgba(200,215,215,.55)" }),
+        P("orb", "48.6%", "31%", "3.2%", null, { c1: "#fff0c8", c2: "#ffc870", glow: "26px" })
+      ],
+      near: [
+        P("shape", "0%", "84%", "100%", "16%", { c1: "rgba(50,82,92,.5)", c2: "rgba(12,30,40,.9)" }),
+        P("rail", 0, "78%", "100%", "8%", { c1: "rgba(215,230,230,.3)", gap: "34px" }),
+        P("line", 0, "80%", "100%", "2.4px", { c1: "rgba(235,245,245,.45)" }),
+        P("shape", 0, "90%", "100%", "10%", { c1: "rgba(145,220,220,.18)", c2: "rgba(30,75,88,.55)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "44%", c1: "rgba(190,235,235,.5)" })]
+    }
+  },
+  {
+    id: "midnight-pool", category: "water", name: "midnight pool", swatch: "#6fe0d8", ambience: "waves",
+    preview: "linear-gradient(135deg, #041822, #0e4650 55%, #6fe0d8)", hint: "glow on still water", halo: .2,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "52%", DOTS.stars),
+        P("orb", "74%", "10%", "12%", null, { c1: "#f2ffff", c2: "#a8e6e2", glow: "66px" }),
+        P("patch", "18%", "30%", "44%", "32%", { c1: "rgba(90,215,210,.14)", blur: "30px" }),
+        P("lattice", "62%", "20%", "30%", "34%", { c1: "rgba(140,220,225,.16)", gap: "26px" })
+      ],
+      mid: [
+        P("frame", "8%", "55%", "84%", "35%", { frame: "3px", c1: "rgba(165,240,235,.32)", c2: "rgba(30,125,140,.4)", c3: "rgba(8,70,88,.7)", radius: "26px" }),
+        P("water", "10%", "59%", "80%", "29%", { c1: "rgba(170,250,245,.2)", gap: "16px" }),
+        P("flat", "38%", "62%", "1.4%", "26%", { c1: "rgba(200,250,245,.2)" }),
+        P("flat", "60%", "62%", "1.4%", "26%", { c1: "rgba(200,250,245,.2)" }),
+        P("patch", "39%", "57%", "18%", "16%", { c1: "rgba(140,255,245,.22)", blur: "14px" }),
+        P("patch", "58%", "65%", "16%", "14%", { c1: "rgba(140,255,245,.18)", blur: "12px" }),
+        P("ring", "34%", "70%", "24%", null, { c1: "rgba(185,252,246,.36)", frame: "1.8px", dur: "10s" }),
+        P("ring", "58%", "74%", "16%", null, { c1: "rgba(185,252,246,.3)", frame: "1.4px", dur: "8s" }),
+        P("flat", "18%", "57%", "0.7%", "17%", { c1: "rgba(225,250,250,.55)", round: true, radius: "999px" }),
+        P("flat", "26%", "57%", "0.7%", "17%", { c1: "rgba(225,250,250,.55)", round: true, radius: "999px" }),
+        P("flat", "17.4%", "56%", "9.2%", "0.8%", { c1: "rgba(225,250,250,.55)", round: true, radius: "999px" }),
+        P("flat", "18%", "62%", "8.6%", "0.7%", { c1: "rgba(225,250,250,.45)" }),
+        P("flat", "18%", "68%", "8.6%", "0.7%", { c1: "rgba(225,250,250,.4)" }),
+        P("flat", "18%", "74%", "8.6%", "0.7%", { c1: "rgba(225,250,250,.32)" }),
+        P("orb", "46%", "58%", "3.4%", null, { c1: "#eaffff", c2: "#7fe0da", glow: "28px" }),
+        P("orb", "64%", "66%", "2.6%", null, { c1: "#eaffff", c2: "#7fe0da", glow: "24px" }),
+        P("flat", "76%", "64%", "6%", "2.2%", { c1: "rgba(240,250,250,.5)", round: true, radius: "50%" }),
+        P("flat", "75%", "67.6%", "8%", "0.8%", { c1: "rgba(200,245,245,.28)" }),
+        P("shape", "12%", "36%", "12%", "20%", { c1: "#b8785a", c2: "#6e4534", round: true, radius: "14% 14% 42% 42%" }),
+        P("shape", "14%", "26%", "8%", "16%", { c1: "#4e8e78", c2: "#1e5048", clip: CLIP.leaf }),
+        P("shape", "17%", "28%", "7%", "14%", { c1: "#5a9c82", c2: "#256052", clip: CLIP.leaf })
+      ],
+      near: [
+        P("shape", 0, "86%", "100%", "14%", { c1: "rgba(28,72,82,.6)", c2: "rgba(6,22,30,.92)" }),
+        P("shape", "68%", "80%", "26%", "10%", { c1: "rgba(70,120,126,.55)", c2: "rgba(24,54,62,.85)", round: true, radius: "12px 12px 0 0" }),
+        P("flat", "71%", "82.6%", "12%", "2%", { c1: "rgba(240,232,210,.75)", round: true, radius: "3px" }),
+        P("flat", "71%", "84.6%", "12%", "1.4%", { c1: "rgba(230,160,150,.6)", round: true, radius: "3px" }),
+        P("shape", "87%", "77%", "2.6%", "6%", { c1: "#9ee8e0", c2: "#4a9c98", round: true, radius: "30% 30% 20% 20%" }),
+        P("flat", "87.6%", "75.6%", "1.4%", "1.6%", { c1: "#e8f4f4", round: true, radius: "3px" }),
+        P("shape", "2%", "78%", "10%", "18%", { c1: "#2f6a5e", c2: "#163c38", clip: CLIP.grass, o: ".82" })
+      ],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "dust", y: "54%", c1: "rgba(170,245,240,.55)" }),
+        P("weather", 0, 0, null, null, { kind: "steam", x: "20%", w: "60%", y: "54%", c1: "rgba(190,250,245,.14)" })
+      ]
+    }
   }
 ];
+
+const AMBIENCE_SOUNDS = [
+  { id: "rain", name: "rain", sub: "soft steady drizzle" },
+  { id: "wind", name: "wind", sub: "slow breathing air" },
+  { id: "fire", name: "fire", sub: "crackle and low rumble" },
+  { id: "waves", name: "waves", sub: "water rolling in" },
+  { id: "night", name: "night", sub: "crickets and hush" },
+  { id: "cafe", name: "cafe", sub: "faraway murmur" },
+];
+
+const SCENE_MIX = {
+  "cocoa-evening": { fire: 55, wind: 25 },
+  "cairo-dusk": { fire: 50, wind: 30, night: 20 },
+  "ocean-cabin": { waves: 60, wind: 25, fire: 20 },
+  "snow-lodge": { wind: 60, fire: 25 },
+  "forest-nook": { wind: 35, night: 45 },
+  "neon-alley": { rain: 55, cafe: 25 },
+  "night-train": { wind: 45, rain: 25 },
+  "lantern-market": { cafe: 45, fire: 30 },
+  "rainy-window": { rain: 60, wind: 20 },
+  "glasshouse-morning": { rain: 55, wind: 20 },
+  "bakery-dawn": { cafe: 55, fire: 20 },
+  "rainy-reading-room": { rain: 60, fire: 25 },
+  "record-shop": { cafe: 50, rain: 20 },
+  "laundromat-night": { wind: 45, night: 25 },
+  "planetarium": { night: 60 },
+  "fire-lookout": { fire: 45, wind: 35, night: 25 },
+  "harbor-ferry": { waves: 55, wind: 30 },
+  "midnight-pool": { waves: 60, night: 20 },
+};
+
+function sceneMix(scene) {
+  const mix = {};
+  AMBIENCE_SOUNDS.forEach(sound => { mix[sound.id] = 0; });
+  if (!scene) return mix;
+  const saved = state.sceneMixes && state.sceneMixes[scene.id];
+  const preset = saved || state.defaultMix || SCENE_MIX[scene.id];
+  if (preset) {
+    Object.keys(preset).forEach(key => { if (key in mix) mix[key] = preset[key]; });
+    return mix;
+  }
+  if (scene.ambience in mix) mix[scene.ambience] = 60;
+  return mix;
+}
 
 const SCENE_CATEGORIES = [
   { id: "home", tagline: "the lamp is on" },
@@ -3773,7 +4591,7 @@ const PRESETS = {
 };
 
 const STORE_KEY = "cozy-pomodoro-v1";
-const CURRENT_VERSION = "1.5.2";
+const CURRENT_VERSION = "1.5.3";
 const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
 const PRAYER_METHODS = {
@@ -3966,8 +4784,11 @@ const el = {
   chimeVolume: document.getElementById("chime-volume"),
   soundButtons: [...document.querySelectorAll("[data-sound-style]")],
   ambience: document.getElementById("ambience-toggle"),
-  ambienceKinds: [...document.querySelectorAll("[data-ambience-kind]")],
   ambienceVolume: document.getElementById("ambience-volume"),
+  ambienceLayers: document.getElementById("ambience-layers"),
+  ambienceClear: document.getElementById("ambience-clear"),
+  ambienceSave: document.getElementById("ambience-save"),
+  ambienceDefault: document.getElementById("ambience-default"),
   ambienceFollow: document.getElementById("ambience-follow"),
   ambienceMatch: document.getElementById("ambience-match"),
   wake: document.getElementById("wake-toggle"),
@@ -3986,6 +4807,8 @@ const el = {
   ideaInput: document.getElementById("idea-input"),
   ideaAdd: document.getElementById("idea-add"),
   ideaReset: document.getElementById("idea-reset"),
+  showBreakIdeas: document.getElementById("show-break-ideas"),
+  breakIdeaHide: document.getElementById("break-idea-hide"),
   ideaBtn: document.getElementById("idea-btn"),
   ideaBadge: document.getElementById("idea-badge"),
   ideasBackdrop: document.getElementById("ideas-backdrop"),
@@ -4093,6 +4916,7 @@ function normalize(raw, defaultScene = "cairo-dusk") {
             task: typeof entry.task === "string" ? entry.task.slice(0, 60) : "",
             goal: clamp(entry.goal, 0, 0, 8),
             done: Math.max(0, Math.round(Number(entry.done) || 0)),
+            partial: entry.partial === true,
           };
         })
     : [];
@@ -4106,18 +4930,27 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     const value = Number(s.savedRemaining?.[mode]);
     if (Number.isFinite(value) && value > 0) savedRemaining[mode] = Math.min(caps[mode], Math.round(value));
   });
+  const savedTargets = {};
+  ["focus", "short", "long"].forEach(mode => {
+    const value = Number(s.savedTargets?.[mode]);
+    if (Number.isFinite(value) && value > 0) savedTargets[mode] = Math.min(caps[mode], Math.round(value));
+  });
   const timerRaw = (s.timer && typeof s.timer === "object") ? s.timer : {};
   const timerMode = ["focus", "short", "long"].includes(timerRaw.mode) ? timerRaw.mode : "focus";
   const endAt = Number(timerRaw.endAt);
   const timerRemaining = Number(timerRaw.remaining);
   const activeRaw = Number(timerRaw.activeSeconds);
   const unbrokenRaw = Number(timerRaw.unbrokenSeconds);
+  const targetRaw = Number(timerRaw.target);
   const timer = {
     mode: timerMode,
     running: timerRaw.running === true && Number.isFinite(endAt) && endAt > 0,
     endAt: timerRaw.running === true && Number.isFinite(endAt) && endAt > 0 ? endAt : 0,
     remaining: Number.isFinite(timerRemaining)
       ? Math.max(0, Math.min(caps[timerMode], timerRemaining))
+      : durations[timerMode],
+    target: Number.isFinite(targetRaw) && targetRaw > 0
+      ? Math.max(Math.min(caps[timerMode], Math.round(targetRaw)), Math.min(caps[timerMode], Number.isFinite(timerRemaining) ? Math.round(timerRemaining) : 0))
       : durations[timerMode],
     activeSeconds: Number.isFinite(activeRaw) && activeRaw > 0 ? Math.min(4 * 3600, Math.round(activeRaw)) : 0,
     unbrokenSeconds: Number.isFinite(unbrokenRaw) && unbrokenRaw > 0 ? Math.min(4 * 3600, Math.round(unbrokenRaw)) : 0,
@@ -4187,6 +5020,42 @@ function normalize(raw, defaultScene = "cairo-dusk") {
       at: Math.max(0, Math.round(Number(entry.at) || 0)),
       done: entry.done === true,
     }));
+  const mixesRaw = (s.sceneMixes && typeof s.sceneMixes === "object") ? s.sceneMixes : {};
+  const sceneMixes = {};
+  Object.keys(mixesRaw).forEach(id => {
+    if (!SCENES.some(scene => scene.id === id)) return;
+    const src = mixesRaw[id];
+    if (!src || typeof src !== "object") return;
+    const mix = {};
+    AMBIENCE_SOUNDS.forEach(sound => {
+      const v = Number(src[sound.id]);
+      mix[sound.id] = Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : 0;
+    });
+    if (AMBIENCE_SOUNDS.some(sound => mix[sound.id] > 0)) sceneMixes[id] = mix;
+  });
+  const recentScenes = (Array.isArray(s.recentScenes) ? s.recentScenes : [])
+    .filter((id, i, arr) => typeof id === "string" && SCENES.some(scene => scene.id === id) && arr.indexOf(id) === i)
+    .slice(0, 4);
+  let defaultMix = null;
+  if (s.defaultMix && typeof s.defaultMix === "object") {
+    const mix = {};
+    AMBIENCE_SOUNDS.forEach(sound => {
+      const v = Number(s.defaultMix[sound.id]);
+      mix[sound.id] = Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : 0;
+    });
+    if (AMBIENCE_SOUNDS.some(sound => mix[sound.id] > 0)) defaultMix = mix;
+  }
+  const mixRaw = (s.ambienceMix && typeof s.ambienceMix === "object") ? s.ambienceMix : null;
+  const ambienceMix = {};
+  AMBIENCE_SOUNDS.forEach(sound => {
+    const value = Number(mixRaw?.[sound.id]);
+    ambienceMix[sound.id] = Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : 0;
+  });
+  if (!mixRaw && s.ambience === true) {
+    // migrate the old single-sound setting into the new mixer
+    const legacy = ["rain", "wind", "fire", "waves"].includes(s.ambienceKind) ? s.ambienceKind : "rain";
+    ambienceMix[legacy] = clamp(s.ambienceVolume, 55, 0, 100) || 55;
+  }
   return {
     scene: SCENES.some(scene => scene.id === s.scene) ? s.scene : defaultScene,
     durations,
@@ -4200,13 +5069,16 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     taskCelebrated: s.taskCelebrated === true,
     sessionLog,
     savedRemaining,
+    savedTargets,
     timer,
     sound: s.sound !== false,
     soundStyle: ["bell", "soft", "wood"].includes(s.soundStyle) ? s.soundStyle : "bell",
     chimeVolume: clamp(s.chimeVolume, 70, 0, 100),
     ambience: s.ambience === true,
-    ambienceKind: ["rain", "wind", "fire", "waves"].includes(s.ambienceKind) ? s.ambienceKind : "rain",
-    ambienceVolume: clamp(s.ambienceVolume, 35, 0, 100),
+    ambienceMix,
+    sceneMixes,
+    defaultMix,
+    ambienceVolume: clamp(s.ambienceVolume, 55, 0, 100),
     ambienceFollow: s.ambienceFollow !== false,
     ambienceMatch: s.ambienceMatch === true,
     wakeLock: s.wakeLock !== false,
@@ -4215,12 +5087,14 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     notify: s.notify === true,
     sceneAuto: s.sceneAuto === true,
     sceneFilter: SCENE_FILTERS.includes(s.sceneFilter) ? s.sceneFilter : "all",
+    recentScenes,
     focusMode: s.focusMode === true,
     ringShape: s.ringShape === "square" ? "square" : "circle",
     sakeenah: s.sakeenah !== false,
     settingsTab: ["rhythm", "sound", "breaks", "prayer", "data"].includes(s.settingsTab) ? s.settingsTab : "rhythm",
     prayer,
     breakIdeas,
+    showBreakIdeas: s.showBreakIdeas !== false,
     breakIdea: typeof s.breakIdea === "string" ? s.breakIdea.slice(0, 60) : "",
     ideas,
     seenVersion: typeof s.seenVersion === "string" ? s.seenVersion : (s.seenWhatsNew === true ? "1.2" : ""),
@@ -4238,6 +5112,7 @@ const state = {
   },
   mode: clean.timer.mode,
   remaining: clean.timer.remaining,
+  targetSeconds: clean.timer.target,
   activeSeconds: clean.timer.activeSeconds,
   unbrokenSeconds: clean.timer.unbrokenSeconds,
   activeTracked: clean.timer.activeTracked,
@@ -4269,11 +5144,13 @@ function settingsPayload() {
     taskCelebrated: state.taskCelebrated,
     sessionLog: state.sessionLog,
     savedRemaining: state.savedRemaining,
+    savedTargets: state.savedTargets,
     timer: {
       mode: state.mode,
       running: state.running,
       endAt: state.running ? state.endAt : 0,
       remaining: state.running ? Math.max(0, (state.endAt - Date.now()) / 1000) : state.remaining,
+      target: Math.max(state.remaining, state.targetSeconds || state.durations[state.mode]),
       activeSeconds: Math.round(state.activeSeconds),
       unbrokenSeconds: Math.round(state.unbrokenSeconds),
     },
@@ -4281,7 +5158,9 @@ function settingsPayload() {
     soundStyle: state.soundStyle,
     chimeVolume: state.chimeVolume,
     ambience: state.ambience,
-    ambienceKind: state.ambienceKind,
+    ambienceMix: state.ambienceMix,
+    sceneMixes: state.sceneMixes,
+    defaultMix: state.defaultMix,
     ambienceVolume: state.ambienceVolume,
     ambienceFollow: state.ambienceFollow,
     ambienceMatch: state.ambienceMatch,
@@ -4291,6 +5170,7 @@ function settingsPayload() {
     notify: state.notify,
     sceneAuto: state.sceneAuto,
     sceneFilter: state.sceneFilter,
+    recentScenes: state.recentScenes,
     focusMode: state.focusMode,
     ringShape: state.ringShape,
     seenVersion: state.seenVersion,
@@ -4303,6 +5183,7 @@ function settingsPayload() {
     settingsTab: state.settingsTab,
     prayer: state.prayer,
     breakIdeas: state.breakIdeas,
+    showBreakIdeas: state.showBreakIdeas,
     breakIdea: state.breakIdea,
     ideas: state.ideas,
     task: el.task ? el.task.value : "",
@@ -4329,13 +5210,18 @@ function adoptSharedSettings(fresh) {
   const oldScene = state.scene;
   const oldFull = state.durations[state.mode];
   ["scene", "completed", "taskGoal", "taskDone", "taskCelebrated", "durations", "beforeLong", "dailyGoal", "sound", "soundStyle", "chimeVolume",
-    "ambience", "ambienceKind", "ambienceVolume", "ambienceFollow", "ambienceMatch", "wakeLock",
+    "ambience", "ambienceMix", "sceneMixes", "defaultMix", "ambienceVolume", "ambienceFollow", "ambienceMatch", "wakeLock",
     "auto", "awayPause", "notify", "sceneAuto", "ringShape", "sakeenah", "prayer",
-    "breakIdeas", "ideas", "sceneFilter"].forEach(key => { state[key] = fresh[key]; });
+    "breakIdeas", "showBreakIdeas", "ideas", "sceneFilter", "recentScenes", "savedTargets"].forEach(key => { state[key] = fresh[key]; });
   if (!state.running) {
     const cap = state.mode === "short" ? 60 * 60 : 90 * 60;
-    if (Math.abs(state.remaining - oldFull) < 1) state.remaining = state.durations[state.mode];
-    else state.remaining = Math.min(state.remaining, cap);
+    if (Math.abs(state.remaining - oldFull) < 1) {
+      state.remaining = state.durations[state.mode];
+      state.targetSeconds = state.durations[state.mode];
+    } else {
+      state.remaining = Math.min(state.remaining, cap);
+      state.targetSeconds = Math.min(Math.max(state.remaining, state.targetSeconds || 0), cap);
+    }
   }
   if (fresh.scene !== oldScene) {
     silent = true;
@@ -4349,7 +5235,7 @@ function adoptSharedSettings(fresh) {
   syncRingButtons();
   syncRingPath();
   syncSoundButtons();
-  syncAmbienceButtons();
+  renderAmbienceLayers();
   syncPresets();
   syncPrayerInputs();
   syncSettingsControls();
@@ -4545,6 +5431,8 @@ function sceneGroup(id, tagline, scenes) {
 function buildScenes() {
   if (!el.sceneGroups) return;
   el.sceneGroups.innerHTML = "";
+  const recent = (state.recentScenes || []).map(id => SCENES.find(scene => scene.id === id)).filter(Boolean);
+  if (recent.length) el.sceneGroups.appendChild(sceneGroup("recent", "picked lately", recent));
   SCENE_CATEGORIES.forEach(category => {
     el.sceneGroups.appendChild(sceneGroup(
       category.id,
@@ -4552,6 +5440,7 @@ function buildScenes() {
       SCENES.filter(scene => scene.category === category.id)
     ));
   });
+  syncSceneFilterCounts();
   filterScenes(state.sceneFilter, false);
 }
 
@@ -4598,6 +5487,7 @@ function applyScene(id, animate = true) {
   const scene = SCENES.find(s => s.id === id);
   if (!scene) return;
   state.scene = id;
+  state.recentScenes = [id, ...(state.recentScenes || []).filter(item => item !== id)].slice(0, 4);
   el.body.dataset.scene = id;
   el.body.dataset.light = scene.light ? "true" : "false";
   el.body.style.setProperty("--halo-opacity", String(scene.halo || 0));
@@ -5135,6 +6025,7 @@ function syncPrayerInputs() {
 /* ---------- break ideas ---------- */
 
 function pickBreakIdea(size) {
+  if (!state.showBreakIdeas) return "";
   let pool = state.breakIdeas.filter(idea => idea.enabled && (idea.size === "any" || idea.size === size));
   if (!pool.length) pool = state.breakIdeas.filter(idea => idea.enabled);
   if (!pool.length) return "";
@@ -5154,6 +6045,12 @@ function pickBreakIdea(size) {
 }
 
 function newBreakIdea(size) {
+  if (!state.showBreakIdeas) {
+    state.breakIdea = "";
+    renderBreakIdea();
+    persist();
+    return "";
+  }
   const target = size || (state.mode === "long" ? "long" : "short");
   state.breakIdea = pickBreakIdea(target);
   renderBreakIdea();
@@ -5163,10 +6060,23 @@ function newBreakIdea(size) {
 
 function renderBreakIdea() {
   if (!el.breakIdea) return;
-  const show = !!state.breakIdea && state.mode !== "focus";
+  const show = !!state.breakIdea && state.mode !== "focus" && state.showBreakIdeas;
   el.breakIdea.hidden = !show;
   if (show) el.breakIdeaText.textContent = state.breakIdea;
   renderCaughtIdeas();
+}
+
+function toggleBreakIdeas() {
+  state.showBreakIdeas = !state.showBreakIdeas;
+  if (el.showBreakIdeas) el.showBreakIdeas.setAttribute("aria-checked", String(state.showBreakIdeas));
+  if (!state.showBreakIdeas) state.breakIdea = "";
+  if (state.showBreakIdeas && state.mode !== "focus" && !state.breakIdea) {
+    newBreakIdea();
+  } else {
+    renderBreakIdea();
+    persist();
+  }
+  showToast(state.showBreakIdeas ? "break activities on ☕" : "break activities hidden · press v to bring them back");
 }
 
 function renderIdeaList(focusId = "", focusSelector = ".switch") {
@@ -5413,6 +6323,7 @@ function syncSettingsTabs(name) {
   });
   Object.entries(el.settingsPanels).forEach(([key, panel]) => { panel.hidden = key !== name; });
   if (name === "breaks") renderIdeaList();
+  if (name === "sound") renderAmbienceLayers();
   if (name === "prayer") syncPrayerInputs();
   persist();
 }
@@ -5579,7 +6490,8 @@ function render() {
     el.ring.style.strokeDasharray = ringLength();
     lastRingShape = state.ringShape;
   }
-  const ringProgress = Math.min(1, state.remaining / state.durations[state.mode]);
+  const sessionTarget = Math.max(1, state.targetSeconds || state.durations[state.mode]);
+  const ringProgress = Math.max(0, Math.min(1, state.remaining / sessionTarget));
   el.ring.style.strokeDashoffset = ringLength() * (1 - ringProgress);
   if (el.ringComet && el.ring && typeof el.ring.getPointAtLength === "function") {
     try {
@@ -5587,14 +6499,14 @@ function render() {
       const pt = el.ring.getPointAtLength(len * ringProgress);
       el.ringComet.setAttribute("cx", pt.x.toFixed(2));
       el.ringComet.setAttribute("cy", pt.y.toFixed(2));
-      const hasProgress = state.remaining < state.durations[state.mode] - 0.5;
+      const hasProgress = state.remaining < sessionTarget - 0.5;
       el.ringComet.classList.toggle("is-running", state.running);
       el.ringComet.style.opacity = (state.running || hasProgress) ? "1" : "0";
     } catch { /* ignore */ }
   }
 
   const verb = state.running ? "pause"
-    : (state.remaining < state.durations[state.mode] || state.activeSeconds > 1 ? "resume" : "start");
+    : (state.remaining < sessionTarget - 0.5 || state.activeSeconds > 1 ? "resume" : "start");
   const what = state.mode === "focus" ? "focus" : "break";
   const buttonKey = verb + what;
   if (buttonKey !== lastButton) {
@@ -5662,9 +6574,15 @@ function tick() {
 
 function start() {
   if (state.running) return;
+  skipUndo = null;
   unlockAudio();
   const fresh = !state.sessionStartedAt;
-  if (fresh) state.sessionStartedAt = Date.now();
+  if (fresh) {
+    state.sessionStartedAt = Date.now();
+    if (!state.targetSeconds || state.targetSeconds < state.remaining) {
+      state.targetSeconds = Math.max(state.remaining, state.durations[state.mode]);
+    }
+  }
   state.endAt = Date.now() + state.remaining * 1000;
   state.running = true;
   state.activeTracked = true;
@@ -5712,10 +6630,17 @@ function setMode(mode, clearTarget = false) {
     state.unbrokenSeconds = 0;
     state.activeTracked = false;
   }
-  if (state.mode !== mode && state.remaining > 1) state.savedRemaining[state.mode] = state.remaining;
-  if (clearTarget) delete state.savedRemaining[mode];
+  if (state.mode !== mode && state.remaining > 1) {
+    state.savedRemaining[state.mode] = state.remaining;
+    state.savedTargets[state.mode] = Math.max(state.remaining, state.targetSeconds || state.durations[state.mode]);
+  }
+  if (clearTarget) {
+    delete state.savedRemaining[mode];
+    delete state.savedTargets[mode];
+  }
   state.mode = mode;
   state.remaining = state.savedRemaining[mode] ?? state.durations[mode];
+  state.targetSeconds = Math.max(state.remaining, state.savedTargets[mode] ?? state.durations[mode]);
   announce(mode + " mode, " + formatTime(state.remaining) + " remaining");
   persist();
   render();
@@ -5727,7 +6652,9 @@ function resetTimer() {
   state.activeSeconds = 0;
   state.unbrokenSeconds = 0;
   delete state.savedRemaining[state.mode];
+  delete state.savedTargets[state.mode];
   state.remaining = state.durations[state.mode];
+  state.targetSeconds = state.durations[state.mode];
   announce(state.mode + " timer reset");
   persist();
   render();
@@ -5737,15 +6664,19 @@ function extendSession(minutes) {
   const delta = Math.round(minutes * 60);
   if (!delta) return;
   const cap = state.mode === "short" ? 60 * 60 : 90 * 60;
+  const currentTarget = Math.max(state.remaining, state.targetSeconds || state.durations[state.mode]);
+  const nextTarget = Math.min(cap, Math.max(1, currentTarget + delta));
   const floor = delta > 0 ? state.remaining : 1;
-  const next = Math.min(cap, Math.max(floor, state.remaining + delta));
-  if (Math.abs(next - state.remaining) < 1) {
+  const nextRemaining = Math.min(cap, Math.max(floor, state.remaining + (nextTarget - currentTarget)));
+  if (Math.abs(nextRemaining - state.remaining) < 1 && Math.abs(nextTarget - currentTarget) < 1) {
     showToast(delta > 0 ? "already at the time limit" : "can't trim any further");
     return;
   }
   flushActive();
-  state.remaining = next;
+  state.remaining = nextRemaining;
+  state.targetSeconds = Math.max(state.remaining, nextTarget);
   state.savedRemaining[state.mode] = state.remaining;
+  state.savedTargets[state.mode] = state.targetSeconds;
   if (state.running) state.endAt = Date.now() + state.remaining * 1000;
   persist();
   render();
@@ -5812,7 +6743,9 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   const wasFocus = state.mode === "focus";
   const wasLong = state.mode === "long";
   const unbroken = Math.round(state.unbrokenSeconds);
+  const focusTargetSeconds = Math.max(state.remaining, state.targetSeconds || state.durations.focus);
   let creditSeconds = 0;
+  let partial = false;
   let next = "focus";
   if (wasFocus) {
     if (countSession) {
@@ -5854,6 +6787,36 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
       state.sessionLog = state.sessionLog.slice(0, 400);
       const keys = Object.keys(state.history).sort();
       if (keys.length > 365) keys.slice(0, keys.length - 365).forEach(k => delete state.history[k]);
+    } else if (skipped) {
+      // a skipped focus still banks the part you really did
+      const at = Date.now();
+      const tracked = Math.round(state.activeSeconds);
+      const fallback = state.sessionStartedAt ? Math.max(1, Math.round((at - state.sessionStartedAt) / 1000)) : 0;
+      const creditBase = state.activeTracked ? tracked : (tracked || fallback);
+      const cap = Math.max(state.targetSeconds || 0, state.durations.focus);
+      creditSeconds = Math.max(0, Math.min(creditBase, cap, 4 * 3600));
+      if (creditSeconds >= 1) {
+        partial = true;
+        const key = state.stats.date;
+        state.stats.focusSeconds += creditSeconds;
+        const day = state.history[key] || { sessions: 0, focusSeconds: 0 };
+        day.focusSeconds += creditSeconds;
+        state.history[key] = day;
+        const task = el.task.value.trim().slice(0, 60);
+        state.sessionLog.unshift({
+          at,
+          minutes: Math.max(1, Math.round(creditSeconds / 60)),
+          active: creditSeconds,
+          unbroken,
+          task,
+          goal: state.taskGoal,
+          done: state.taskDone,
+          partial: true,
+        });
+        state.sessionLog = state.sessionLog.slice(0, 400);
+        const keys = Object.keys(state.history).sort();
+        if (keys.length > 365) keys.slice(0, keys.length - 365).forEach(k => delete state.history[k]);
+      }
     }
     // advance cycle after the break (short/long) completes, not after focus
     next = (state.completed + 1) % state.beforeLong === 0 ? "long" : "short";
@@ -5876,7 +6839,10 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   state.lastActiveAt = 0;
   state.sessionStartedAt = 0;
   delete state.savedRemaining[finishedMode];
-  state.breakIdea = next === "focus" ? "" : pickBreakIdea(next === "long" ? "long" : "short");
+  delete state.savedTargets[finishedMode];
+  state.breakIdea = next === "focus" || !state.showBreakIdeas
+    ? ""
+    : pickBreakIdea(next === "long" ? "long" : "short");
   renderBreakIdea();
   persist();
   const holdPrayer = state.auto && !quiet && !creditAt && next === "focus" ? prayerSoon(12) : null;
@@ -5884,13 +6850,14 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   const task = el.task.value.trim();
   const adhkar = wasFocus ? adhkarFor(state.stats.sessions) : "";
   const actualMin = Math.round(creditSeconds / 60);
-  const plannedMin = Math.round(state.durations.focus / 60);
+  const plannedMin = Math.round(focusTargetSeconds / 60);
   const focusNote = wasFocus && !skipped && !quiet
     ? (actualMin !== plannedMin ? " · " + actualMin + "m real focus"
       : (unbroken >= 600 ? " · " + Math.round(unbroken / 60) + "m undivided" : ""))
     : "";
+  const partialNote = partial ? " · " + formatDuration(creditSeconds) + " partial focus banked" : "";
   const message = skipped
-    ? (wasFocus ? ("skipped · " + (next === "long" ? "long break next 🌿" : "short break next ☕")) : "skipped · ready when you are")
+    ? (wasFocus ? ("skipped" + partialNote + " · " + (next === "long" ? "long break next 🌿" : "short break next ☕")) : "skipped · ready when you are")
     : goalReached ? "task goal reached ✨" + focusNote
       : goalHit ? "daily goal reached ✨" + focusNote
         : (wasFocus
@@ -5906,7 +6873,58 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   if (!quiet && !skipped) notifyComplete(wasFocus, finalMessage);
 }
 
-function skip() { finish(false, true); }
+let skipUndo = null;
+let skipUndoTimer;
+function skip() {
+  skipUndo = {
+    snapshot: JSON.parse(JSON.stringify({
+      mode: state.mode,
+      remaining: state.remaining,
+      targetSeconds: state.targetSeconds,
+      savedRemaining: state.savedRemaining,
+      savedTargets: state.savedTargets,
+      stats: state.stats,
+      history: state.history,
+      sessionLog: state.sessionLog,
+      completed: state.completed,
+      breakIdea: state.breakIdea,
+      activeSeconds: state.activeSeconds,
+      unbrokenSeconds: state.unbrokenSeconds,
+    })),
+  };
+  clearTimeout(skipUndoTimer);
+  skipUndoTimer = setTimeout(() => { skipUndo = null; }, 8000);
+  finish(false, true);
+  if (skipUndo && el.toast) showToast(el.toast.textContent, { label: "undo", onClick: undoSkip, duration: 8000 });
+}
+
+function undoSkip() {
+  if (!skipUndo) { showToast("nothing to undo"); return; }
+  const snap = skipUndo.snapshot;
+  skipUndo = null;
+  clearTimeout(skipUndoTimer);
+  stop();
+  state.mode = snap.mode;
+  state.remaining = snap.remaining;
+  state.targetSeconds = snap.targetSeconds;
+  state.savedRemaining = snap.savedRemaining;
+  state.savedTargets = snap.savedTargets;
+  state.stats = snap.stats;
+  state.history = snap.history;
+  state.sessionLog = snap.sessionLog;
+  state.completed = snap.completed;
+  state.breakIdea = snap.breakIdea;
+  state.activeSeconds = snap.activeSeconds;
+  state.unbrokenSeconds = snap.unbrokenSeconds;
+  state.sessionStartedAt = 0;
+  state.endAt = 0;
+  render();
+  renderBreakIdea();
+  syncAmbience();
+  updateWakeLock();
+  persist();
+  showToast("skip undone ✨");
+}
 
 /* ---------- tiny sounds, no audio files needed ---------- */
 
@@ -6015,12 +7033,23 @@ function stopAmbience() {
   cutoff();
 }
 
+function ambienceActive() {
+  return AMBIENCE_SOUNDS.some(sound => (state.ambienceMix[sound.id] || 0) > 0);
+}
+
+function ambienceKey() {
+  return AMBIENCE_SOUNDS.filter(sound => (state.ambienceMix[sound.id] || 0) > 0).map(sound => sound.id).join("+");
+}
+
 function syncSceneAmbience() {
   if (!state.ambienceMatch) return;
   const scene = SCENES.find(s => s.id === state.scene);
-  if (!scene || !scene.ambience || state.ambienceKind === scene.ambience) return;
-  state.ambienceKind = scene.ambience;
-  syncAmbienceButtons();
+  if (!scene) return;
+  const mix = sceneMix(scene);
+  const changed = AMBIENCE_SOUNDS.some(sound => (state.ambienceMix[sound.id] || 0) !== mix[sound.id]);
+  if (!changed) return;
+  state.ambienceMix = mix;
+  renderAmbienceLayers();
   syncAmbience();
   persist();
 }
@@ -6038,20 +7067,23 @@ function buildAmbience() {
   master.gain.value = 0;
   master.connect(ctx.destination);
   const sources = [];
-  const addLayer = (kind, seconds, filters, level, lfo) => {
+  const layerGains = {};
+  const addLayer = (id, kind, seconds, filters, level, lfo) => {
+    const mix = (state.ambienceMix[id] || 0) / 100;
+    if (mix <= 0) return;
     const src = ctx.createBufferSource();
     src.buffer = noiseBuffer(ctx, seconds, kind);
     src.loop = true;
     let node = src;
     filters.forEach(filter => { node.connect(filter); node = filter; });
     const gain = ctx.createGain();
-    gain.gain.value = level;
+    gain.gain.value = level * mix;
     node.connect(gain).connect(master);
     if (lfo) {
       const osc = ctx.createOscillator();
       const depth = ctx.createGain();
       osc.frequency.value = lfo.rate;
-      depth.gain.value = lfo.depth;
+      depth.gain.value = lfo.target === "gain" ? lfo.depth * mix : lfo.depth;
       osc.connect(depth);
       if (lfo.target === "gain") depth.connect(gain.gain);
       else depth.connect(lfo.target);
@@ -6060,49 +7092,87 @@ function buildAmbience() {
     }
     src.start();
     sources.push(src);
+    if (!layerGains[id]) layerGains[id] = [];
+    layerGains[id].push({ gain, base: level, mix });
   };
 
-  if (state.ambienceKind === "wind") {
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = 1.2;
-    addLayer("brown", 4, [lp], 1.1, { rate: 0.08, depth: 220, target: lp.frequency });
-  } else if (state.ambienceKind === "fire") {
-    const rumble = ctx.createBiquadFilter();
-    rumble.type = "lowpass"; rumble.frequency.value = 220;
-    addLayer("brown", 4, [rumble], 0.85, { rate: 0.15, depth: 0.12, target: "gain" });
-    const crackle = ctx.createBiquadFilter();
-    crackle.type = "bandpass"; crackle.frequency.value = 1800; crackle.Q.value = 0.8;
-    addLayer("crackle", 5, [crackle], 0.55);
-  } else if (state.ambienceKind === "waves") {
-    const hp = ctx.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 90;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 900; lp.Q.value = 0.7;
-    addLayer("brown", 6, [hp, lp], 1.0, { rate: 0.11, depth: 480, target: lp.frequency });
-    const surf = ctx.createBiquadFilter();
-    surf.type = "bandpass"; surf.frequency.value = 1200; surf.Q.value = 0.5;
-    addLayer("white", 4, [surf], 0.22, { rate: 0.09, depth: 0.16, target: "gain" });
-  } else {
+  {
+    // rain
     const hp = ctx.createBiquadFilter();
     hp.type = "highpass"; hp.frequency.value = 450;
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass"; lp.frequency.value = 4200;
-    addLayer("white", 3, [hp, lp], 0.7, { rate: 0.12, depth: 0.12, target: "gain" });
+    addLayer("rain", "white", 3, [hp, lp], 0.7, { rate: 0.12, depth: 0.12, target: "gain" });
   }
-  state.ambienceNodes = { master, sources };
+  {
+    // wind
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = 1.2;
+    addLayer("wind", "brown", 4, [lp], 1.1, { rate: 0.08, depth: 220, target: lp.frequency });
+  }
+  {
+    // fire
+    const rumble = ctx.createBiquadFilter();
+    rumble.type = "lowpass"; rumble.frequency.value = 220;
+    addLayer("fire", "brown", 4, [rumble], 0.85, { rate: 0.15, depth: 0.12, target: "gain" });
+    const crackle = ctx.createBiquadFilter();
+    crackle.type = "bandpass"; crackle.frequency.value = 1800; crackle.Q.value = 0.8;
+    addLayer("fire", "crackle", 5, [crackle], 0.55);
+  }
+  {
+    // waves
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 90;
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 900; lp.Q.value = 0.7;
+    addLayer("waves", "brown", 6, [hp, lp], 1.0, { rate: 0.11, depth: 480, target: lp.frequency });
+    const surf = ctx.createBiquadFilter();
+    surf.type = "bandpass"; surf.frequency.value = 1200; surf.Q.value = 0.5;
+    addLayer("waves", "white", 4, [surf], 0.22, { rate: 0.09, depth: 0.16, target: "gain" });
+  }
+  {
+    // night
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 320; lp.Q.value = 0.9;
+    addLayer("night", "brown", 5, [lp], 0.9, { rate: 0.05, depth: 90, target: lp.frequency });
+    const chirp = ctx.createBiquadFilter();
+    chirp.type = "bandpass"; chirp.frequency.value = 4200; chirp.Q.value = 9;
+    addLayer("night", "white", 3, [chirp], 0.07, { rate: 5.2, depth: 0.06, target: "gain" });
+  }
+  {
+    // cafe
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = 0.8;
+    addLayer("cafe", "brown", 5, [lp], 0.85, { rate: 0.23, depth: 110, target: lp.frequency });
+    const murmur = ctx.createBiquadFilter();
+    murmur.type = "bandpass"; murmur.frequency.value = 620; murmur.Q.value = 1.4;
+    addLayer("cafe", "white", 4, [murmur], 0.18, { rate: 0.31, depth: 0.12, target: "gain" });
+  }
+  state.ambienceNodes = { master, sources, layerGains };
+}
+
+function updateAmbienceGain(id, value) {
+  const nodes = state.ambienceNodes;
+  if (!nodes || !nodes.layerGains || !nodes.layerGains[id] || !state.audio) return;
+  const mix = Math.max(0, Math.min(1, value / 100));
+  nodes.layerGains[id].forEach(layer => {
+    layer.mix = mix;
+    layer.gain.gain.setTargetAtTime(layer.base * mix, state.audio.currentTime, 0.1);
+  });
 }
 
 function syncAmbience() {
-  if (!state.ambience) {
+  if (!state.ambience || !ambienceActive()) {
     stopAmbience();
     return;
   }
   unlockAudio();
   if (!state.audio) return;
   if (state.audio.state === "suspended") state.audio.resume();
-  if (!state.ambienceNodes || state.ambienceNodes.kind !== state.ambienceKind) {
+  const key = ambienceKey();
+  if (!state.ambienceNodes || state.ambienceNodes.key !== key) {
     buildAmbience();
-    if (state.ambienceNodes) state.ambienceNodes.kind = state.ambienceKind;
+    if (state.ambienceNodes) state.ambienceNodes.key = key;
   }
   if (state.ambienceNodes) {
     state.ambienceNodes.master.gain.setTargetAtTime(ambienceTarget(), state.audio.currentTime, 0.25);
@@ -6112,11 +7182,28 @@ function syncAmbience() {
 /* ---------- settings + misc ui ---------- */
 
 let toastTimer;
-function showToast(message) {
-  el.toast.textContent = message;
-  el.toast.classList.add("show");
+function showToast(message, action = null) {
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.toast.classList.remove("show"), 3200);
+  el.toast.classList.toggle("action", !!action);
+  if (!action) {
+    el.toast.textContent = message;
+  } else {
+    el.toast.innerHTML = "";
+    const text = document.createElement("span");
+    text.textContent = message;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-action";
+    btn.textContent = action.label;
+    btn.addEventListener("click", () => {
+      el.toast.classList.remove("show");
+      clearTimeout(toastTimer);
+      action.onClick();
+    });
+    el.toast.append(text, btn);
+  }
+  el.toast.classList.add("show");
+  toastTimer = setTimeout(() => el.toast.classList.remove("show"), action && action.duration ? action.duration : 3200);
 }
 
 function dateKeyOffset(daysAgo) {
@@ -6148,12 +7235,13 @@ function renderHeatmap() {
     const key = dateKeyFrom(d);
     const entry = state.history[key] || { sessions: 0, focusSeconds: 0 };
     const ratio = entry.sessions / max;
+    const partialOnly = entry.sessions === 0 && entry.focusSeconds >= 60;
     const level = entry.sessions === 0 ? 0 : ratio > .66 ? 3 : ratio > .33 ? 2 : 1;
     const cell = document.createElement("span");
-    cell.className = "heat-cell" + (level ? " l" + level : "") + (key === todayKey() ? " today" : "");
+    cell.className = "heat-cell" + (level ? " l" + level : partialOnly ? " lp" : "") + (key === todayKey() ? " today" : "");
     cell.title = d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) +
-      " · " + entry.sessions + " session" + (entry.sessions === 1 ? "" : "s") +
-      " · " + Math.round(entry.focusSeconds / 60) + " min";
+      (partialOnly ? " · partial focus · " + Math.round(entry.focusSeconds / 60) + " min"
+        : " · " + entry.sessions + " session" + (entry.sessions === 1 ? "" : "s") + " · " + Math.round(entry.focusSeconds / 60) + " min");
     el.historyHeatmap.appendChild(cell);
   });
 }
@@ -6169,6 +7257,7 @@ function renderHistory() {
       key,
       sessions: entry.sessions,
       minutes: Math.round(entry.focusSeconds / 60),
+      partial: entry.sessions === 0 && entry.focusSeconds >= 60,
       label: new Date(key + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2),
       today: i === 0,
     });
@@ -6181,8 +7270,8 @@ function renderHistory() {
     days.map(day => day.key + ", " + day.minutes + " minutes").join("; "));
   days.forEach(day => {
     const cell = document.createElement("div");
-    cell.className = "day" + (day.today ? " today" : "") + (day.minutes ? "" : " empty");
-    cell.title = day.key + " · " + day.sessions + " session" + (day.sessions === 1 ? "" : "s") + " · " + day.minutes + " min";
+    cell.className = "day" + (day.today ? " today" : "") + (day.minutes ? "" : " empty") + (day.partial ? " partial" : "");
+    cell.title = day.key + (day.partial ? " · partial focus" : " · " + day.sessions + " session" + (day.sessions === 1 ? "" : "s")) + " · " + day.minutes + " min";
     const wrap = document.createElement("div");
     wrap.className = "bar-wrap";
     const bar = document.createElement("div");
@@ -6261,8 +7350,8 @@ function renderHistory() {
       const actualMin = entry.active ? Math.round(entry.active / 60) : entry.minutes;
       const actualLabel = entry.active ? formatDuration(entry.active) : (entry.minutes + "m");
       const unbrokenText = entry.unbroken >= 600 ? Math.round(entry.unbroken / 60) + "m undivided" : "";
-      const detail = " · " + actualLabel + " real focus" + (unbrokenText ? " · " + unbrokenText : "");
-      item.title = (hasTask ? "Restore “" + entry.task + "” to the task box" : "a quiet focus session") + detail;
+      const detail = " · " + actualLabel + (entry.partial ? " partial focus" : " real focus") + (unbrokenText ? " · " + unbrokenText : "");
+      item.title = (hasTask ? "Restore “" + entry.task + "” to the task box" : (entry.partial ? "a skipped focus session" : "a quiet focus session")) + detail;
       if (hasTask) {
         item.type = "button";
         item.addEventListener("click", () => {
@@ -6310,12 +7399,75 @@ function syncSoundButtons() {
   });
 }
 
-function syncAmbienceButtons() {
-  el.ambienceKinds.forEach(button => {
-    const active = button.dataset.ambienceKind === state.ambienceKind;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
+function renderAmbienceLayers() {
+  if (!el.ambienceLayers) return;
+  if (!el.ambienceLayers.children.length) {
+    AMBIENCE_SOUNDS.forEach(sound => {
+      const row = document.createElement("div");
+      row.className = "amb-layer";
+      row.dataset.ambLayer = sound.id;
+      const top = document.createElement("div");
+      top.className = "amb-layer-top";
+      const name = document.createElement("span");
+      name.className = "amb-name";
+      name.textContent = sound.name;
+      const sub = document.createElement("em");
+      sub.textContent = sound.sub;
+      name.appendChild(sub);
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "switch";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.setAttribute("aria-label", sound.name + " ambience");
+      toggle.addEventListener("click", () => {
+        const on = (state.ambienceMix[sound.id] || 0) > 0;
+        setAmbienceLayer(sound.id, on ? 0 : 55);
+      });
+      top.append(name, toggle);
+      const sliderRow = document.createElement("div");
+      sliderRow.className = "amb-slider-row";
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.min = "0";
+      slider.max = "100";
+      slider.step = "1";
+      slider.className = "volume-slider";
+      slider.setAttribute("aria-label", sound.name + " volume");
+      const vol = document.createElement("span");
+      vol.className = "amb-vol";
+      slider.addEventListener("input", () => {
+        setAmbienceLayer(sound.id, Number(slider.value));
+      });
+      sliderRow.append(slider, vol);
+      row.append(top, sliderRow);
+      el.ambienceLayers.appendChild(row);
+    });
+  }
+  AMBIENCE_SOUNDS.forEach(sound => {
+    const row = el.ambienceLayers.querySelector('[data-amb-layer="' + sound.id + '"]');
+    if (!row) return;
+    const value = Math.max(0, Math.min(100, state.ambienceMix[sound.id] || 0));
+    row.classList.toggle("on", value > 0);
+    const toggle = row.querySelector(".switch");
+    toggle.setAttribute("aria-checked", String(value > 0));
+    const slider = row.querySelector("input");
+    slider.value = String(value);
+    row.querySelector(".amb-vol").textContent = value + "%";
   });
+}
+
+function setAmbienceLayer(id, value) {
+  const next = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+  state.ambienceMix = { ...state.ambienceMix, [id]: next };
+  if (next > 0 && !state.ambience) state.ambience = true;
+  if (state.ambienceMatch) state.ambienceMatch = false;
+  updateAmbienceGain(id, next);
+  renderAmbienceLayers();
+  if (el.ambience) el.ambience.setAttribute("aria-checked", String(state.ambience));
+  if (el.ambienceMatch) el.ambienceMatch.setAttribute("aria-checked", String(state.ambienceMatch));
+  syncAmbience();
+  persist();
 }
 
 function syncRingButtons() {
@@ -6338,7 +7490,7 @@ function syncPresets() {
 
 function updateDurations(progressOverride = null) {
   const wasRunning = state.running;
-  const previous = state.durations[state.mode];
+  const previous = Math.max(1, state.targetSeconds || state.durations[state.mode]);
   const progress = progressOverride != null
     ? progressOverride
     : (previous > 0 ? Math.max(0, 1 - state.remaining / previous) : 0);
@@ -6357,6 +7509,8 @@ function updateDurations(progressOverride = null) {
   if (state.remaining > 1 && state.remaining < state.durations[state.mode]) kept[state.mode] = Math.round(state.remaining);
   else delete kept[state.mode];
   state.savedRemaining = kept;
+  state.savedTargets = {};
+  state.targetSeconds = state.durations[state.mode];
   render();
   if (wasRunning) start();
 }
@@ -6364,7 +7518,7 @@ function updateDurations(progressOverride = null) {
 function applyPreset(key) {
   const p = PRESETS[key];
   if (!p) return;
-  const previous = state.durations[state.mode];
+  const previous = Math.max(1, state.targetSeconds || state.durations[state.mode]);
   const progress = previous > 0 ? Math.max(0, Math.min(1, 1 - state.remaining / previous)) : 0;
   state.durations = { focus: p.focus * 60, short: p.short * 60, long: p.long * 60 };
   state.beforeLong = p.cycle;
@@ -6455,7 +7609,7 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.5.2 · a smoother rhythm" : "keyboard friends";
+  el.helpSubtitle.textContent = isNew ? "v1.5.3 · a cozier mix" : "keyboard friends";
   if (isNew && state.seenVersion !== CURRENT_VERSION) {
     state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
@@ -6469,7 +7623,7 @@ function openHelp(tab) {
 }
 function closeHelp() { closeDialog(el.helpBackdrop); }
 function openScenes() {
-  if (!el.sceneGroups.children.length) buildScenes();
+  buildScenes();
   syncSceneFilterCounts();
   highlightScene(state.scene);
   filterScenes(state.sceneFilter, false);
@@ -6498,8 +7652,9 @@ function syncSettingsControls() {
   el.ambienceFollow.setAttribute("aria-checked", String(state.ambienceFollow));
   el.ambienceMatch.setAttribute("aria-checked", String(state.ambienceMatch));
   el.wake.setAttribute("aria-checked", String(state.wakeLock));
+  if (el.showBreakIdeas) el.showBreakIdeas.setAttribute("aria-checked", String(state.showBreakIdeas));
   syncSoundButtons();
-  syncAmbienceButtons();
+  renderAmbienceLayers();
   syncRingButtons();
   syncPresets();
   el.sakeenah.setAttribute("aria-checked", String(state.sakeenah));
@@ -6573,7 +7728,7 @@ setFocusMode(state.focusMode);
 syncChangelogBadge();
 syncRingButtons();
 syncSoundButtons();
-syncAmbienceButtons();
+renderAmbienceLayers();
 syncPresets();
 buildPrayerOptions();
 el.task.value = saved.task || "";
@@ -6771,18 +7926,38 @@ el.sceneAuto.addEventListener("click", () => {
 
 el.ambience.addEventListener("click", () => {
   state.ambience = !state.ambience;
+  if (state.ambience && !ambienceActive()) {
+    state.ambienceMix = { ...state.ambienceMix, rain: state.ambienceMix.rain || 55 };
+    renderAmbienceLayers();
+  }
   el.ambience.setAttribute("aria-checked", String(state.ambience));
   syncAmbience();
   persist();
 });
-el.ambienceKinds.forEach(button => button.addEventListener("click", () => {
-  state.ambienceKind = button.dataset.ambienceKind;
-  syncAmbienceButtons();
-  if (state.ambience) syncAmbience();
+if (el.ambienceClear) el.ambienceClear.addEventListener("click", () => {
+  const empty = {};
+  AMBIENCE_SOUNDS.forEach(sound => { empty[sound.id] = 0; });
+  state.ambienceMix = empty;
+  if (state.ambienceMatch) state.ambienceMatch = false;
+  if (el.ambienceMatch) el.ambienceMatch.setAttribute("aria-checked", String(state.ambienceMatch));
+  renderAmbienceLayers();
+  syncAmbience();
   persist();
-}));
+});
+if (el.ambienceSave) el.ambienceSave.addEventListener("click", () => {
+  state.sceneMixes = { ...(state.sceneMixes || {}), [state.scene]: { ...state.ambienceMix } };
+  persist();
+  const scene = SCENES.find(s => s.id === state.scene);
+  showToast("mix saved for " + (scene ? scene.name : "this scene") + " ✨");
+});
+if (el.ambienceDefault) el.ambienceDefault.addEventListener("click", () => {
+  state.defaultMix = { ...state.ambienceMix };
+  persist();
+  if (state.ambienceMatch) syncSceneAmbience();
+  showToast("default mix saved ✨");
+});
 el.ambienceVolume.addEventListener("input", () => {
-  state.ambienceVolume = clamp(el.ambienceVolume.value, 35, 0, 100);
+  state.ambienceVolume = clamp(el.ambienceVolume.value, 55, 0, 100);
   if (state.ambienceNodes && state.audio) {
     state.ambienceNodes.master.gain.setTargetAtTime(ambienceTarget(), state.audio.currentTime, 0.1);
   }
@@ -6800,6 +7975,8 @@ el.ambienceMatch.addEventListener("click", () => {
   if (state.ambienceMatch) syncSceneAmbience();
   persist();
 });
+if (el.showBreakIdeas) el.showBreakIdeas.addEventListener("click", toggleBreakIdeas);
+if (el.breakIdeaHide) el.breakIdeaHide.addEventListener("click", toggleBreakIdeas);
 el.wake.addEventListener("click", () => {
   state.wakeLock = !state.wakeLock;
   el.wake.setAttribute("aria-checked", String(state.wakeLock));
@@ -7110,9 +8287,12 @@ document.addEventListener("keydown", event => {
   if (key === "p") openPrayer();
   if (key === "b") {
     if (state.mode === "focus") showToast("break ideas live on breaks ☕");
+    else if (!state.showBreakIdeas) showToast("break activities are hidden · press v to bring them back");
     else newBreakIdea();
     return;
   }
+  if (key === "v") { toggleBreakIdeas(); return; }
+  if (key === "u") { undoSkip(); return; }
 });
 
 let preMute = null;
