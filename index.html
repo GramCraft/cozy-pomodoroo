@@ -1615,6 +1615,57 @@ footer {
 .history-summary .stat strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
 .history-summary .stat span { display: block; margin-top: 2px; font-size: .66rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 
+/* v1.5.4 — your rhythm: week recap + today's ribbon */
+.week-recap {
+  margin-top: 16px; padding: 13px 15px;
+  border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--chip)), var(--chip));
+}
+.week-recap .recap-line { margin: 0; font-size: .86rem; font-weight: 700; line-height: 1.4; }
+.week-recap .recap-line strong { color: var(--accent-text, var(--accent)); }
+.week-recap .recap-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.week-recap .recap-chip {
+  display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%;
+  padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--chip);
+  font-size: .68rem; font-weight: 600; color: var(--muted);
+}
+.week-recap .recap-chip strong {
+  font-weight: 800; color: var(--accent-text, var(--accent));
+  max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.day-ribbon {
+  margin-top: 4px; padding: 12px 13px 9px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--chip);
+}
+.day-ribbon .ribbon-track {
+  position: relative; height: 34px; border-radius: 10px;
+  background: var(--track); overflow: hidden;
+}
+.day-ribbon .ribbon-block {
+  position: absolute; top: 6px; bottom: 6px; min-width: 4px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px var(--glow-a);
+}
+.day-ribbon .ribbon-block.partial {
+  background: color-mix(in srgb, var(--accent) 34%, var(--track));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.day-ribbon .ribbon-now {
+  position: absolute; top: 0; bottom: 0; width: 2px;
+  background: var(--accent-2); opacity: .75;
+  box-shadow: 0 0 10px var(--accent-2);
+}
+.day-ribbon .ribbon-hours {
+  display: flex; justify-content: space-between; margin-top: 6px;
+  font-size: .62rem; font-weight: 700; color: var(--muted); letter-spacing: .04em;
+}
+.day-ribbon .ribbon-empty {
+  margin: 8px 0 2px; font-size: .74rem; font-weight: 600;
+  color: var(--muted); text-align: center;
+}
+
 .history-chart {
   display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;
   align-items: end; height: 190px; padding: 14px 6px 4px;
@@ -1625,6 +1676,7 @@ footer {
   gap: 8px; height: 100%; min-width: 0;
 }
 .day .bar-wrap {
+  position: relative;
   width: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center;
 }
 .day .bar {
@@ -2080,8 +2132,72 @@ body.has-new .more-grid [data-action="help"]::after {
 .heat-cell.lp { background: color-mix(in srgb, var(--accent) 18%, var(--track)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
 .heat-cell.blank { background: transparent; }
 .heat-cell.today { outline: 1.5px solid var(--accent); outline-offset: 1px; }
-.heatmap-legend { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 8px; font-size: .62rem; font-weight: 700; color: var(--muted); }
+.heatmap-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 8px; font-size: .62rem; font-weight: 700; color: var(--muted); }
 .heatmap-legend .heat-cell { width: 9px; height: 9px; }
+.heatmap-legend .heat-cell.lp { margin-left: 6px; }
+
+/* v1.5.4 — your rhythm: month labels, weekday hints & tappable days */
+.heatmap-months { display: flex; gap: 4px; margin: 0 0 6px 17px; height: 12px; }
+.heatmap-months .heat-month { position: relative; width: 12px; height: 12px; flex: 0 0 auto; }
+.heatmap-months .heat-month i {
+  position: absolute; left: 0; top: 0; font-style: normal;
+  font-size: .58rem; font-weight: 700; color: var(--muted); white-space: nowrap;
+}
+.heatmap-body { display: flex; align-items: flex-start; gap: 5px; }
+.heatmap-days {
+  flex: 0 0 auto; display: grid; grid-template-rows: repeat(7, 12px); gap: 4px; width: 12px;
+  font-size: .56rem; font-weight: 700; line-height: 12px; color: var(--muted); text-align: center;
+}
+button.heat-cell { padding: 0; border: 0; font: inherit; cursor: pointer; }
+button.heat-cell:hover { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 1px; }
+.heat-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.heat-cell.selected { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+
+.day-card {
+  margin-top: 10px; padding: 12px 13px; border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 8%, var(--chip));
+}
+.day-card .day-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.day-card .day-card-head strong { font-size: .84rem; font-weight: 800; }
+.day-card .day-card-close {
+  flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+  font: inherit; font-size: 1rem; line-height: 1; cursor: pointer;
+}
+.day-card .day-card-close:hover { color: var(--ink); background: var(--chip); }
+.day-card .day-card-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.day-card .day-card-stats { margin: 0 0 9px; font-size: .74rem; font-weight: 600; color: var(--muted); }
+.day-card .day-card-list { display: flex; flex-direction: column; gap: 6px; }
+.day-card .day-task {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--chip); color: var(--ink); font: inherit; font-size: .76rem; font-weight: 600;
+  text-align: left; cursor: pointer; transition: border-color .25s;
+}
+.day-card .day-task:hover { border-color: var(--accent); }
+.day-card .day-task.plain { cursor: default; }
+.day-card .day-task.plain:hover { border-color: var(--line); }
+.day-card .day-task:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.day-card .day-task .when { flex: 0 0 auto; font-size: .64rem; font-weight: 700; color: var(--accent-text, var(--accent)); font-variant-numeric: tabular-nums; }
+.day-card .day-task .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.day-card .day-task .mins { flex: 0 0 auto; font-size: .64rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.day-card .day-card-empty { margin: 2px 0 0; font-size: .74rem; font-weight: 600; color: var(--muted); }
+
+/* v1.5.4 — a dashed goal line on the 7-day chart */
+.day .goal-mark {
+  position: absolute; left: 0; right: 0; height: 0; pointer-events: none;
+  border-top: 1px dashed color-mix(in srgb, var(--accent-2) 65%, transparent);
+  opacity: .85;
+}
+.chart-goal-note {
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+  margin-top: 7px; font-size: .62rem; font-weight: 700; color: var(--muted);
+}
+.chart-goal-note i {
+  display: inline-block; width: 16px; height: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--accent-2) 65%, transparent);
+}
 
 /* ============================================================
    v1.5.1 — every minute counts: honest time & pause hints
@@ -2695,17 +2811,26 @@ body.is-hidden .ring-comet {
         </div>
         <button id="close-history" class="icon-btn" type="button" aria-label="Close history">×</button>
       </div>
+      <div class="week-recap" id="history-recap"></div>
       <div class="history-summary" id="history-summary"></div>
       <div class="goal-progress" id="goal-progress"></div>
+      <span class="group-label">today's rhythm</span>
+      <div class="day-ribbon" id="day-ribbon" aria-label="Today's focus sessions on a 24-hour timeline"></div>
       <span class="group-label" id="log-label" hidden>today's moments</span>
       <div class="session-log" id="session-log" aria-label="Completed focus sessions today"></div>
       <span class="group-label">last 5 weeks</span>
       <div class="heatmap-wrap">
-        <div class="heatmap" id="history-heatmap" role="img" aria-label="Focus sessions over the last five weeks"></div>
-        <div class="heatmap-legend" aria-hidden="true">less<span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span>more</div>
+        <div class="heatmap-months" id="heatmap-months" aria-hidden="true"></div>
+        <div class="heatmap-body">
+          <div class="heatmap-days" aria-hidden="true"><span></span><span>m</span><span></span><span>w</span><span></span><span>f</span><span></span></div>
+          <div class="heatmap" id="history-heatmap" role="group" aria-label="Focus sessions over the last five weeks — pick a day"></div>
+        </div>
+        <div class="heatmap-legend" aria-hidden="true">less<span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span>more<span class="heat-cell lp"></span>partial</div>
+        <div class="day-card" id="day-card" hidden></div>
       </div>
       <span class="group-label">last 7 days</span>
       <div class="history-chart" id="history-chart" aria-label="Focus minutes over the last 7 days"></div>
+      <div class="chart-goal-note" id="chart-goal-note"></div>
     </div>
   </div>
 
@@ -2793,22 +2918,23 @@ body.is-hidden .ring-comet {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div class="hero-copy"><strong>a cozier mix</strong><span>layer your ambience, 12 new scenes &amp; calmer breaks</span></div>
-          <span class="version-pill">v1.5.3</span>
+          <div class="hero-copy"><strong>your rhythm, made clear</strong><span>a weekly recap, today's timeline &amp; truer numbers</span></div>
+          <span class="version-pill">v1.5.4</span>
         </div>
         <span class="group-label">the big ones</span>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎚️</span><div>ambience mixer<em>layer rain, wind, fire, waves, night &amp; cafe — each with its own volume switch</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🖼️</span><div>12 new scenes<em>glasshouse morning, bakery before dawn, planetarium, fire lookout, harbor ferry, midnight pool &amp; more</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">⏭️</span><div>skips that keep your focus<em>part of a skipped focus is saved, so your minutes are never lost</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📊</span><div>week recap<em>one gentle line for your week: minutes, sessions, best day, top task &amp; best hour</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌤️</span><div>today's rhythm<em>your sessions drawn on a 24-hour ribbon, with a line for now</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🗓️</span><div>tap a day<em>open any day in the heatmap to see its sessions and bring a task back</em></div></div>
         </div>
         <span class="group-label">little improvements</span>
         <div class="whatsnew-grid compact">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">➕</span><div>steady +5<em>adding time while a focus runs keeps the ring and comet in place</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🔆</span><div>halo breathing room<em>the timer glow no longer covers the task row on big screens</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">☕</span><div>breaks, at your pace<em>hide break activities in settings without losing your list</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🍫</span><div>cocoa corner, redrawn<em>a proper mug with a handle, a saucer and rising steam</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">✨</span><div>finer touches<em>an undo button on the skip toast, partial-focus bars &amp; a default ambience mix</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📏</span><div>honest total focus<em>1h 30m now reads 1h 30m, not 2m</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎯</span><div>a goal line on the week chart<em>see your daily goal beside the last 7 days</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🗺️</span><div>months &amp; weekdays<em>month names and weekday hints give the heatmap context</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">💾</span><div>presets stay lit<em>typing values that match a preset now highlights it</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌙</span><div>no ghost sessions<em>a timer that ended while the app was closed comes back paused, uncounted</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📥</span><div>import that sticks<em>a restored backup now keeps its times and settings for real</em></div></div>
         </div>
       </div>
     </div>
@@ -4591,7 +4717,7 @@ const PRESETS = {
 };
 
 const STORE_KEY = "cozy-pomodoro-v1";
-const CURRENT_VERSION = "1.5.3";
+const CURRENT_VERSION = "1.5.4";
 const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
 const PRAYER_METHODS = {
@@ -4736,9 +4862,14 @@ const el = {
   srStatus: document.getElementById("sr-status"),
   todayStats: document.getElementById("today-stats"),
   historyBtn: document.getElementById("history-btn"),
+  historyRecap: document.getElementById("history-recap"),
   historySummary: document.getElementById("history-summary"),
+  dayRibbon: document.getElementById("day-ribbon"),
   historyChart: document.getElementById("history-chart"),
   historyHeatmap: document.getElementById("history-heatmap"),
+  heatmapMonths: document.getElementById("heatmap-months"),
+  dayCard: document.getElementById("day-card"),
+  chartGoalNote: document.getElementById("chart-goal-note"),
   logLabel: document.getElementById("log-label"),
   sessionLog: document.getElementById("session-log"),
   toast: document.getElementById("toast"),
@@ -4908,8 +5039,11 @@ function normalize(raw, defaultScene = "cairo-dusk") {
         .slice(0, 400)
         .map(entry => {
           const minutes = Math.max(1, Math.min(180, Math.round(Number(entry.minutes) || 25)));
+          const at = Math.round(Number(entry.at));
           return {
-            at: Math.round(Number(entry.at)),
+            at,
+            start: Number.isFinite(Number(entry.start)) && Number(entry.start) > 0
+              ? Math.min(at, Math.round(Number(entry.start))) : 0,
             minutes,
             active: Math.max(1, Math.min(4 * 3600, Math.round(Number(entry.active) || minutes * 60))),
             unbroken: Math.max(0, Math.min(4 * 3600, Math.round(Number(entry.unbroken) || 0))),
@@ -5125,8 +5259,6 @@ const state = {
   ambienceNodes: null,
   wakeLockObj: null,
   mediaReady: false,
-  pendingFinish: false,
-  pendingEndAt: 0,
   sessionStartedAt: 0,
 };
 appBooted = true;
@@ -5280,8 +5412,23 @@ function importData(file) {
       const core = ["durations", "timer", "scene", "stats", "history", "savedRemaining"];
       if (!(data && data.state) && !core.some(key => key in payload)) throw new Error("unrecognized file");
       const cleanImport = normalize(payload);
+      // a backup can hold a running timer; import it paused so no session is credited on reload
+      if (cleanImport.timer) {
+        cleanImport.timer.running = false;
+        cleanImport.timer.endAt = 0;
+      }
       const task = typeof data.task === "string" ? data.task : (typeof payload.task === "string" ? payload.task : "");
       cleanImport.task = task.slice(0, 60);
+      // saved state keeps durations in minutes; normalize returns them in seconds
+      if (cleanImport.durations) {
+        cleanImport.durations = {
+          focus: cleanImport.durations.focus / 60,
+          short: cleanImport.durations.short / 60,
+          long: cleanImport.durations.long / 60,
+        };
+      }
+      // stop the pagehide save from writing the old state over the imported file before the reload
+      silent = true;
       localStorage.setItem(STORE_KEY, JSON.stringify(cleanImport));
       showToast("imported — reloading ✨");
       setTimeout(() => location.reload(), 700);
@@ -6369,6 +6516,15 @@ function formatDuration(seconds) {
   return Math.round(s / 60) + "m";
 }
 
+function formatLongDuration(seconds) {
+  const s = Math.max(0, Math.round(Number(seconds) || 0));
+  if (s < 60) return s + "s";
+  const h = Math.floor(s / 3600);
+  const m = Math.round((s % 3600) / 60);
+  if (h > 0) return h + "h" + (m ? " " + m + "m" : "");
+  return m + "m";
+}
+
 let lastTime = "";
 let lastTitle = "";
 let lastButton = "";
@@ -6777,6 +6933,7 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
       }
       state.sessionLog.unshift({
         at,
+        start: Math.max(0, at - Math.round(creditSeconds * 1000)),
         minutes: Math.max(1, Math.round(creditSeconds / 60)),
         active: creditSeconds,
         unbroken,
@@ -6805,6 +6962,7 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
         const task = el.task.value.trim().slice(0, 60);
         state.sessionLog.unshift({
           at,
+          start: Math.max(0, at - Math.round(creditSeconds * 1000)),
           minutes: Math.max(1, Math.round(creditSeconds / 60)),
           active: creditSeconds,
           unbroken,
@@ -7213,6 +7371,8 @@ function dateKeyOffset(daysAgo) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 
+let selectedHeatDay = "";
+
 function renderHeatmap() {
   if (!el.historyHeatmap) return;
   el.historyHeatmap.innerHTML = "";
@@ -7225,10 +7385,38 @@ function renderHeatmap() {
     days.push(d);
   }
   // pad the first column so weekdays line up as rows
-  for (let i = 0; i < days[0].getDay(); i++) {
+  const pad = days[0].getDay();
+  for (let i = 0; i < pad; i++) {
     const blank = document.createElement("span");
     blank.className = "heat-cell blank";
     el.historyHeatmap.appendChild(blank);
+  }
+  // month labels sit above the week column where each month starts
+  if (el.heatmapMonths) {
+    el.heatmapMonths.innerHTML = "";
+    const columns = Math.ceil((pad + days.length) / 7);
+    let lastLabel = "";
+    for (let c = 0; c < columns; c++) {
+      const slot = document.createElement("span");
+      slot.className = "heat-month";
+      let labelDay = null;
+      for (let r = 0; r < 7; r++) {
+        const idx = c * 7 - pad + r;
+        if (idx < 0 || idx >= days.length) continue;
+        if (days[idx].getDate() === 1) labelDay = days[idx];
+      }
+      if (!labelDay && c === 0) labelDay = days[0];
+      if (labelDay) {
+        const name = labelDay.toLocaleDateString(undefined, { month: "short" });
+        if (name !== lastLabel) {
+          lastLabel = name;
+          const label = document.createElement("i");
+          label.textContent = name;
+          slot.appendChild(label);
+        }
+      }
+      el.heatmapMonths.appendChild(slot);
+    }
   }
   const max = Math.max(1, ...Object.values(state.history).map(entry => entry.sessions));
   days.forEach(d => {
@@ -7237,18 +7425,261 @@ function renderHeatmap() {
     const ratio = entry.sessions / max;
     const partialOnly = entry.sessions === 0 && entry.focusSeconds >= 60;
     const level = entry.sessions === 0 ? 0 : ratio > .66 ? 3 : ratio > .33 ? 2 : 1;
-    const cell = document.createElement("span");
+    const cell = document.createElement("button");
+    cell.type = "button";
     cell.className = "heat-cell" + (level ? " l" + level : partialOnly ? " lp" : "") + (key === todayKey() ? " today" : "");
-    cell.title = d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) +
+    cell.dataset.day = key;
+    const label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) +
       (partialOnly ? " · partial focus · " + Math.round(entry.focusSeconds / 60) + " min"
         : " · " + entry.sessions + " session" + (entry.sessions === 1 ? "" : "s") + " · " + Math.round(entry.focusSeconds / 60) + " min");
+    cell.title = label + " · tap to see the day";
+    cell.setAttribute("aria-label", label);
+    cell.setAttribute("aria-pressed", String(key === selectedHeatDay));
+    cell.classList.toggle("selected", key === selectedHeatDay);
+    cell.addEventListener("click", () => {
+      selectedHeatDay = selectedHeatDay === key ? "" : key;
+      el.historyHeatmap.querySelectorAll("[data-day]").forEach(node => {
+        const active = node.dataset.day === selectedHeatDay;
+        node.classList.toggle("selected", active);
+        node.setAttribute("aria-pressed", String(active));
+      });
+      renderDayCard();
+    });
     el.historyHeatmap.appendChild(cell);
   });
+}
+
+function renderRecap() {
+  if (!el.historyRecap) return;
+  el.historyRecap.innerHTML = "";
+  const days = [];
+  for (let i = 6; i >= 0; i--) days.push(dateKeyOffset(i));
+  const daySet = new Set(days);
+  let sessions = 0;
+  let seconds = 0;
+  let bestKey = "";
+  let bestSeconds = 0;
+  days.forEach(key => {
+    const entry = state.history[key] || { sessions: 0, focusSeconds: 0 };
+    sessions += entry.sessions;
+    seconds += entry.focusSeconds;
+    if (entry.focusSeconds > bestSeconds) { bestSeconds = entry.focusSeconds; bestKey = key; }
+  });
+  const line = document.createElement("p");
+  line.className = "recap-line";
+  if (!sessions && seconds < 60) {
+    line.textContent = "no focus logged this week yet · a quiet start is still a start";
+    el.historyRecap.appendChild(line);
+    return;
+  }
+  line.append("this week: ");
+  const strong = document.createElement("strong");
+  strong.textContent = formatLongDuration(seconds);
+  line.append(strong, " focused" + (sessions ? " in " + sessions + " session" + (sessions === 1 ? "" : "s") : ""));
+  el.historyRecap.appendChild(line);
+
+  const weekLog = state.sessionLog.filter(entry => daySet.has(dateKeyFrom(new Date(entry.at))));
+  const taskSeconds = new Map();
+  const hourSeconds = new Array(24).fill(0);
+  weekLog.forEach(entry => {
+    const focus = Number(entry.active) || (Number(entry.minutes) || 0) * 60;
+    if (focus <= 0) return;
+    if (entry.task) taskSeconds.set(entry.task, (taskSeconds.get(entry.task) || 0) + focus);
+    hourSeconds[new Date(entry.at).getHours()] += focus;
+  });
+  const chips = document.createElement("div");
+  chips.className = "recap-chips";
+  const addChip = (label, value) => {
+    if (!value) return;
+    const chip = document.createElement("span");
+    chip.className = "recap-chip";
+    const val = document.createElement("strong");
+    val.textContent = value;
+    chip.append(label, val);
+    chips.appendChild(chip);
+  };
+  if (bestKey && bestSeconds >= 60) {
+    const label = new Date(bestKey + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" });
+    addChip("best day · ", label);
+  }
+  let topTask = "";
+  let topSeconds = 0;
+  taskSeconds.forEach((value, task) => { if (value > topSeconds) { topSeconds = value; topTask = task; } });
+  if (topTask) addChip("top task · ", topTask);
+  if (weekLog.length >= 3) {
+    let bestHour = 0;
+    hourSeconds.forEach((value, hour) => { if (value > hourSeconds[bestHour]) bestHour = hour; });
+    if (hourSeconds[bestHour] > 0) {
+      const h12 = bestHour % 12 || 12;
+      addChip("best hour · ", h12 + (bestHour < 12 ? "am" : "pm"));
+    }
+  }
+  if (chips.children.length) el.historyRecap.appendChild(chips);
+}
+
+function renderDayRibbon() {
+  if (!el.dayRibbon) return;
+  el.dayRibbon.innerHTML = "";
+  const dayStart = new Date();
+  dayStart.setHours(0, 0, 0, 0);
+  const dayStartMs = dayStart.getTime();
+  const dayMs = 24 * 3600 * 1000;
+  const dayEndMs = dayStartMs + dayMs;
+  const today = todayKey();
+  const blocks = state.sessionLog
+    .filter(entry => dateKeyFrom(new Date(entry.at)) === today)
+    .map(entry => {
+      const at = Number(entry.at) || Date.now();
+      const active = Math.max(1, Number(entry.active) || (Number(entry.minutes) || 1) * 60);
+      const start = Number(entry.start) > 0 ? Number(entry.start) : at - active * 1000;
+      return {
+        start: Math.max(dayStartMs, Math.min(dayEndMs - 60000, Math.min(start, at))),
+        end: Math.max(dayStartMs + 60000, Math.min(dayEndMs, Math.max(at, start + 60000))),
+        active,
+        task: typeof entry.task === "string" ? entry.task : "",
+        partial: entry.partial === true,
+      };
+    })
+    .sort((a, b) => a.start - b.start);
+  const time = ms => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const track = document.createElement("div");
+  track.className = "ribbon-track";
+  if (blocks.length) {
+    track.setAttribute("role", "img");
+    track.setAttribute("aria-label", "Focus sessions today: " + blocks.map(block =>
+      time(block.start) + " " + formatDuration(block.active) + (block.task ? " " + block.task : "")).join("; "));
+  } else {
+    track.setAttribute("aria-hidden", "true");
+  }
+  blocks.forEach(block => {
+    const node = document.createElement("span");
+    node.className = "ribbon-block" + (block.partial ? " partial" : "");
+    node.style.left = ((block.start - dayStartMs) / dayMs * 100).toFixed(2) + "%";
+    node.style.width = Math.max(0.7, (block.end - block.start) / dayMs * 100).toFixed(2) + "%";
+    node.title = time(block.start) + "–" + time(block.end) + " · " + formatDuration(block.active) +
+      (block.partial ? " partial focus" : " focus") + (block.task ? " · " + block.task : "");
+    track.appendChild(node);
+  });
+  const now = Date.now();
+  if (now >= dayStartMs && now <= dayEndMs) {
+    const marker = document.createElement("span");
+    marker.className = "ribbon-now";
+    marker.style.left = Math.min(100, Math.max(0, (now - dayStartMs) / dayMs * 100)).toFixed(2) + "%";
+    marker.setAttribute("aria-hidden", "true");
+    track.appendChild(marker);
+  }
+  const hours = document.createElement("div");
+  hours.className = "ribbon-hours";
+  hours.setAttribute("aria-hidden", "true");
+  ["12am", "6am", "noon", "6pm", "12am"].forEach(label => {
+    const span = document.createElement("span");
+    span.textContent = label;
+    hours.appendChild(span);
+  });
+  el.dayRibbon.append(track, hours);
+  if (!blocks.length) {
+    const empty = document.createElement("p");
+    empty.className = "ribbon-empty";
+    empty.textContent = "no focus sessions yet today · the day is still young";
+    el.dayRibbon.appendChild(empty);
+  }
+}
+
+function restoreTaskFromLog(entry) {
+  if (!entry || !entry.task) return;
+  el.task.value = entry.task;
+  lastTaskValue = entry.task;
+  state.taskGoal = entry.goal || 0;
+  state.taskDone = entry.done || 0;
+  state.taskCelebrated = state.taskGoal > 0 && state.taskDone >= state.taskGoal;
+  lastTitle = "";
+  persist();
+  render();
+  closeHistory();
+  showToast("task restored ✨");
+  el.task.focus();
+}
+
+function renderDayCard() {
+  if (!el.dayCard) return;
+  el.dayCard.innerHTML = "";
+  if (!selectedHeatDay) {
+    el.dayCard.hidden = true;
+    return;
+  }
+  const [y, m, d] = selectedHeatDay.split("-").map(Number);
+  const date = new Date(y, m - 1, d, 12);
+  const entry = state.history[selectedHeatDay] || { sessions: 0, focusSeconds: 0 };
+  const partialOnly = entry.sessions === 0 && entry.focusSeconds >= 60;
+  el.dayCard.hidden = false;
+  const head = document.createElement("div");
+  head.className = "day-card-head";
+  const title = document.createElement("strong");
+  title.textContent = date.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "day-card-close";
+  close.setAttribute("aria-label", "Close day details");
+  close.textContent = "×";
+  close.addEventListener("click", () => {
+    selectedHeatDay = "";
+    if (el.historyHeatmap) {
+      el.historyHeatmap.querySelectorAll("[data-day]").forEach(node => {
+        node.classList.remove("selected");
+        node.setAttribute("aria-pressed", "false");
+      });
+    }
+    renderDayCard();
+  });
+  head.append(title, close);
+  const stats = document.createElement("p");
+  stats.className = "day-card-stats";
+  stats.textContent = partialOnly
+    ? formatLongDuration(entry.focusSeconds) + " of partial focus"
+    : entry.sessions
+      ? formatLongDuration(entry.focusSeconds) + " focused · " + entry.sessions + " session" + (entry.sessions === 1 ? "" : "s")
+      : "no sessions on this day";
+  el.dayCard.append(head, stats);
+  const moments = state.sessionLog
+    .filter(item => dateKeyFrom(new Date(item.at)) === selectedHeatDay)
+    .slice(0, 8);
+  if (moments.length) {
+    const list = document.createElement("div");
+    list.className = "day-card-list";
+    moments.forEach(item => {
+      const hasTask = !!item.task;
+      const row = document.createElement(hasTask ? "button" : "div");
+      row.className = "day-task" + (hasTask ? "" : " plain");
+      if (hasTask) row.type = "button";
+      const when = document.createElement("span");
+      when.className = "when";
+      when.textContent = new Date(item.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = hasTask ? item.task : "a quiet focus session";
+      const mins = document.createElement("span");
+      mins.className = "mins";
+      mins.textContent = (item.active ? formatDuration(item.active) : (item.minutes + "m")) + (item.partial ? " · partial" : "");
+      row.title = hasTask ? "Restore “" + item.task + "” to the task box" : (item.partial ? "a skipped focus session" : "a quiet focus session");
+      if (hasTask) row.addEventListener("click", () => restoreTaskFromLog(item));
+      row.append(when, name, mins);
+      list.appendChild(row);
+    });
+    el.dayCard.appendChild(list);
+  } else if (!entry.sessions && entry.focusSeconds < 60) {
+    const empty = document.createElement("p");
+    empty.className = "day-card-empty";
+    empty.textContent = "rest counts too · tomorrow is a new page";
+    el.dayCard.appendChild(empty);
+  }
 }
 
 function renderHistory() {
   refreshDay();
   renderHeatmap();
+  renderRecap();
+  renderDayRibbon();
+  renderDayCard();
   const days = [];
   for (let i = 6; i >= 0; i--) {
     const key = dateKeyOffset(i);
@@ -7262,12 +7693,16 @@ function renderHistory() {
       today: i === 0,
     });
   }
-  const max = Math.max(25, ...days.map(day => day.minutes));
+  const focusMinutes = Math.max(1, Math.round(state.durations.focus / 60));
+  const goalSessions = Math.max(1, Math.round(Number(state.dailyGoal) || 8));
+  const goalMinutes = goalSessions * focusMinutes;
+  const max = Math.max(25, goalMinutes, ...days.map(day => day.minutes));
   el.historyChart.innerHTML = "";
   el.historyChart.setAttribute("role", "group");
   el.historyChart.setAttribute("aria-label",
     "Focus minutes over the last 7 days: " +
-    days.map(day => day.key + ", " + day.minutes + " minutes").join("; "));
+    days.map(day => day.key + ", " + day.minutes + " minutes").join("; ") +
+    ". Daily goal " + goalSessions + " sessions, about " + goalMinutes + " minutes.");
   days.forEach(day => {
     const cell = document.createElement("div");
     cell.className = "day" + (day.today ? " today" : "") + (day.minutes ? "" : " empty") + (day.partial ? " partial" : "");
@@ -7278,6 +7713,11 @@ function renderHistory() {
     bar.className = "bar";
     bar.style.height = (day.minutes ? Math.max(6, Math.round(day.minutes / max * 100)) : 2) + "%";
     wrap.appendChild(bar);
+    const mark = document.createElement("span");
+    mark.className = "goal-mark";
+    mark.style.bottom = Math.min(100, Math.round(goalMinutes / max * 100)) + "%";
+    mark.setAttribute("aria-hidden", "true");
+    wrap.appendChild(mark);
     const val = document.createElement("span");
     val.className = "val";
     val.textContent = day.minutes ? String(day.minutes) : "·";
@@ -7287,6 +7727,15 @@ function renderHistory() {
     cell.append(wrap, val, lbl);
     el.historyChart.appendChild(cell);
   });
+  if (el.chartGoalNote) {
+    el.chartGoalNote.innerHTML = "";
+    const line = document.createElement("i");
+    line.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.textContent = "daily goal · " + goalSessions + " session" + (goalSessions === 1 ? "" : "s") +
+      " × " + focusMinutes + "m = " + formatLongDuration(goalMinutes * 60);
+    el.chartGoalNote.append(line, text);
+  }
 
   let streak = 0;
   let offset = (state.history[dateKeyOffset(0)]?.sessions || 0) ? 0 : 1;
@@ -7302,7 +7751,7 @@ function renderHistory() {
   const stats = [
     [streak + "d", "streak"],
     [String(totals.sessions), "sessions"],
-    [Math.round(totals.minutes / 60) + "m", "total focus"],
+    [formatLongDuration(totals.minutes), "total focus"],
   ];
   el.historySummary.innerHTML = "";
   stats.forEach(([value, label]) => {
@@ -7354,19 +7803,7 @@ function renderHistory() {
       item.title = (hasTask ? "Restore “" + entry.task + "” to the task box" : (entry.partial ? "a skipped focus session" : "a quiet focus session")) + detail;
       if (hasTask) {
         item.type = "button";
-        item.addEventListener("click", () => {
-          el.task.value = entry.task;
-          lastTaskValue = entry.task;
-          state.taskGoal = entry.goal || 0;
-          state.taskDone = entry.done || 0;
-          state.taskCelebrated = state.taskGoal > 0 && state.taskDone >= state.taskGoal;
-          lastTitle = "";
-          persist();
-          render();
-          closeHistory();
-          showToast("task restored ✨");
-          el.task.focus();
-        });
+        item.addEventListener("click", () => restoreTaskFromLog(entry));
       }
       const time = document.createElement("span");
       time.className = "log-time";
@@ -7609,7 +8046,7 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.5.3 · a cozier mix" : "keyboard friends";
+  el.helpSubtitle.textContent = isNew ? "v1.5.4 · your rhythm" : "keyboard friends";
   if (isNew && state.seenVersion !== CURRENT_VERSION) {
     state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
@@ -7630,7 +8067,7 @@ function openScenes() {
   openDialog(el.scenesBackdrop, el.scenePill);
 }
 function closeScenes() { closeDialog(el.scenesBackdrop); }
-function openHistory() { renderHistory(); openDialog(el.historyBackdrop, el.historyBtn); }
+function openHistory() { selectedHeatDay = ""; renderHistory(); openDialog(el.historyBackdrop, el.historyBtn); }
 function closeHistory() { closeDialog(el.historyBackdrop); }
 function openMore() { openDialog(el.moreBackdrop, el.moreBtn); }
 function closeMore() { closeDialog(el.moreBackdrop); }
@@ -7692,11 +8129,11 @@ function applyNumericSettings() {
   el.dailyGoal.value = clamp(el.dailyGoal.value, 8, 1, 24);
   const previous = state.durations[state.mode];
   const progress = previous > 0 ? Math.max(0, Math.min(1, 1 - state.remaining / previous)) : 0;
-  state.durations.focus = el.focusMin.value * 60;
-  state.durations.short = el.shortMin.value * 60;
-  state.durations.long = el.longMin.value * 60;
-  state.beforeLong = el.cycleCount.value;
-  state.dailyGoal = el.dailyGoal.value;
+  state.durations.focus = Number(el.focusMin.value) * 60;
+  state.durations.short = Number(el.shortMin.value) * 60;
+  state.durations.long = Number(el.longMin.value) * 60;
+  state.beforeLong = Number(el.cycleCount.value);
+  state.dailyGoal = Number(el.dailyGoal.value);
   updateDurations(progress);
   syncPresets();
   persist();
@@ -7742,8 +8179,10 @@ if (bootAwayPaused) {
 } else if (clean.timer.running) {
   state.remaining = Math.max(0, (clean.timer.endAt - Date.now()) / 1000);
   if (state.remaining <= 0) {
-    state.pendingFinish = true;
-    state.pendingEndAt = clean.timer.endAt;
+    // the timer ended while the app was closed; restore it paused so no session is credited
+    state.remaining = Math.max(1, clean.timer.remaining);
+    state.targetSeconds = Math.max(state.remaining, clean.timer.target);
+    state.endAt = 0;
   }
 }
 buildPips();
@@ -7760,7 +8199,7 @@ if (navigator.onLine && state.prayer.source !== "offline" && bootLocation &&
     (!state.prayer.cache || state.prayer.cache.date !== prayerDateKey() || state.prayer.cache.key !== prayerCacheKey(bootLocation))) {
   fetchPrayerTimes();
 }
-if (clean.timer.running && !bootAwayPaused && !state.pendingFinish && Date.now() < clean.timer.endAt) {
+if (clean.timer.running && !bootAwayPaused && Date.now() < clean.timer.endAt) {
   state.endAt = clean.timer.endAt;
   state.running = true;
   state.sessionStartedAt = Date.now() - Math.max(0, (state.durations[state.mode] - state.remaining) * 1000);
@@ -8351,12 +8790,6 @@ window.addEventListener("storage", event => {
     adoptSharedSettings(fresh);
   }
 });
-
-if (state.pendingFinish) {
-  const endAt = state.pendingEndAt || Date.now();
-  state.pendingFinish = false;
-  finish(true, false, true, endAt);
-}
 </script>
 </body>
 </html>
