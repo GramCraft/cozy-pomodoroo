@@ -408,16 +408,16 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
   animation: petal-drift var(--dur, 10s) linear var(--delay, 0s) infinite;
 }
 @keyframes particle-fall {
-  0%   { transform: translate3d(0, -12vh, 0); opacity: 0; }
+  0%   { transform: translate3d(0, var(--start, -12vh), 0); opacity: 0; }
   15%  { opacity: .75; }
   85%  { opacity: .55; }
-  100% { transform: translate3d(var(--drift, 0px), 112vh, 0); opacity: 0; }
+  100% { transform: translate3d(var(--drift, 0px), var(--fall, 112vh), 0); opacity: 0; }
 }
 @keyframes particle-snow {
-  0%   { transform: translate3d(0, -10vh, 0); opacity: 0; }
+  0%   { transform: translate3d(0, var(--start, -10vh), 0); opacity: 0; }
   12%  { opacity: .85; }
   88%  { opacity: .6; }
-  100% { transform: translate3d(var(--drift, 20px), 108vh, 0); opacity: 0; }
+  100% { transform: translate3d(var(--drift, 20px), var(--fall, 108vh), 0); opacity: 0; }
 }
 @keyframes particle-float {
   from { transform: translate3d(0, 10vh, 0) scale(.7); opacity: .25; }
@@ -1038,18 +1038,7 @@ body[data-scene="midnight-pool"] {
 body.is-fullscreen #fullscreen-btn .expand { display: none; }
 body.is-fullscreen #fullscreen-btn .collapse { display: block; }
 
-/* focus mode — just the timer, on a slightly darker sky */
-.focus-shade {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: rgba(0, 0, 0, .30);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .5s var(--ease);
-}
-body[data-light="true"] .focus-shade { background: rgba(0, 0, 0, .12); }
-body.focus-mode .focus-shade { opacity: 1; }
+/* focus mode — just the timer, on the full scene */
 .focus-exit { display: none; }
 body.focus-mode .focus-exit { display: grid; place-items: center; position: fixed; top: calc(18px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right)); z-index: 5; background: var(--chip); border-color: var(--line); }
 body.focus-mode .top { display: none; }
@@ -2395,6 +2384,195 @@ body.is-hidden .ring-comet {
 .amb-layer .switch { width: 38px; height: 22px; }
 .amb-layer .switch::after { top: 3px; left: 3px; width: 16px; height: 16px; }
 .amb-layer .switch[aria-checked="true"]::after { transform: translateX(16px); }
+
+/* ============================================================
+   v1.6 — steady & cozy
+   ============================================================ */
+.primary-btn:disabled, .secondary-btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
+
+.storage-warning {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex; align-items: center; gap: 10px;
+  max-width: min(92vw, 470px);
+  padding: 9px 12px 9px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #ffb56b 55%, var(--line));
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .74rem; font-weight: 700;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.storage-warning button {
+  flex: 0 0 auto; padding: 5px 11px; border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-text, var(--accent));
+  font: inherit; font-size: .74rem; font-weight: 800; cursor: pointer;
+}
+
+/* calm motion + pause scene drift while the timer rests */
+body[data-motion="calm"] .sky *,
+body[data-motion="calm"] .sky::before,
+body[data-motion="calm"] .sky::after,
+body[data-motion="calm"] .scene-drift,
+body[data-motion="calm"] .scene-layer,
+body[data-motion="calm"] .layer,
+body[data-motion="calm"] .prim { animation: none !important; }
+body[data-motion="calm"] .particle { display: none !important; }
+body[data-motion="calm"] .p-ring { opacity: .35 !important; }
+body[data-motion="calm"] .ring-comet { display: none !important; }
+body:not(.is-running) .scene-drift,
+body:not(.is-running) .layer,
+body:not(.is-running) .prim,
+body:not(.is-running) .particle { animation-play-state: paused; }
+
+/* breathing guide on breaks */
+.breath-halo {
+  position: absolute; left: 50%; top: 50%;
+  width: 64%; aspect-ratio: 1;
+  margin: -32% 0 0 -32%;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
+  box-shadow: 0 0 40px var(--glow-b), inset 0 0 30px var(--glow-b);
+  opacity: 0; pointer-events: none; z-index: 0;
+  transform: scale(.78);
+  transition: opacity .4s ease;
+}
+.timer.breathing .breath-halo { animation: breath-cycle 14s ease-in-out infinite; }
+@keyframes breath-cycle {
+  0% { transform: scale(.78); opacity: .12; }
+  28.57% { transform: scale(1.08); opacity: .6; }
+  57.14% { transform: scale(1.08); opacity: .55; }
+  100% { transform: scale(.78); opacity: .12; }
+}
+.breath-label {
+  position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%);
+  z-index: 3; display: none;
+  font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+.timer.breathing .breath-label { display: block; }
+body[data-motion="calm"] .timer.breathing .breath-halo { animation: none !important; opacity: .32; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .timer.breathing .breath-halo { animation: none !important; opacity: .32; transform: scale(1); }
+}
+
+/* scene favorites */
+.scene-option { padding: 0; gap: 0; }
+.scene-pick {
+  display: flex; align-items: center; gap: 12px;
+  flex: 1; min-width: 0; align-self: stretch;
+  padding: 13px 4px 13px 14px;
+  border: 0; background: transparent; color: inherit;
+  font: inherit; text-align: left; cursor: pointer;
+}
+.scene-pick:focus-visible, .scene-fav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.scene-fav {
+  flex: 0 0 auto; width: 32px; align-self: stretch;
+  display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-size: .92rem; line-height: 1;
+  cursor: pointer; opacity: .4;
+  transition: opacity .25s, color .25s, transform .25s var(--ease);
+}
+.scene-fav:hover { opacity: .9; transform: scale(1.12); }
+.scene-fav[aria-pressed="true"] { opacity: 1; color: var(--accent-text, var(--accent)); }
+
+/* welcome card */
+.welcome-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.welcome-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 12px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--chip);
+}
+.welcome-item .welcome-icon { font-size: 1.1rem; line-height: 1.2; flex: 0 0 auto; }
+.welcome-item strong { display: block; font-size: .86rem; font-weight: 700; }
+.welcome-item em { display: block; margin-top: 2px; font-style: normal; font-size: .73rem; font-weight: 600; color: var(--muted); }
+
+.day-card-more { margin: 6px 0 0; font-size: .68rem; font-weight: 600; color: var(--muted); }
+
+.particle.mist {
+  width: var(--w, 240px); height: var(--h, 140px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--c1, rgba(235, 245, 245, .28)), transparent 70%);
+  filter: blur(18px);
+  animation: particle-mist var(--dur, 20s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes particle-mist {
+  from { transform: translate3d(-14vw, 4vh, 0) scale(.9); opacity: .1; }
+  to   { transform: translate3d(14vw, -4vh, 0) scale(1.25); opacity: .55; }
+}
+
+/* v1.6 scenes */
+body[data-scene="porch-chimes"] {
+  --bg: linear-gradient(160deg, #1a1218 0%, #4a2a2c 48%, #1c1418 100%);
+  --ink: #fbf0e2; --muted: #c9a990;
+  --panel: rgba(40, 24, 26, .82); --line: rgba(255, 190, 130, .15);
+  --accent: #f0b070; --accent-2: #ffd8a8; --track: rgba(255, 195, 140, .10);
+  --glow-a: rgba(245, 165, 95, .30); --glow-b: rgba(150, 80, 100, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(14, 4, 10, .5);
+  --on-accent: #2c1a0c;
+}
+body[data-scene="winter-window"] {
+  --bg: linear-gradient(155deg, #10121c 0%, #2a2a3e 55%, #12141c 100%);
+  --ink: #f6f0e8; --muted: #b8b6c4;
+  --panel: rgba(24, 24, 38, .84); --line: rgba(190, 210, 240, .15);
+  --accent: #f0b878; --accent-2: #a8c8e8; --track: rgba(200, 220, 245, .10);
+  --glow-a: rgba(245, 185, 115, .28); --glow-b: rgba(120, 165, 210, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(4, 6, 14, .52);
+  --on-accent: #2a1c0a;
+}
+body[data-scene="fern-stream"] {
+  --bg: linear-gradient(150deg, #eff6ea 0%, #cfe6d2 52%, #f4f9f0 100%);
+  --ink: #22362c; --muted: #557064;
+  --panel: rgba(255, 255, 252, .76); --line: rgba(60, 110, 88, .13);
+  --accent: #5fa886; --accent-2: #3d7d64; --accent-text: #33705a; --track: rgba(80, 140, 115, .12);
+  --glow-a: rgba(150, 215, 180, .34); --glow-b: rgba(140, 200, 220, .26);
+  --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(40, 80, 62, .16);
+  --on-accent: #ffffff;
+}
+body[data-scene="cliffside-falls"] {
+  --bg: linear-gradient(155deg, #081a22 0%, #16424c 52%, #061218 100%);
+  --ink: #eaf7f6; --muted: #9cbac0;
+  --panel: rgba(10, 30, 38, .84); --line: rgba(143, 230, 224, .15);
+  --accent: #8fe6e0; --accent-2: #c8f4ee; --track: rgba(150, 235, 230, .10);
+  --glow-a: rgba(110, 220, 215, .28); --glow-b: rgba(60, 140, 170, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 16, .5);
+  --on-accent: #06262a;
+}
+body[data-scene="corner-bookshop"] {
+  --bg: linear-gradient(150deg, #17110d 0%, #33261c 55%, #14100c 100%);
+  --ink: #f7efe2; --muted: #c0ad96;
+  --panel: rgba(36, 27, 20, .84); --line: rgba(232, 176, 106, .16);
+  --accent: #e8b06a; --accent-2: #f2d4a2; --track: rgba(240, 200, 145, .10);
+  --glow-a: rgba(235, 175, 105, .28); --glow-b: rgba(110, 150, 190, .18);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(8, 4, 2, .5);
+  --on-accent: #2a1c0c;
+}
+body[data-scene="fajr-rooftop"] {
+  --bg: linear-gradient(160deg, #f8eee6 0%, #f0c9c0 46%, #d6dcec 100%);
+  --ink: #3e3340; --muted: #6e5d68;
+  --panel: rgba(255, 250, 248, .74); --line: rgba(150, 100, 110, .13);
+  --accent: #d88a72; --accent-2: #8a9ac4; --accent-text: #b2624c; --track: rgba(190, 120, 110, .12);
+  --glow-a: rgba(250, 190, 165, .36); --glow-b: rgba(160, 175, 220, .26);
+  --chip: rgba(255, 255, 255, .6); --shadow: 0 30px 80px rgba(110, 70, 85, .16);
+  --on-accent: #2c1310;
+}
+body[data-scene="coast-train"] {
+  --bg: linear-gradient(155deg, #0a101c 0%, #1a2a44 52%, #0a1018 100%);
+  --ink: #f6f0e2; --muted: #a8b4c4;
+  --panel: rgba(16, 24, 40, .84); --line: rgba(240, 184, 122, .15);
+  --accent: #f0b87a; --accent-2: #8fd0d8; --track: rgba(245, 200, 145, .10);
+  --glow-a: rgba(240, 170, 95, .28); --glow-b: rgba(70, 140, 175, .22);
+  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 16, .5);
+  --on-accent: #2a1a08;
+}
 </style>
 </head>
 <body data-scene="cairo-dusk" data-light="false" data-mode="focus">
@@ -2407,7 +2585,6 @@ body.is-hidden .ring-comet {
       <div class="scene-grain"></div>
     </div>
   </div>
-  <div class="focus-shade" aria-hidden="true"></div>
 
   <div class="app">
     <header class="top">
@@ -2460,6 +2637,8 @@ body.is-hidden .ring-comet {
         <div class="timer-face">
           <span class="time" id="time" role="timer"><span class="mm">25</span><span class="colon">:</span><span class="ss">00</span></span>
         </div>
+        <div class="breath-halo" id="breath-halo" aria-hidden="true"></div>
+        <span class="breath-label" id="breath-label" aria-hidden="true"></span>
         <div class="bismillah" id="bismillah" aria-hidden="true">بِسْمِ اللَّهِ</div>
         <div class="pips" id="pips" role="img" aria-label="Completed focus sessions"></div>
         <span class="timer-hint" id="timer-hint" aria-hidden="true"></span>
@@ -2469,7 +2648,8 @@ body.is-hidden .ring-comet {
         <div class="task-row">
           <label class="task">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
-            <input id="task" type="text" maxlength="60" placeholder="what are you focusing on?" aria-label="What are you focusing on?" autocomplete="off" />
+            <input id="task" type="text" maxlength="60" placeholder="what are you focusing on?" aria-label="What are you focusing on?" autocomplete="off" list="task-recent" />
+            <datalist id="task-recent"></datalist>
           </label>
           <button id="task-estimate" class="estimate-btn" type="button" title="Estimated pomodoros for this task — click to change">🍅 0/4</button>
           <button id="idea-btn" class="estimate-btn idea-btn" type="button" aria-label="Catch an idea" title="Catch an idea (i)">💡<span class="badge" id="idea-badge" hidden>0</span></button>
@@ -2589,6 +2769,10 @@ body.is-hidden .ring-comet {
           <span class="label">scene shuffle<span class="sub">a fresh mood every session</span></span>
           <button id="scene-auto-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Change scene each session"></button>
         </div>
+        <div class="row">
+          <span class="label">calm motion<span class="sub">still scenes, no drifting or particles</span></span>
+          <button id="motion-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Calm scene motion"></button>
+        </div>
 
       </div>
       </div>
@@ -2606,6 +2790,7 @@ body.is-hidden .ring-comet {
             <button type="button" data-sound-style="bell" class="active" aria-pressed="true">bell</button>
             <button type="button" data-sound-style="soft" aria-pressed="false">soft</button>
             <button type="button" data-sound-style="wood" aria-pressed="false">wood</button>
+            <button type="button" data-sound-style="glass" aria-pressed="false">glass</button>
           </div>
         </div>
         <div class="row">
@@ -2619,6 +2804,10 @@ body.is-hidden .ring-comet {
         <div class="row">
           <label class="label" for="ambience-volume">master volume<span class="sub">overall level for the whole room</span></label>
           <input id="ambience-volume" class="volume-slider" type="range" min="0" max="100" />
+        </div>
+        <div class="row">
+          <span class="label">hear the mix<span class="sub">preview your ambience while the timer rests</span></span>
+          <button id="ambience-preview" class="secondary-btn" type="button" aria-pressed="false">preview</button>
         </div>
         <div class="row">
           <span class="label">pause ambience with timer<span class="sub">quiet when you're not focusing</span></span>
@@ -2659,6 +2848,10 @@ body.is-hidden .ring-comet {
         <div class="row">
           <span class="label">show break activities<span class="sub">rest ideas &amp; caught ideas on breaks</span></span>
           <button id="show-break-ideas" class="switch" type="button" role="switch" aria-checked="true" aria-label="Show break activities on breaks"></button>
+        </div>
+        <div class="row">
+          <span class="label">breathing guide<span class="sub">the ring breathes with you on breaks · in 4 · hold 4 · out 6</span></span>
+          <button id="breath-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Breathing guide on breaks"></button>
         </div>
       </div>
       <span class="presets-hint">a little something to do while you rest · shown when a break begins</span>
@@ -2738,6 +2931,10 @@ body.is-hidden .ring-comet {
       <span class="group-label">data</span>
       <div class="rows">
         <div class="row">
+          <span class="label">backup<span class="sub" id="backup-sub">none yet · kept on this device</span></span>
+          <button id="restore-backup" class="primary-btn compact" type="button">restore ↺</button>
+        </div>
+        <div class="row">
           <span class="label">export<span class="sub">download your settings & stats as json</span></span>
           <button id="export-data" class="primary-btn compact" type="button">export ↓</button>
         </div>
@@ -2773,6 +2970,7 @@ body.is-hidden .ring-comet {
       </div>
       <div class="segment scene-filter" role="group" aria-label="Filter scenes">
         <button type="button" data-scene-filter="all" class="active" aria-pressed="true">all</button>
+        <button type="button" data-scene-filter="favorites" aria-pressed="false">favorites</button>
         <button type="button" data-scene-filter="home" aria-pressed="false">home</button>
         <button type="button" data-scene-filter="nature" aria-pressed="false">nature</button>
         <button type="button" data-scene-filter="water" aria-pressed="false">water</button>
@@ -2918,28 +3116,51 @@ body.is-hidden .ring-comet {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div class="hero-copy"><strong>your rhythm, made clear</strong><span>a weekly recap, today's timeline &amp; truer numbers</span></div>
-          <span class="version-pill">v1.5.4</span>
+          <div class="hero-copy"><strong>steady &amp; cozy</strong><span>seven new scenes, four new sounds &amp; a safety net for your data</span></div>
+          <span class="version-pill">v1.6.0</span>
         </div>
         <span class="group-label">the big ones</span>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📊</span><div>week recap<em>one gentle line for your week: minutes, sessions, best day, top task &amp; best hour</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌤️</span><div>today's rhythm<em>your sessions drawn on a 24-hour ribbon, with a line for now</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🗓️</span><div>tap a day<em>open any day in the heatmap to see its sessions and bring a task back</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌅</span><div>seven new scenes<em>porch chimes, winter window seat, fern stream, cliffside falls, corner bookshop, fajr rooftop &amp; coast train — tap ♥ to keep a favorite</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎧</span><div>four new sounds<em>stream, birds, library &amp; train — mix them freely and preview the blend</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🛟</span><div>a data safety net<em>a backup is saved every day, restore it in one click, and broken saves recover by themselves</em></div></div>
         </div>
         <span class="group-label">little improvements</span>
         <div class="whatsnew-grid compact">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📏</span><div>honest total focus<em>1h 30m now reads 1h 30m, not 2m</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎯</span><div>a goal line on the week chart<em>see your daily goal beside the last 7 days</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🗺️</span><div>months &amp; weekdays<em>month names and weekday hints give the heatmap context</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">💾</span><div>presets stay lit<em>typing values that match a preset now highlights it</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌙</span><div>no ghost sessions<em>a timer that ended while the app was closed comes back paused, uncounted</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">📥</span><div>import that sticks<em>a restored backup now keeps its times and settings for real</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🔔</span><div>glass chime<em>a clear ringing chime for your session end</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🫁</span><div>breathing guide<em>a gentle ring that breathes in and out with your break</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌿</span><div>calm motion<em>less movement if you want a quieter screen</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🧠</span><div>recent tasks<em>your past tasks wait in the task box</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">↩️</span><div>undo a reset<em>a stray reset can be taken back, like a skip</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌙</span><div>truer sessions &amp; totals<em>focus across midnight splits cleanly, skips no longer count toward your cycle, and totals &amp; the week chart add up right</em></div></div>
         </div>
       </div>
     </div>
   </div>
 
+  <div class="backdrop" id="welcome-backdrop" hidden>
+    <div class="sheet welcome-sheet" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="welcome-title">welcome to cozy pomodoroo</h2>
+          <p>a calm little place to get things done</p>
+        </div>
+        <button id="close-welcome" class="icon-btn" type="button" aria-label="Close welcome">×</button>
+      </div>
+      <div class="welcome-list">
+        <div class="welcome-item"><span class="welcome-icon" aria-hidden="true">⏱️</span><div><strong>start a focus session</strong><em>press start, or space. pick focus or a break at the top.</em></div></div>
+        <div class="welcome-item"><span class="welcome-icon" aria-hidden="true">💡</span><div><strong>catch an idea</strong><em>press i while you focus. it waits for your next break.</em></div></div>
+        <div class="welcome-item"><span class="welcome-icon" aria-hidden="true">✨</span><div><strong>make it yours</strong><em>press c for scenes, s for settings and the sound mixer.</em></div></div>
+        <div class="welcome-item"><span class="welcome-icon" aria-hidden="true">🔒</span><div><strong>yours, on this device</strong><em>everything stays local. keep backups in settings → data.</em></div></div>
+      </div>
+      <button id="welcome-start" class="primary-btn wide" type="button">begin ✨</button>
+    </div>
+  </div>
+
+  <div class="storage-warning" id="storage-warning" role="alert" hidden>
+    <span>couldn't save on this device · your data may not stick</span>
+    <button id="storage-export" type="button">export</button>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
 
@@ -3007,7 +3228,8 @@ const CLIP = {
   arch: "polygon(50% 0, 66% 2%, 82% 10%, 93% 24%, 98% 42%, 100% 60%, 100% 100%, 0 100%, 0 60%, 2% 42%, 7% 24%, 18% 10%, 34% 2%)",
   leaf: "polygon(0 50%, 52% 0, 100% 42%, 48% 100%)",
   grass: "polygon(44% 100%, 56% 100%, 62% 55%, 50% 28%, 58% 0, 42% 0, 50% 28%, 38% 55%)",
-  tower: "polygon(38% 0, 62% 0, 72% 100%, 28% 100%)"
+  tower: "polygon(38% 0, 62% 0, 72% 100%, 28% 100%)",
+  fern: "polygon(50% 100%, 43% 78%, 27% 71%, 43% 67%, 33% 49%, 46% 48%, 41% 30%, 50% 36%, 50% 0, 58% 36%, 66% 28%, 60% 48%, 72% 47%, 63% 66%, 79% 69%, 61% 78%)"
 };
 
 const SCENES = [
@@ -3017,8 +3239,9 @@ const SCENES = [
     layers: {
       far: [
         P("dots", 0, 0, "100%", "100%", DOTS.stars),
-        P("orb", "78%", "9%", "18%", null, { c1: "#f4fffa", c2: "#bde9d6", glow: "70px" }),
-        P("frame", "64%", "12%", "24%", "34%", { frame: "5px", c1: "rgba(163,240,210,.10)", c2: "rgba(10,30,28,.12)", c3: "rgba(10,30,28,0)" })
+        P("frame", "66%", "10%", "26%", "42%", { frame: "5px", c1: "rgba(163,240,210,.16)", c2: "rgba(10,30,28,.12)", c3: "rgba(10,30,28,0)" }),
+        P("cross", "66%", "10%", "26%", "42%", { bar: "1.5px", c1: "rgba(163,240,210,.08)" }),
+        P("orb", "72.9%", "21%", "12%", null, { c1: "#f4fffa", c2: "#bde9d6", glow: "44px" })
       ],
       mid: [P("shape", 0, "66%", "100%", "34%", { c1: "rgba(40,130,110,.08)", c2: "rgba(16,72,64,.5)", clip: CLIP.hills })],
       near: [P("flat", 0, "88%", "100%", "12%", { c1: "rgba(8,28,27,.55)" })], weather: []
@@ -3178,7 +3401,7 @@ const SCENES = [
       far: [
         P("dots", 0, 0, "100%", "54%", { dots: "radial-gradient(circle, rgba(215,245,255,.7) 1px, transparent 1.8px)", dotSize: "140px 140px", dotPos: "22px 30px", twinkle: "8s" }),
         P("line", 0, "52%", "100%", "2px", { c1: "rgba(160,230,230,.38)" }),
-        P("orb", "50%", "10%", "12%", null, { c1: "rgba(220,255,255,.85)", c2: "rgba(120,200,220,.4)", glow: "60px" })
+        P("orb", "44%", "10%", "12%", null, { c1: "rgba(220,255,255,.85)", c2: "rgba(120,200,220,.4)", glow: "60px" })
       ],
       mid: [
         P("water", 0, "54%", "100%", "46%", { c1: "rgba(150,235,235,.09)", gap: "24px" }),
@@ -3186,8 +3409,17 @@ const SCENES = [
         P("beam", "44%", "54%", "12%", "46%", { c1: "rgba(165,240,240,.16)", clip: "polygon(38% 0, 62% 0, 100% 100%, 0 100%)", blur: "10px" })
       ],
       near: [
-        P("shape", "10%", "40%", "18%", "13%", { c1: "#061e28", c2: "#061e28", clip: CLIP.cabin }),
-        P("orb", "16%", "46%", "4%", null, { c1: "rgba(255,205,130,.9)", c2: "rgba(255,180,90,.5)", glow: "24px" })
+        P("flat", "4%", "51%", "28%", "1.4%", { c1: "rgba(6,24,32,.9)" }),
+        P("flat", "8%", "52.4%", "0.8%", "5%", { c1: "rgba(6,24,32,.85)" }),
+        P("flat", "17%", "52.4%", "0.8%", "5%", { c1: "rgba(6,24,32,.85)" }),
+        P("flat", "25%", "52.4%", "0.8%", "5%", { c1: "rgba(6,24,32,.85)" }),
+        P("shape", "11%", "38%", "16%", "14.5%", { c1: "#103340", c2: "#04161f", clip: CLIP.cabin }),
+        P("flat", "20.4%", "31.6%", "1.8%", "7%", { c1: "#0a2632" }),
+        P("patch", "12%", "54%", "12%", "16%", { c1: "rgba(255,200,120,.22)", blur: "10px" }),
+        P("flat", "14%", "44%", "5.4%", "6%", { c1: "#ffd58a", round: true, radius: "2px" }),
+        P("flat", "16.1%", "44%", "1.2%", "6%", { c1: "rgba(80,45,25,.55)" }),
+        P("flat", "14%", "46.4%", "5.4%", "1.2%", { c1: "rgba(80,45,25,.55)" }),
+        P("flat", "21%", "46%", "3%", "6.5%", { c1: "rgba(255,200,120,.55)", round: true, radius: "2px" })
       ],
       weather: []
     }
@@ -3542,7 +3774,7 @@ const SCENES = [
         P("shape", "61%", "66.4%", "16%", "6%", { c1: "#dcb98c", c2: "#9c7a52", round: true, radius: "8% 8% 48% 48% / 10% 10% 90% 90%" }),
         P("flat", "62%", "66.2%", "14%", "1.2%", { c1: "rgba(255,245,220,.5)", round: true, radius: "999px" }),
         P("flat", "69%", "35.4%", "7%", "6.6%", { c1: "#c98a62", c2: "#8a5a3a", round: true, radius: "18% 18% 42% 42%" }),
-        P("shape", "68.6%", "30.4%", "8%", "6.4%", { c1: "#8ab878", c2: "#4e8a58", clip: CLIP.leaf })
+        P("shape", "69%", "28.5%", "7%", "9%", { c1: "#8ab878", c2: "#4e8a58", clip: CLIP.fern })
       ],
       near: [
         P("shape", 0, "73%", "100%", "27%", { c1: "#dccca4", c2: "#b6a276" }),
@@ -3893,9 +4125,9 @@ const SCENES = [
         P("flat", "10%", "8%", "3%", "1.6%", { c1: "rgba(255,207,138,.5)" }),
         P("flat", "42%", "6%", "3.4%", "1.6%", { c1: "rgba(255,207,138,.5)" }),
         P("flat", "76%", "8%", "3%", "1.6%", { c1: "rgba(255,207,138,.5)" }),
-        P("flat", "54%", "36%", "16%", "4%", { c1: "rgba(80,110,110,.8)", round: true, radius: "4px" }),
-        P("flat", "54%", "40%", "1.4%", "8%", { c1: "rgba(60,90,90,.8)" }),
-        P("flat", "68.6%", "40%", "1.4%", "8%", { c1: "rgba(60,90,90,.8)" }),
+        P("flat", "56%", "56%", "16%", "4%", { c1: "rgba(80,110,110,.85)", round: true, radius: "4px" }),
+        P("flat", "57%", "60%", "1.4%", "8%", { c1: "rgba(60,90,90,.85)" }),
+        P("flat", "69.6%", "60%", "1.4%", "8%", { c1: "rgba(60,90,90,.85)" }),
         P("flat", 0, "66%", "100%", "1.4%", { c1: "rgba(255,207,138,.45)" })
       ],
       near: [
@@ -3982,17 +4214,26 @@ const SCENES = [
         P("shape", "10%", "38%", "14%", "7%", { c1: "#c99a5c", c2: "#7a5530", clip: CLIP.shade }),
         P("orb", "15.8%", "44.5%", "4%", null, { c1: "#fff0c8", c2: "#e8b060", glow: "46px" }),
         P("patch", "8%", "46%", "20%", "18%", { c1: "rgba(255,225,160,.16)", blur: "20px" }),
-        P("shape", "26%", "66%", "48%", "10%", { c1: "#3a2814", c2: "#1e140a" }),
-        P("flat", "34%", "58%", "16%", "9%", { c1: "#f0e6cc", clip: "polygon(0 100%, 48% 0, 52% 0, 100% 100%)" }),
-        P("flat", "50%", "58%", "16%", "9%", { c1: "#e8dcc0", clip: "polygon(0 100%, 48% 0, 52% 0, 100% 100%)" }),
-        P("flat", "49.7%", "58%", "0.6%", "9%", { c1: "rgba(120,90,50,.5)" })
+        P("shape", "26%", "66%", "48%", "10%", { c1: "#3a2814", c2: "#1e140a", round: true, radius: "4px" }),
+        P("flat", "26%", "66%", "48%", "1.2%", { c1: "rgba(230,195,135,.28)", round: true, radius: "999px" }),
+        P("flat", "42%", "64.8%", "16%", "1.8%", { c1: "rgba(90,60,30,.75)", round: true, radius: "50%" }),
+        P("flat", "34%", "57.5%", "15.6%", "8.4%", { c1: "#f2e8cf", clip: "polygon(0 24%, 100% 0, 100% 100%, 0 76%)" }),
+        P("flat", "49.8%", "57.5%", "15.6%", "8.4%", { c1: "#eadfc4", clip: "polygon(0 0, 100% 24%, 100% 76%, 0 100%)" }),
+        P("flat", "49.6%", "57.5%", "0.6%", "8.4%", { c1: "rgba(120,90,50,.5)" }),
+        P("flat", "36.6%", "61.2%", "10%", "0.5%", { c1: "rgba(120,95,60,.22)" }),
+        P("flat", "37.4%", "63.2%", "8.4%", "0.5%", { c1: "rgba(120,95,60,.18)" }),
+        P("flat", "52.4%", "61.2%", "10%", "0.5%", { c1: "rgba(120,95,60,.22)" }),
+        P("flat", "53.2%", "63.2%", "8.4%", "0.5%", { c1: "rgba(120,95,60,.18)" })
       ],
       near: [
         P("shape", 0, "74%", "100%", "26%", { c1: "rgba(40,28,14,.7)", c2: "rgba(18,12,6,.95)" }),
         P("flat", "72%", "84%", "10%", "2.6%", { c1: "#c8a86a", round: true, radius: "50%" }),
         P("flat", "70%", "82%", "7%", "4%", { c1: "#d8c8a8", round: true, radius: "0 0 40% 40%" })
       ],
-      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "8%", w: "24%", y: "40%", c1: "rgba(255,225,160,.65)" })]
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "steam", x: "70%", w: "8%", y: "78%", c1: "rgba(255,235,200,.28)" }),
+        P("weather", 0, 0, null, null, { kind: "dust", x: "8%", w: "24%", y: "40%", c1: "rgba(255,225,160,.65)" })
+      ]
     }
   },
   {
@@ -4194,9 +4435,16 @@ const SCENES = [
         P("rail", "6%", "10%", "88%", "68%", { c1: "rgba(115,150,110,.18)", gap: "52px" }),
         P("cross", "6%", "10%", "88%", "68%", { bar: "2px", bx: "50%", by: "52%", c1: "rgba(115,150,110,.18)" }),
         P("beam", "58%", "14%", "26%", "64%", { c1: "rgba(255,250,210,.24)", clip: "polygon(22% 0, 58% 0, 100% 100%, 0 100%)", blur: "8px" }),
-        P("shape", "12%", "62%", "18%", "16%", { c1: "rgba(86,140,88,.55)", c2: "rgba(42,95,62,.75)", clip: CLIP.leaf }),
-        P("shape", "76%", "56%", "16%", "22%", { c1: "rgba(96,150,92,.5)", c2: "rgba(42,95,62,.72)", clip: CLIP.leaf }),
-        P("shape", "64%", "66%", "10%", "14%", { c1: "rgba(120,165,100,.55)", c2: "rgba(55,110,70,.72)", clip: CLIP.leaf }),
+        P("shape", "14%", "76%", "13%", "10%", { c1: "#b07a5c", c2: "#7a4a38", round: true, radius: "10% 10% 42% 42%" }),
+        P("shape", "12%", "62%", "18%", "16%", { c1: "rgba(86,140,88,.6)", c2: "rgba(42,95,62,.78)", clip: CLIP.fern }),
+        P("shape", "16.4%", "53%", "11%", "13%", { c1: "rgba(105,155,100,.52)", c2: "rgba(48,100,66,.72)", clip: CLIP.leaf }),
+        P("shape", "78%", "76%", "12%", "11%", { c1: "#b07a5c", c2: "#7a4a38", round: true, radius: "10% 10% 42% 42%" }),
+        P("shape", "76%", "56%", "16%", "22%", { c1: "rgba(96,150,92,.55)", c2: "rgba(42,95,62,.75)", clip: CLIP.fern }),
+        P("shape", "80.4%", "47%", "10%", "15%", { c1: "rgba(108,160,104,.48)", c2: "rgba(48,100,66,.7)", clip: CLIP.leaf }),
+        P("shape", "66%", "79%", "8%", "7%", { c1: "#b07a5c", c2: "#7a4a38", round: true, radius: "10% 10% 42% 42%" }),
+        P("shape", "64%", "66%", "10%", "14%", { c1: "rgba(120,165,100,.58)", c2: "rgba(55,110,70,.75)", clip: CLIP.fern }),
+        P("flat", "37%", "64%", "0.7%", "20%", { c1: "rgba(70,120,80,.55)" }),
+        P("flat", "48%", "74%", "0.7%", "12%", { c1: "rgba(70,120,80,.55)" }),
         P("bloom", "34%", "56%", "7%", null, { c1: "#e8b06a", petal: "rgba(255,245,225,.9)", o: ".85" }),
         P("bloom", "46%", "68%", "5%", null, { c1: "#e8b06a", petal: "rgba(255,245,225,.88)", o: ".8" })
       ],
@@ -4305,12 +4553,14 @@ const SCENES = [
         P("shape", "46%", "26%", "18%", "32%", { c1: "rgba(100,155,120,.4)", c2: "rgba(45,95,75,.65)", round: true, radius: "50%" }),
         P("beam", "44%", "48%", "10%", "40%", { c1: "rgba(220,250,245,.55)", clip: "polygon(28% 0, 72% 0, 100% 100%, 0 100%)", blur: "2px" }),
         P("water", "32%", "84%", "36%", "12%", { c1: "rgba(190,240,230,.35)", gap: "10px" }),
-        P("patch", "36%", "78%", "28%", "12%", { c1: "rgba(190,245,235,.26)", blur: "16px" })
+        P("patch", "36%", "78%", "28%", "12%", { c1: "rgba(190,245,235,.26)", blur: "16px" }),
+        P("patch", "18%", "68%", "64%", "18%", { c1: "rgba(245,255,250,.3)", blur: "30px" }),
+        P("ring", "40%", "82%", "20%", null, { c1: "rgba(210,248,240,.4)", frame: "1.6px", dur: "9s" })
       ],
       near: [
         P("shape", 0, "78%", "100%", "22%", { c1: "rgba(50,95,72,.4)", c2: "rgba(24,52,42,.7)" }),
-        P("shape", "4%", "56%", "18%", "26%", { c1: "rgba(85,145,95,.7)", c2: "rgba(38,88,60,.85)", clip: CLIP.leaf }),
-        P("shape", "78%", "58%", "18%", "26%", { c1: "rgba(95,150,98,.65)", c2: "rgba(40,90,62,.85)", clip: CLIP.leaf }),
+        P("shape", "2%", "62%", "16%", "34%", { c1: "rgba(85,145,95,.8)", c2: "rgba(34,82,56,.9)", clip: CLIP.fern }),
+        P("shape", "82%", "60%", "16%", "36%", { c1: "rgba(95,150,98,.78)", c2: "rgba(38,86,60,.9)", clip: CLIP.fern }),
         P("shape", "12%", "66%", "5%", "24%", { c1: "#5f9670", c2: "#326a50", clip: CLIP.grass, o: ".85" }),
         P("shape", "76%", "68%", "5%", "22%", { c1: "#5f9670", c2: "#326a50", clip: CLIP.grass, o: ".85" }),
         P("bloom", "24%", "68%", "5%", null, { c1: "#e8c878", petal: "rgba(255,248,225,.88)", o: ".82" })
@@ -4633,13 +4883,13 @@ const SCENES = [
         P("orb", "46%", "58%", "3.4%", null, { c1: "#eaffff", c2: "#7fe0da", glow: "28px" }),
         P("orb", "64%", "66%", "2.6%", null, { c1: "#eaffff", c2: "#7fe0da", glow: "24px" }),
         P("flat", "76%", "64%", "6%", "2.2%", { c1: "rgba(240,250,250,.5)", round: true, radius: "50%" }),
-        P("flat", "75%", "67.6%", "8%", "0.8%", { c1: "rgba(200,245,245,.28)" }),
-        P("shape", "12%", "36%", "12%", "20%", { c1: "#b8785a", c2: "#6e4534", round: true, radius: "14% 14% 42% 42%" }),
-        P("shape", "14%", "26%", "8%", "16%", { c1: "#4e8e78", c2: "#1e5048", clip: CLIP.leaf }),
-        P("shape", "17%", "28%", "7%", "14%", { c1: "#5a9c82", c2: "#256052", clip: CLIP.leaf })
+        P("flat", "75%", "67.6%", "8%", "0.8%", { c1: "rgba(200,245,245,.28)" })
       ],
       near: [
         P("shape", 0, "86%", "100%", "14%", { c1: "rgba(28,72,82,.6)", c2: "rgba(6,22,30,.92)" }),
+        P("shape", "1%", "74%", "9%", "13%", { c1: "#b8785a", c2: "#6e4534", round: true, radius: "14% 14% 42% 42%" }),
+        P("shape", "0.4%", "60%", "7%", "16%", { c1: "#4e8e78", c2: "#1e5048", clip: CLIP.fern }),
+        P("shape", "4.4%", "62%", "6%", "14%", { c1: "#5a9c82", c2: "#256052", clip: CLIP.leaf }),
         P("shape", "68%", "80%", "26%", "10%", { c1: "rgba(70,120,126,.55)", c2: "rgba(24,54,62,.85)", round: true, radius: "12px 12px 0 0" }),
         P("flat", "71%", "82.6%", "12%", "2%", { c1: "rgba(240,232,210,.75)", round: true, radius: "3px" }),
         P("flat", "71%", "84.6%", "12%", "1.4%", { c1: "rgba(230,160,150,.6)", round: true, radius: "3px" }),
@@ -4652,6 +4902,268 @@ const SCENES = [
         P("weather", 0, 0, null, null, { kind: "steam", x: "20%", w: "60%", y: "54%", c1: "rgba(190,250,245,.14)" })
       ]
     }
+  },
+  {
+    id: "porch-chimes", category: "home", name: "porch chimes", swatch: "#f0b070", ambience: "wind",
+    preview: "linear-gradient(135deg, #1a1218, #4a2a2c 55%, #f0b070)", hint: "chimes in the evening air", halo: .16,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.motes),
+        P("orb", "84%", "22%", "9%", null, { c1: "#ffe9c4", c2: "#f0a868", glow: "60px", o: ".85" }),
+        P("patch", "80%", "26%", "28%", "22%", { c1: "rgba(240,160,90,.14)", blur: "26px" }),
+        P("shape", 0, "58%", "100%", "42%", { c1: "rgba(90,60,50,.38)", c2: "rgba(36,24,22,.7)", clip: CLIP.hills })
+      ],
+      mid: [
+        P("shape", "56%", "4%", "38%", "3%", { c1: "#8a5a3a", c2: "#5c3a24", round: true, radius: "4px" }),
+        P("flat", "74%", "7%", "0.5%", "22%", { c1: "rgba(40,28,22,.7)" }),
+        P("ring", "73.4%", "29%", "2%", null, { c1: "rgba(240,200,140,.55)", frame: "2px" }),
+        P("flat", "71.2%", "34.2%", "7.8%", "1%", { c1: "rgba(210,170,115,.8)", round: true, radius: "999px" }),
+        P("flat", "71.6%", "35.6%", "0.7%", "13%", { c1: "rgba(245,210,150,.88)", round: true, radius: "999px" }),
+        P("flat", "73.8%", "35.6%", "0.7%", "17%", { c1: "rgba(232,195,135,.82)", round: true, radius: "999px" }),
+        P("flat", "76%", "35.6%", "0.7%", "11%", { c1: "rgba(246,212,154,.86)", round: true, radius: "999px" }),
+        P("flat", "78.2%", "35.6%", "0.7%", "14%", { c1: "rgba(234,196,138,.8)", round: true, radius: "999px" }),
+        P("flat", 0, "72%", "100%", "3%", { c1: "rgba(70,46,36,.85)" }),
+        P("flat", "8%", "75%", "1%", "12%", { c1: "rgba(60,40,32,.8)" }),
+        P("flat", "30%", "75%", "1%", "12%", { c1: "rgba(60,40,32,.8)" }),
+        P("flat", "52%", "75%", "1%", "12%", { c1: "rgba(60,40,32,.8)" }),
+        P("flat", "88%", "75%", "1%", "12%", { c1: "rgba(60,40,32,.8)" }),
+        P("orb", "14%", "58%", "6%", null, { c1: "#fff2cc", c2: "#f0b266", glow: "40px" }),
+        P("shape", "11%", "48%", "12%", "11%", { c1: "#c99a5c", c2: "#7a5530", clip: CLIP.shade })
+      ],
+      near: [
+        P("shape", 0, "86%", "100%", "14%", { c1: "rgba(56,36,28,.6)", c2: "rgba(20,12,10,.92)" }),
+        P("shape", "10%", "79%", "7%", "8%", { c1: "#a05a44", c2: "#6a3528", round: true, radius: "16% 16% 34% 34%" }),
+        P("shape", "8.6%", "68%", "5%", "12%", { c1: "#6fae72", c2: "#2e6a48", clip: CLIP.leaf }),
+        P("shape", "12.4%", "70%", "4.6%", "10%", { c1: "#7fba7c", c2: "#3a7650", clip: CLIP.leaf }),
+        P("flat", "72%", "84%", "22%", "1.4%", { c1: "rgba(255,205,140,.18)", round: true, radius: "999px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "fireflies", c1: "rgba(255,215,150,.8)" })]
+    }
+  },
+  {
+    id: "winter-window", category: "home", name: "winter window seat", swatch: "#a8c8e8", ambience: "fire",
+    preview: "linear-gradient(135deg, #10121c, #2a2a3e 55%, #f0b878)", hint: "snow outside, warm lamp inside", halo: .12,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.motes),
+        P("patch", "52%", "58%", "58%", "34%", { c1: "rgba(120,160,200,.14)", blur: "30px" }),
+        P("frame", "52%", "10%", "38%", "52%", { frame: "9px", c1: "rgba(70,45,35,.9)", c2: "rgba(150,190,220,.5)", c3: "rgba(90,130,170,.55)" }),
+        P("cross", "52%", "10%", "38%", "52%", { bar: "3px", bx: "50%", by: "50%", c1: "rgba(70,45,35,.9)" }),
+        P("beam", "8%", "30%", "30%", "34%", { c1: "rgba(255,205,145,.22)", blur: "16px" })
+      ],
+      mid: [
+        P("shape", 0, "74%", "100%", "26%", { c1: "rgba(100,70,55,.35)", c2: "rgba(40,26,22,.7)" }),
+        P("flat", 0, "74%", "100%", "1.4%", { c1: "rgba(255,210,160,.18)" }),
+        P("flat", "20.2%", "0%", "0.4%", "17%", { c1: "rgba(40,28,22,.65)" }),
+        P("shape", "14%", "14%", "12%", "9%", { c1: "#e2b27a", c2: "#8a5a3a", round: true, radius: "14% 14% 46% 46%" }),
+        P("orb", "18.4%", "21%", "4.4%", null, { c1: "#fff4d8", c2: "#f0b266", glow: "36px" }),
+        P("shape", "12%", "66%", "30%", "8%", { c1: "#c89a72", c2: "#7a4e34", round: true, radius: "8px 8px 0 0" }),
+        P("shape", "12%", "72%", "3%", "8%", { c1: "rgba(120,80,56,.85)", c2: "rgba(70,44,30,.9)", round: true, radius: "4px" }),
+        P("shape", "39%", "72%", "3%", "8%", { c1: "rgba(120,80,56,.85)", c2: "rgba(70,44,30,.9)", round: true, radius: "4px" }),
+        P("shape", "16%", "59%", "6%", "7%", { c1: "#f0d4b0", c2: "#b98a5c", round: true, radius: "26% 26% 34% 34% / 18% 18% 30% 30%" }),
+        P("flat", "17.6%", "59%", "2.8%", "1.2%", { c1: "#e8c8a0", round: true, radius: "50%" }),
+        P("shape", "26%", "63%", "11%", "3%", { c1: "#b06a52", c2: "#7a4638", round: true, radius: "3px" }),
+        P("shape", "27%", "61%", "9%", "2.6%", { c1: "#e8dcc8", c2: "#b8a88e", round: true, radius: "3px" }),
+        P("shape", "55%", "62%", "32%", "6%", { c1: "#7a5240", c2: "#3e2820", round: true, radius: "6px" })
+      ],
+      near: [
+        P("shape", "2%", "82%", "34%", "18%", { c1: "#a8604c", c2: "#5c342e", round: true, radius: "40% 44% 20% 20% / 60% 60% 20% 20%" }),
+        P("shape", 0, "90%", "100%", "10%", { c1: "rgba(30,20,18,.5)", c2: "rgba(16,10,10,.85)" })
+      ],
+      weather: [
+        P("weather", "53%", "12%", "36%", "48%", { kind: "snow" }),
+        P("weather", 0, 0, null, null, { kind: "steam", x: "16.5%", w: "5%", y: "54%", c1: "rgba(255,235,210,.35)" })
+      ]
+    }
+  },
+  {
+    id: "fern-stream", category: "nature", name: "fern stream", swatch: "#5fa886", ambience: "stream",
+    preview: "linear-gradient(135deg, #eff6ea, #cfe6d2 55%, #5fa886)", hint: "moss, water and ferns", halo: .16, light: true,
+    layers: {
+      far: [
+        P("orb", "78%", "8%", "14%", null, { c1: "#fffce8", c2: "#d8ecb8", glow: "64px" }),
+        P("patch", "10%", "16%", "34%", "16%", { c1: "rgba(255,255,255,.5)", blur: "24px" }),
+        P("shape", 0, "48%", "100%", "52%", { c1: "rgba(140,190,150,.28)", c2: "rgba(75,135,100,.42)", clip: CLIP.hills })
+      ],
+      mid: [
+        P("shape", 0, "60%", "100%", "40%", { c1: "rgba(105,160,115,.34)", c2: "rgba(45,105,78,.56)" }),
+        P("shape", "38%", "56%", "46%", "38%", { c1: "rgba(175,235,225,.5)", c2: "rgba(55,130,140,.62)", clip: "polygon(20% 0, 34% 0, 56% 30%, 78% 64%, 100% 100%, 22% 100%, 48% 62%, 30% 32%)" }),
+        P("water", "40%", "66%", "40%", "28%", { c1: "rgba(240,255,250,.3)", gap: "13px" }),
+        P("patch", "40%", "74%", "38%", "20%", { c1: "rgba(200,250,240,.28)", blur: "20px" }),
+        P("shape", "28%", "69%", "11%", "8%", { c1: "#a3b0a8", c2: "#5d6d66", round: true, radius: "50%" }),
+        P("shape", "63%", "78%", "13%", "7%", { c1: "#aebbb2", c2: "#616f69", round: true, radius: "50%" }),
+        P("shape", "52%", "54%", "8%", "6%", { c1: "#98a59e", c2: "#56665f", round: true, radius: "50%" }),
+        P("shape", "16%", "74%", "10%", "7%", { c1: "#9caaa2", c2: "#58685f", round: true, radius: "50%" })
+      ],
+      near: [
+        P("shape", "3%", "48%", "20%", "38%", { c1: "#5aa474", c2: "#225a40", clip: CLIP.fern }),
+        P("shape", "10%", "62%", "15%", "30%", { c1: "#6cb27f", c2: "#2a6548", clip: CLIP.fern, o: ".95" }),
+        P("shape", "74%", "46%", "22%", "40%", { c1: "#5fa878", c2: "#245c42", clip: CLIP.fern }),
+        P("shape", "84%", "64%", "14%", "28%", { c1: "#70b684", c2: "#2d684b", clip: CLIP.fern, o: ".94" }),
+        P("shape", "52%", "70%", "9%", "18%", { c1: "#63a878", c2: "#2a6046", clip: CLIP.fern, o: ".85" }),
+        P("bloom", "22%", "60%", "5%", null, { c1: "#e8c878", petal: "rgba(255,250,232,.9)", o: ".85" }),
+        P("bloom", "68%", "66%", "4.4%", null, { c1: "#e8c878", petal: "rgba(255,250,232,.88)", o: ".8" }),
+        P("rows", 0, "80%", "100%", "20%", { c1: "rgba(50,120,80,.18)", gap: "16px" }),
+        P("shape", 0, "90%", "100%", "10%", { c1: "rgba(40,96,64,.35)", c2: "rgba(18,58,38,.7)" })
+      ],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "mist", x: "26%", w: "52%", y: "64%", c1: "rgba(235,252,240,.22)" }),
+        P("weather", 0, 0, null, null, { kind: "dust", y: "36%", c1: "rgba(240,250,200,.55)" })
+      ]
+    }
+  },
+  {
+    id: "cliffside-falls", category: "water", name: "cliffside falls", swatch: "#8fe6e0", ambience: "stream",
+    preview: "linear-gradient(135deg, #081a22, #16424c 52%, #8fe6e0)", hint: "where the water falls", halo: .18,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "46%", DOTS.stars),
+        P("orb", "76%", "10%", "12%", null, { c1: "#f4fbff", c2: "#b8dde6", glow: "56px" }),
+        P("shape", 0, "46%", "100%", "36%", { c1: "rgba(30,80,92,.5)", c2: "rgba(8,34,44,.85)", clip: CLIP.peaks }),
+        P("patch", "32%", "30%", "40%", "40%", { c1: "rgba(150,220,225,.12)", blur: "34px" })
+      ],
+      mid: [
+        P("shape", 0, "52%", "100%", "48%", { c1: "rgba(16,58,68,.35)", c2: "rgba(4,22,30,.8)" }),
+        P("shape", "0%", "34%", "30%", "66%", { c1: "rgba(16,50,60,.85)", c2: "rgba(4,18,24,.95)", clip: CLIP.peaks }),
+        P("shape", "72%", "40%", "28%", "60%", { c1: "rgba(18,54,64,.82)", c2: "rgba(4,18,24,.95)", clip: CLIP.peaks }),
+        P("beam", "42%", "26%", "14%", "62%", { c1: "rgba(210,250,250,.55)", clip: "polygon(34% 0, 66% 0, 88% 100%, 12% 100%)", blur: "6px" }),
+        P("beam", "45%", "28%", "8%", "58%", { c1: "rgba(255,255,255,.5)", clip: "polygon(38% 0, 62% 0, 76% 100%, 24% 100%)", blur: "3px" }),
+        P("water", "30%", "74%", "46%", "22%", { c1: "rgba(210,248,248,.2)", gap: "18px" }),
+        P("shape", "34%", "82%", "38%", "10%", { c1: "rgba(120,200,205,.3)", c2: "rgba(30,100,115,.5)", round: true, radius: "50%" })
+      ],
+      near: [
+        P("patch", "30%", "84%", "48%", "16%", { c1: "rgba(220,255,255,.18)", blur: "16px" }),
+        P("ring", "36%", "84%", "24%", null, { c1: "rgba(210,250,250,.4)", frame: "2px", dur: "9s" }),
+        P("ring", "48%", "88%", "16%", null, { c1: "rgba(210,250,250,.32)", frame: "1.6px", dur: "7s", delay: "2s" }),
+        P("shape", "2%", "70%", "24%", "30%", { c1: "rgba(8,32,40,.85)", c2: "rgba(3,14,20,.95)", clip: CLIP.pine }),
+        P("shape", "76%", "74%", "22%", "26%", { c1: "rgba(8,32,40,.85)", c2: "rgba(3,14,20,.95)", clip: CLIP.pine }),
+        P("shape", 0, "90%", "100%", "10%", { c1: "rgba(6,26,34,.55)", c2: "rgba(2,12,18,.9)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "mist", x: "26%", w: "48%", y: "68%", c1: "rgba(220,250,250,.3)" })]
+    }
+  },
+  {
+    id: "corner-bookshop", category: "city", name: "corner bookshop", swatch: "#e8b06a", ambience: "library",
+    preview: "linear-gradient(135deg, #17110d, #33261c 55%, #e8b06a)", hint: "shelves, ladders and rain", halo: .14,
+    layers: {
+      far: [
+        P("patch", "64%", "18%", "26%", "30%", { c1: "rgba(150,200,235,.16)", blur: "24px" }),
+        P("dots", "61%", "13%", "30%", "42%", DOTS.bokeh),
+        P("frame", "60%", "12%", "32%", "44%", { frame: "7px", c1: "rgba(70,45,30,.9)", c2: "rgba(120,170,210,.35)", c3: "rgba(50,85,120,.55)" }),
+        P("cross", "60%", "12%", "32%", "44%", { bar: "2.4px", bx: "50%", by: "48%", c1: "rgba(70,45,30,.9)" })
+      ],
+      mid: [
+        P("flat", "2%", "20%", "1.2%", "60%", { c1: "rgba(84,54,36,.85)" }),
+        P("flat", "4%", "26%", "46%", "1.6%", { c1: "rgba(120,80,50,.8)" }),
+        P("flat", "4%", "52%", "46%", "1.6%", { c1: "rgba(120,80,50,.8)" }),
+        P("flat", "4%", "78%", "46%", "1.6%", { c1: "rgba(120,80,50,.8)" }),
+        P("flat", "6%", "15%", "2.6%", "11%", { c1: "#a8583e" }),
+        P("flat", "9%", "17%", "2.2%", "9%", { c1: "#4e7a66" }),
+        P("flat", "12%", "14%", "2.8%", "12%", { c1: "#c9a04e" }),
+        P("flat", "16%", "16%", "2.4%", "10%", { c1: "#7a5a8a" }),
+        P("flat", "20%", "15%", "3%", "11%", { c1: "#b06a4a" }),
+        P("flat", "25%", "17%", "2.2%", "9%", { c1: "#3f6e8a" }),
+        P("flat", "29%", "14%", "2.8%", "12%", { c1: "#c0804e" }),
+        P("flat", "34%", "16%", "2.4%", "10%", { c1: "#587a5a" }),
+        P("flat", "38%", "15%", "3%", "11%", { c1: "#9a6a4a" }),
+        P("flat", "43%", "17%", "2.4%", "9%", { c1: "#b08a56" }),
+        P("flat", "6%", "41%", "2.8%", "11%", { c1: "#7a5a4a" }),
+        P("flat", "10%", "43%", "2.4%", "9%", { c1: "#a8744e" }),
+        P("flat", "14%", "40%", "3%", "12%", { c1: "#4e6e7a" }),
+        P("flat", "19%", "42%", "2.4%", "10%", { c1: "#c9a45a" }),
+        P("flat", "23%", "40%", "2.8%", "12%", { c1: "#8a5a6a" }),
+        P("flat", "28%", "43%", "2.4%", "9%", { c1: "#5a7a5e" }),
+        P("flat", "33%", "41%", "3%", "11%", { c1: "#b0623e" }),
+        P("flat", "38%", "43%", "2.4%", "9%", { c1: "#d0b078" }),
+        P("flat", "42%", "41%", "2.8%", "11%", { c1: "#6e5a8a" }),
+        P("flat", "27%", "6%", "0.5%", "22%", { c1: "rgba(40,28,18,.7)" }),
+        P("shape", "21%", "4%", "14%", "8%", { c1: "#c99a5c", c2: "#7a5530", clip: CLIP.shade }),
+        P("orb", "26.6%", "11%", "4%", null, { c1: "#ffe9c0", c2: "#e8a95a", glow: "40px" })
+      ],
+      near: [
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(24,16,10,.5)", c2: "rgba(12,8,6,.85)" }),
+        P("shape", "6%", "76%", "34%", "12%", { c1: "#5a3a28", c2: "#33200f", round: true, radius: "8px 8px 0 0" }),
+        P("flat", "10%", "72%", "8%", "4%", { c1: "#e8dcc8", round: true, radius: "3px" }),
+        P("flat", "24%", "72.6%", "7%", "3.4%", { c1: "#d8c8b0", round: true, radius: "3px" })
+      ],
+      weather: [
+        P("weather", "60%", "12%", "32%", "44%", { kind: "rain" }),
+        P("weather", 0, 0, null, null, { kind: "dust", y: "30%", c1: "rgba(255,220,160,.6)" })
+      ]
+    }
+  },
+  {
+    id: "fajr-rooftop", category: "quiet", name: "fajr rooftop", swatch: "#d88a72", ambience: "birds",
+    preview: "linear-gradient(135deg, #f8eee6, #f0c9c0 46%, #d6dcec)", hint: "first light over the roofs", halo: .26, light: true,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "34%", DOTS.stars),
+        P("orb", "62%", "42%", "18%", null, { c1: "#fff6e0", c2: "#f0b090", glow: "90px" }),
+        P("patch", "10%", "16%", "38%", "16%", { c1: "rgba(255,255,255,.5)", blur: "24px" }),
+        P("patch", "50%", "28%", "34%", "14%", { c1: "rgba(255,220,220,.34)", blur: "24px" })
+      ],
+      mid: [
+        P("shape", 0, "60%", "100%", "40%", { c1: "rgba(190,165,175,.2)", c2: "rgba(110,92,112,.58)" }),
+        P("shape", "6%", "58%", "7%", "26%", { c1: "#a8949e", c2: "#7a6878", clip: CLIP.tower }),
+        P("shape", "14%", "62%", "9%", "24%", { c1: "#b8a0a4", c2: "#8a7684", clip: CLIP.cabin }),
+        P("shape", "28%", "66%", "12%", "22%", { c1: "#b0a0a8", c2: "#847080", clip: CLIP.cabin }),
+        P("shape", "46%", "64%", "10%", "22%", { c1: "#a898a2", c2: "#7c6a7a", clip: CLIP.cabin }),
+        P("shape", "60%", "68%", "12%", "20%", { c1: "#b4a4ac", c2: "#887684", clip: CLIP.cabin }),
+        P("shape", "78%", "62%", "9%", "24%", { c1: "#b8a4aa", c2: "#8a7682", clip: CLIP.cabin }),
+        P("flat", "17.8%", "78.4%", "1.4%", "1.6%", { c1: "rgba(255,220,150,.65)" }),
+        P("flat", "33%", "79.4%", "1.4%", "1.6%", { c1: "rgba(255,220,150,.6)" }),
+        P("flat", "50%", "80.4%", "1.4%", "1.6%", { c1: "rgba(255,220,150,.55)" }),
+        P("flat", "65%", "81.6%", "1.4%", "1.6%", { c1: "rgba(255,220,150,.5)" }),
+        P("flat", "81.6%", "79.8%", "1.4%", "1.6%", { c1: "rgba(255,220,150,.55)" }),
+        P("beam", "30%", "40%", "26%", "40%", { c1: "rgba(255,225,210,.22)", clip: "polygon(30% 0, 70% 0, 100% 100%, 0 100%)", blur: "18px" })
+      ],
+      near: [
+        P("flat", 0, "80%", "100%", "4%", { c1: "rgba(120,95,105,.55)" }),
+        P("shape", 0, "84%", "100%", "16%", { c1: "rgba(110,86,96,.45)", c2: "rgba(66,50,64,.85)" }),
+        P("shape", "6%", "74%", "5%", "8%", { c1: "#b06a58", c2: "#7a4638", round: true, radius: "18% 18% 34% 34% / 20% 20% 48% 48%" }),
+        P("flat", "7.4%", "72.8%", "2.2%", "1%", { c1: "#d09070", round: true, radius: "999px" }),
+        P("shape", "70%", "77%", "5%", "5.5%", { c1: "#c98a70", c2: "#8a5a48", round: true, radius: "16% 16% 40% 40%" }),
+        P("shape", "70.6%", "71.4%", "2.4%", "6.4%", { c1: "#7fae7a", c2: "#4e7a58", clip: CLIP.leaf }),
+        P("shape", "72.6%", "72.4%", "2.2%", "5.4%", { c1: "#8cba84", c2: "#557f5c", clip: CLIP.leaf })
+      ],
+      weather: [
+        P("weather", 0, 0, null, null, { kind: "mist", x: "10%", w: "80%", y: "58%", c1: "rgba(255,240,235,.24)" }),
+        P("weather", 0, 0, null, null, { kind: "dust", y: "46%", c1: "rgba(255,240,220,.6)" }),
+        P("weather", 0, 0, null, null, { kind: "steam", x: "6.8%", w: "4%", y: "69%", c1: "rgba(255,240,225,.3)" })
+      ]
+    }
+  },
+  {
+    id: "coast-train", category: "city", name: "coast train", swatch: "#f0b87a", ambience: "train",
+    preview: "linear-gradient(135deg, #0a101c, #1a2a44 52%, #f0b87a)", hint: "a window seat by the sea", halo: .14,
+    layers: {
+      far: [
+        P("dots", "16%", "13%", "68%", "26%", DOTS.stars),
+        P("orb", "68%", "24%", "10%", null, { c1: "#fff2d0", c2: "#f0b87a", glow: "50px" }),
+        P("patch", "24%", "36%", "52%", "26%", { c1: "rgba(235,170,110,.16)", blur: "26px" }),
+        P("shape", "22%", "40%", "52%", "10%", { c1: "rgba(20,40,60,.45)", c2: "rgba(10,24,40,.3)", clip: CLIP.hills }),
+        P("line", "16%", "48%", "68%", "2px", { c1: "rgba(230,190,140,.4)" }),
+        P("water", "16%", "50%", "68%", "18%", { c1: "rgba(180,220,230,.14)", gap: "20px" }),
+        P("frame", "14%", "12%", "72%", "58%", { frame: "12px", c1: "rgba(32,36,48,.92)", c2: "rgba(60,92,130,.3)", c3: "rgba(18,36,64,.45)", radius: "26px" }),
+        P("cross", "14%", "12%", "72%", "58%", { bar: "9px", bx: "50%", by: "50%", c1: "rgba(32,36,48,.92)" })
+      ],
+      mid: [
+        P("flat", "10%", "72%", "80%", "2.4%", { c1: "rgba(60,50,44,.9)", round: true, radius: "4px" }),
+        P("shape", "6%", "74%", "38%", "26%", { c1: "#7a4a4a", c2: "#3e2430", round: true, radius: "28% 28% 10% 10% / 42% 42% 12% 12%" }),
+        P("shape", "0%", "50%", "12%", "46%", { c1: "#8a5a56", c2: "#46282e", round: true, radius: "30% 40% 10% 10% / 40% 40% 10% 10%" }),
+        P("orb", "60.6%", "63.6%", "5.6%", null, { c1: "#fff2d0", c2: "#f0b87a", glow: "30px" }),
+        P("flat", "63.2%", "69%", "0.6%", "2%", { c1: "rgba(200,160,110,.6)" }),
+        P("flat", "60.4%", "70.6%", "6.4%", "1.2%", { c1: "rgba(200,160,110,.55)", round: true, radius: "4px" }),
+        P("flat", "62%", "72%", "14%", "1.6%", { c1: "rgba(180,140,100,.5)" })
+      ],
+      near: [
+        P("shape", "54%", "70%", "46%", "12%", { c1: "rgba(70,44,42,.85)", c2: "rgba(30,20,26,.95)", round: true, radius: "14px 14px 0 0" }),
+        P("shape", "0%", "88%", "100%", "12%", { c1: "rgba(20,16,22,.55)", c2: "rgba(8,8,12,.9)" }),
+        P("streak", "20%", "40%", "14%", "2px", { c1: "rgba(255,210,150,.8)", dur: "7s", o: ".7" }),
+        P("streak", "50%", "54%", "12%", "2px", { c1: "rgba(255,190,130,.6)", dur: "9s", delay: "2s", o: ".6" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "30%", c1: "rgba(255,220,170,.55)" })]
+    }
   }
 ];
 
@@ -4662,6 +5174,10 @@ const AMBIENCE_SOUNDS = [
   { id: "waves", name: "waves", sub: "water rolling in" },
   { id: "night", name: "night", sub: "crickets and hush" },
   { id: "cafe", name: "cafe", sub: "faraway murmur" },
+  { id: "stream", name: "stream", sub: "bright little brook" },
+  { id: "birds", name: "birds", sub: "soft morning chirps" },
+  { id: "library", name: "library", sub: "quiet room & page turns" },
+  { id: "train", name: "train", sub: "slow rail clatter" },
 ];
 
 const SCENE_MIX = {
@@ -4671,18 +5187,41 @@ const SCENE_MIX = {
   "snow-lodge": { wind: 60, fire: 25 },
   "forest-nook": { wind: 35, night: 45 },
   "neon-alley": { rain: 55, cafe: 25 },
-  "night-train": { wind: 45, rain: 25 },
+  "night-train": { train: 45, rain: 20 },
   "lantern-market": { cafe: 45, fire: 30 },
   "rainy-window": { rain: 60, wind: 20 },
   "glasshouse-morning": { rain: 55, wind: 20 },
   "bakery-dawn": { cafe: 55, fire: 20 },
-  "rainy-reading-room": { rain: 60, fire: 25 },
-  "record-shop": { cafe: 50, rain: 20 },
+  "rainy-reading-room": { rain: 50, library: 45, fire: 20 },
+  "record-shop": { cafe: 45, library: 25 },
   "laundromat-night": { wind: 45, night: 25 },
   "planetarium": { night: 60 },
   "fire-lookout": { fire: 45, wind: 35, night: 25 },
   "harbor-ferry": { waves: 55, wind: 30 },
   "midnight-pool": { waves: 60, night: 20 },
+  "book-nook": { library: 45, fire: 35 },
+  "quran-desk": { library: 40, wind: 25 },
+  "tea-room": { library: 35, wind: 20 },
+  "bamboo-grove": { wind: 45, birds: 30 },
+  "spring-dawn": { birds: 50, wind: 25 },
+  "orchard-hammock": { birds: 40, wind: 35 },
+  "cherry-courtyard": { birds: 40, wind: 25 },
+  "lavender-haze": { wind: 55, birds: 15 },
+  "subway-platform": { train: 40, wind: 25 },
+  "cloud-forest": { rain: 45, birds: 25, wind: 25 },
+  "zen-koi": { stream: 50, birds: 25 },
+  "kelp-reef": { stream: 40, waves: 40 },
+  "hot-spring": { stream: 45, fire: 20 },
+  "mushroom-hollow": { stream: 35, birds: 25 },
+  "honey-lamp": { fire: 50, library: 20 },
+  "winter-lake": { wind: 60 },
+  "porch-chimes": { wind: 45, birds: 35 },
+  "winter-window": { fire: 45, wind: 35 },
+  "fern-stream": { stream: 55, birds: 30, wind: 15 },
+  "cliffside-falls": { stream: 60, wind: 25 },
+  "corner-bookshop": { library: 50, rain: 30 },
+  "fajr-rooftop": { birds: 50, wind: 30 },
+  "coast-train": { train: 45, waves: 30 },
 };
 
 function sceneMix(scene) {
@@ -4707,7 +5246,7 @@ const SCENE_CATEGORIES = [
   { id: "city", tagline: "out in the world" },
   { id: "quiet", tagline: "breathe" },
 ];
-const SCENE_FILTERS = ["all", ...SCENE_CATEGORIES.map(category => category.id)];
+const SCENE_FILTERS = ["all", "favorites", ...SCENE_CATEGORIES.map(category => category.id)];
 
 const PRESETS = {
   "classic":   { focus: 25, short: 5,  long: 15, cycle: 4 },
@@ -4717,7 +5256,8 @@ const PRESETS = {
 };
 
 const STORE_KEY = "cozy-pomodoro-v1";
-const CURRENT_VERSION = "1.5.4";
+const BACKUP_KEY = STORE_KEY + "-backups";
+const CURRENT_VERSION = "1.6.0";
 const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
 const PRAYER_METHODS = {
@@ -4976,6 +5516,18 @@ const el = {
   bismillah: document.getElementById("bismillah"),
   timerHint: document.getElementById("timer-hint"),
   away: document.getElementById("away-toggle"),
+  taskRecent: document.getElementById("task-recent"),
+  breathLabel: document.getElementById("breath-label"),
+  ambiencePreview: document.getElementById("ambience-preview"),
+  motionToggle: document.getElementById("motion-toggle"),
+  breathToggle: document.getElementById("breath-toggle"),
+  restoreBackup: document.getElementById("restore-backup"),
+  backupSub: document.getElementById("backup-sub"),
+  storageWarning: document.getElementById("storage-warning"),
+  storageExport: document.getElementById("storage-export"),
+  welcomeBackdrop: document.getElementById("welcome-backdrop"),
+  closeWelcome: document.getElementById("close-welcome"),
+  welcomeStart: document.getElementById("welcome-start"),
 };
 
 function clamp(value, fallback, min, max) {
@@ -4983,9 +5535,27 @@ function clamp(value, fallback, min, max) {
   const n = Number(value);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
 }
+let loadNote = "";
 function load() {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
-  catch { return {}; }
+  let raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch { return {}; }
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+  } catch { /* damaged: fall through to backups */ }
+  for (const backup of readBackups()) {
+    try {
+      const parsed = JSON.parse(backup.json);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        try { localStorage.setItem(STORE_KEY, backup.json); } catch { /* ignore */ }
+        loadNote = "saved data looked broken · restored your backup";
+        return parsed;
+      }
+    } catch { /* try the next one */ }
+  }
+  loadNote = "saved data looked broken · starting fresh";
+  return {};
 }
 function dateKeyFrom(date = new Date()) {
   return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
@@ -4998,7 +5568,8 @@ function timeOfDayScene() {
 
 function randomScene(current, filter) {
   let pool;
-  if (filter && filter !== "all") pool = SCENES.filter(scene => scene.category === filter).map(scene => scene.id);
+  if (filter === "favorites") pool = (state.sceneFavorites || []).filter(id => SCENES.some(scene => scene.id === id));
+  else if (filter && filter !== "all") pool = SCENES.filter(scene => scene.category === filter).map(scene => scene.id);
   else pool = SCENES.map(scene => scene.id);
   if (!pool || !pool.length) pool = SCENES.map(scene => scene.id);
   const ids = pool.filter(id => id !== current);
@@ -5190,23 +5761,44 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     const legacy = ["rain", "wind", "fire", "waves"].includes(s.ambienceKind) ? s.ambienceKind : "rain";
     ambienceMix[legacy] = clamp(s.ambienceVolume, 55, 0, 100) || 55;
   }
+  const beforeLongValue = clamp(s.beforeLong, 4, 1, 12);
+  const oldCompleted = Math.max(0, Math.round(Number(s.completed) || 0));
+  // v1.5 kept completed breaks; v1.6 keeps completed focus sessions in this cycle
+  const completedValue = s.cycleVersion === 2
+    ? oldCompleted
+    : Math.min(beforeLongValue, oldCompleted + (timerMode === "focus" ? 0 : 1));
+  const lifetimeRaw = (s.lifetime && typeof s.lifetime === "object") ? s.lifetime : {};
+  const historySessions = Object.values(history).reduce((n, entry) => n + entry.sessions, 0);
+  const historySeconds = Object.values(history).reduce((n, entry) => n + entry.focusSeconds, 0);
+  const lifetime = {
+    sessions: Math.max(historySessions, Math.max(0, Math.round(Number(lifetimeRaw.sessions) || 0))),
+    focusSeconds: Math.max(historySeconds, Math.max(0, Math.round(Number(lifetimeRaw.focusSeconds) || 0))),
+  };
+  const savedTaskDay = typeof s.taskDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.taskDay) ? s.taskDay : "";
+  const keepTaskProgress = !savedTaskDay || savedTaskDay === key;
+  const sceneFavorites = (Array.isArray(s.sceneFavorites) ? s.sceneFavorites : [])
+    .filter((id, i, arr) => typeof id === "string" && SCENES.some(scene => scene.id === id) && arr.indexOf(id) === i)
+    .slice(0, 40);
+  const welcomed = s.welcomed === true || !!s.seenVersion || s.scene != null || s.durations != null;
   return {
     scene: SCENES.some(scene => scene.id === s.scene) ? s.scene : defaultScene,
     durations,
-    completed: Math.max(0, Math.round(Number(s.completed) || 0)),
-    beforeLong: clamp(s.beforeLong, 4, 1, 12),
+    completed: completedValue,
+    beforeLong: beforeLongValue,
     stats,
     history,
+    lifetime,
     dailyGoal: clamp(s.dailyGoal, 8, 1, 24),
     taskGoal: clamp(s.taskGoal, 4, 0, 8),
-    taskDone: Math.max(0, Math.round(Number(s.taskDone) || 0)),
-    taskCelebrated: s.taskCelebrated === true,
+    taskDone: keepTaskProgress ? Math.max(0, Math.round(Number(s.taskDone) || 0)) : 0,
+    taskCelebrated: keepTaskProgress && s.taskCelebrated === true,
+    taskDay: key,
     sessionLog,
     savedRemaining,
     savedTargets,
     timer,
     sound: s.sound !== false,
-    soundStyle: ["bell", "soft", "wood"].includes(s.soundStyle) ? s.soundStyle : "bell",
+    soundStyle: ["bell", "soft", "wood", "glass"].includes(s.soundStyle) ? s.soundStyle : "bell",
     chimeVolume: clamp(s.chimeVolume, 70, 0, 100),
     ambience: s.ambience === true,
     ambienceMix,
@@ -5232,6 +5824,10 @@ function normalize(raw, defaultScene = "cairo-dusk") {
     breakIdea: typeof s.breakIdea === "string" ? s.breakIdea.slice(0, 60) : "",
     ideas,
     seenVersion: typeof s.seenVersion === "string" ? s.seenVersion : (s.seenWhatsNew === true ? "1.2" : ""),
+    motion: s.motion === "calm" ? "calm" : "full",
+    sceneFavorites,
+    breathGuide: s.breathGuide !== false,
+    welcomed,
   };
 }
 
@@ -5267,13 +5863,16 @@ function settingsPayload() {
   return {
     scene: state.scene,
     completed: state.completed,
+    cycleVersion: 2,
     beforeLong: state.beforeLong,
     stats: state.stats,
     history: state.history,
+    lifetime: state.lifetime,
     dailyGoal: state.dailyGoal,
     taskGoal: state.taskGoal,
     taskDone: state.taskDone,
     taskCelebrated: state.taskCelebrated,
+    taskDay: state.taskDay,
     sessionLog: state.sessionLog,
     savedRemaining: state.savedRemaining,
     savedTargets: state.savedTargets,
@@ -5306,6 +5905,10 @@ function settingsPayload() {
     focusMode: state.focusMode,
     ringShape: state.ringShape,
     seenVersion: state.seenVersion,
+    motion: state.motion,
+    sceneFavorites: state.sceneFavorites,
+    breathGuide: state.breathGuide,
+    welcomed: state.welcomed,
     durations: {
       focus: state.durations.focus / 60,
       short: state.durations.short / 60,
@@ -5324,26 +5927,110 @@ function settingsPayload() {
 
 let ready = false;
 let silent = false;
+let backupDay = "";
+let saveFailed = false;
+
+function readBackups() {
+  try {
+    const list = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter(b => b && typeof b.json === "string" && Number.isFinite(Number(b.at)))
+      .slice(0, 3);
+  } catch { return []; }
+}
+
+function writeBackup(force = false) {
+  try {
+    const current = localStorage.getItem(STORE_KEY);
+    if (!current) return false;
+    const list = readBackups();
+    if (list[0] && list[0].json === current) return false;
+    if (!force && list[0] && dateKeyFrom(new Date(list[0].at)) === todayKey()) return false;
+    list.unshift({ at: Date.now(), json: current });
+    localStorage.setItem(BACKUP_KEY, JSON.stringify(list.slice(0, 3)));
+    syncBackupRow();
+    return true;
+  } catch { return false; }
+}
+
+function maybeDailyBackup() {
+  const day = todayKey();
+  if (backupDay === day) return;
+  backupDay = day;
+  writeBackup(false);
+}
+
+function syncStorageWarning() {
+  if (!el.storageWarning) return;
+  el.storageWarning.hidden = !saveFailed;
+}
+
 function persist() {
   if (!ready || silent) return;
   try {
+    maybeDailyBackup();
     localStorage.setItem(STORE_KEY, JSON.stringify({ ...settingsPayload(), _tab: TAB_ID }));
-  } catch { /* private mode, no big deal */ }
+    if (saveFailed) { saveFailed = false; syncStorageWarning(); }
+  } catch {
+    if (!saveFailed) { saveFailed = true; syncStorageWarning(); }
+  }
 }
 
 function refreshDay() {
+  let changed = false;
   if (state.stats.date !== todayKey()) {
     state.stats = { date: todayKey(), sessions: 0, focusSeconds: 0 };
-    persist();
+    changed = true;
+  }
+  if (state.taskDay !== todayKey()) {
+    state.taskDay = todayKey();
+    state.taskDone = 0;
+    state.taskCelebrated = false;
+    if (el.task) lastTaskValue = el.task.value;
+    renderEstimate();
+    changed = true;
+  }
+  if (changed) persist();
+}
+
+function applyMotion() {
+  el.body.dataset.motion = state.motion === "calm" ? "calm" : "full";
+}
+
+function mergeProgressFrom(fresh) {
+  if (fresh.stats.date === state.stats.date) {
+    state.stats = {
+      ...state.stats,
+      sessions: Math.max(state.stats.sessions, fresh.stats.sessions),
+      focusSeconds: Math.max(state.stats.focusSeconds, fresh.stats.focusSeconds),
+    };
+  }
+  Object.keys(fresh.history).forEach(k => {
+    const cur = state.history[k] || { sessions: 0, focusSeconds: 0 };
+    state.history[k] = {
+      sessions: Math.max(cur.sessions, fresh.history[k].sessions),
+      focusSeconds: Math.max(cur.focusSeconds, fresh.history[k].focusSeconds),
+    };
+  });
+  const seen = new Set(state.sessionLog.map(entry => entry.at));
+  fresh.sessionLog.forEach(entry => { if (!seen.has(entry.at)) state.sessionLog.push(entry); });
+  state.sessionLog.sort((a, b) => b.at - a.at);
+  state.sessionLog = state.sessionLog.slice(0, 400);
+  if (fresh.lifetime) {
+    state.lifetime = {
+      sessions: Math.max(state.lifetime.sessions, fresh.lifetime.sessions),
+      focusSeconds: Math.max(state.lifetime.focusSeconds, fresh.lifetime.focusSeconds),
+    };
   }
 }
 
 function adoptSharedSettings(fresh) {
   const oldScene = state.scene;
   const oldFull = state.durations[state.mode];
-  ["scene", "completed", "taskGoal", "taskDone", "taskCelebrated", "durations", "beforeLong", "dailyGoal", "sound", "soundStyle", "chimeVolume",
+  ["scene", "completed", "taskGoal", "taskDone", "taskCelebrated", "taskDay", "durations", "beforeLong", "dailyGoal", "sound", "soundStyle", "chimeVolume",
     "ambience", "ambienceMix", "sceneMixes", "defaultMix", "ambienceVolume", "ambienceFollow", "ambienceMatch", "wakeLock",
-    "auto", "awayPause", "notify", "sceneAuto", "ringShape", "sakeenah", "prayer",
+    "auto", "awayPause", "notify", "sceneAuto", "ringShape", "sakeenah", "prayer", "motion", "sceneFavorites", "breathGuide",
     "breakIdeas", "showBreakIdeas", "ideas", "sceneFilter", "recentScenes", "savedTargets"].forEach(key => { state[key] = fresh[key]; });
   if (!state.running) {
     const cap = state.mode === "short" ? 60 * 60 : 90 * 60;
@@ -5363,7 +6050,38 @@ function adoptSharedSettings(fresh) {
     highlightScene(state.scene);
   }
   filterScenes(state.sceneFilter, false);
+  applyMotion();
   buildPips();
+  syncRingButtons();
+  syncRingPath();
+  syncSoundButtons();
+  renderAmbienceLayers();
+  syncPresets();
+  syncPrayerInputs();
+  syncSettingsControls();
+  renderIdeaBadge();
+  renderCaughtIdeas();
+  syncAmbience();
+  updateWakeLock();
+  render();
+}
+
+// a running tab keeps its timer, but still takes in the other tab's preferences
+function applyLooseSettings(fresh) {
+  const oldScene = state.scene;
+  ["sound", "soundStyle", "chimeVolume", "ambience", "ambienceMix", "sceneMixes", "defaultMix",
+    "ambienceVolume", "ambienceFollow", "ambienceMatch", "wakeLock", "auto", "awayPause", "notify",
+    "sceneAuto", "ringShape", "sakeenah", "prayer", "motion", "sceneFavorites", "breathGuide", "dailyGoal",
+    "breakIdeas", "showBreakIdeas", "ideas", "sceneFilter", "recentScenes"].forEach(key => { state[key] = fresh[key]; });
+  if (fresh.scene !== oldScene) {
+    silent = true;
+    try { applyScene(fresh.scene, true); } finally { silent = false; }
+  } else {
+    syncSceneFilterCounts();
+    highlightScene(state.scene);
+  }
+  filterScenes(state.sceneFilter, false);
+  applyMotion();
   syncRingButtons();
   syncRingPath();
   syncSoundButtons();
@@ -5390,7 +6108,7 @@ function exportData() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "cozy-pomodoroo-backup.json";
+    a.download = "cozy-pomodoroo-backup-" + todayKey() + ".json";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -5405,13 +6123,14 @@ function importData(file) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
+    let cleanImport = null;
     try {
       const data = JSON.parse(reader.result);
       const payload = (data && data.state) ? data.state : data;
       if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("bad file");
-      const core = ["durations", "timer", "scene", "stats", "history", "savedRemaining"];
-      if (!(data && data.state) && !core.some(key => key in payload)) throw new Error("unrecognized file");
-      const cleanImport = normalize(payload);
+      const known = ["durations", "timer", "scene", "stats", "history", "sessionLog", "savedRemaining", "dailyGoal", "sound", "ambienceMix", "prayer", "breakIdeas"];
+      if (!known.some(key => key in payload)) throw new Error("unrecognized file");
+      cleanImport = normalize(payload);
       // a backup can hold a running timer; import it paused so no session is credited on reload
       if (cleanImport.timer) {
         cleanImport.timer.running = false;
@@ -5427,16 +6146,35 @@ function importData(file) {
           long: cleanImport.durations.long / 60,
         };
       }
-      // stop the pagehide save from writing the old state over the imported file before the reload
-      silent = true;
-      localStorage.setItem(STORE_KEY, JSON.stringify(cleanImport));
-      showToast("imported — reloading ✨");
-      setTimeout(() => location.reload(), 700);
     } catch {
-      showToast("import failed");
+      showToast("import failed · not a cozy backup");
+      return;
     }
+    const days = Object.keys(cleanImport.history).length;
+    const summary = cleanImport.lifetime.sessions + " session" + (cleanImport.lifetime.sessions === 1 ? "" : "s") +
+      " · " + days + " day" + (days === 1 ? "" : "s") + " · " + formatLongDuration(cleanImport.lifetime.focusSeconds);
+    showToast("import " + summary + " · replaces this device's data", {
+      label: "replace",
+      duration: 20000,
+      onClick: () => applyImport(cleanImport),
+    });
   };
+  reader.onerror = () => showToast("import failed");
   reader.readAsText(file);
+}
+
+function applyImport(cleanImport) {
+  try {
+    writeBackup(true);
+    silent = true;
+    localStorage.setItem(STORE_KEY, JSON.stringify(cleanImport));
+    try { localStorage.removeItem(STORE_KEY + "-finish"); } catch { /* ignore */ }
+    showToast("imported — reloading ✨");
+    setTimeout(() => location.reload(), 700);
+  } catch {
+    silent = false;
+    showToast("import failed · couldn't save");
+  }
 }
 
 /* ---------- scenes ---------- */
@@ -5450,7 +6188,8 @@ const WEATHER = {
   leaves:    { count: 14, duration: [7, 13], size: [7, 13] },
   bubbles:   { count: 16, duration: [6, 12], size: [3, 8] },
   embers:    { count: 14, duration: [3.5, 7], size: [1.5, 3.5] },
-  petals:    { count: 12, duration: [8, 14], size: [5, 9] }
+  petals:    { count: 12, duration: [8, 14], size: [5, 9] },
+  mist:      { count: 6, duration: [16, 26], size: [140, 260] }
 };
 
 function varName(name) { return name.replace(/[A-Z]/g, c => "-" + c.toLowerCase()); }
@@ -5474,6 +6213,10 @@ function makeWeather(kind, color, bounds) {
     p.style.setProperty("--drift", rand(-24, 24).toFixed(0) + "px");
     p.style.setProperty("--rot", rand(180, 520).toFixed(0) + "deg");
     if (bounds && bounds.y != null) p.style.setProperty("--top", bounds.y);
+    if (bounds && bounds.h != null) {
+      p.style.setProperty("--fall", bounds.h);
+      p.style.setProperty("--start", "0px");
+    }
     if (color) p.style.setProperty("--c1", color);
     frag.appendChild(p);
   }
@@ -5510,12 +6253,16 @@ function buildComposition(scene, host, mini) {
 }
 
 function sceneOption(scene) {
+  const wrap = document.createElement("div");
+  wrap.className = "scene-option";
+  wrap.dataset.scene = scene.id;
+  wrap.style.setProperty("--swatch", scene.swatch);
+  wrap.style.setProperty("--preview", scene.preview);
+
   const option = document.createElement("button");
   option.type = "button";
-  option.className = "scene-option";
-  option.dataset.scene = scene.id;
-  option.style.setProperty("--swatch", scene.swatch);
-  option.style.setProperty("--preview", scene.preview);
+  option.className = "scene-pick";
+  option.setAttribute("aria-pressed", String(scene.id === state.scene));
 
   const art = document.createElement("span");
   art.className = "mini-art";
@@ -5544,7 +6291,22 @@ function sceneOption(scene) {
   option.appendChild(tick);
 
   option.addEventListener("click", () => chooseScene(scene.id));
-  return option;
+
+  const fav = document.createElement("button");
+  fav.type = "button";
+  fav.className = "scene-fav";
+  fav.textContent = "★";
+  const pinned = (state.sceneFavorites || []).includes(scene.id);
+  fav.setAttribute("aria-pressed", String(pinned));
+  fav.setAttribute("aria-label", (pinned ? "Remove " : "Add ") + scene.name + (pinned ? " from favorites" : " to favorites"));
+  fav.title = pinned ? "Pinned · click to unpin" : "Pin to favorites";
+  fav.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleSceneFavorite(scene.id);
+  });
+
+  wrap.append(option, fav);
+  return wrap;
 }
 
 function groupHead(name, tagline, count) {
@@ -5577,26 +6339,53 @@ function sceneGroup(id, tagline, scenes) {
 
 function buildScenes() {
   if (!el.sceneGroups) return;
-  el.sceneGroups.innerHTML = "";
+  // the big category lists are built once; only recent and favorites change
+  if (!el.sceneGroups.querySelector(".scene-group")) {
+    SCENE_CATEGORIES.forEach(category => {
+      el.sceneGroups.appendChild(sceneGroup(
+        category.id,
+        category.tagline,
+        SCENES.filter(scene => scene.category === category.id)
+      ));
+    });
+  }
   const recent = (state.recentScenes || []).map(id => SCENES.find(scene => scene.id === id)).filter(Boolean);
-  if (recent.length) el.sceneGroups.appendChild(sceneGroup("recent", "picked lately", recent));
-  SCENE_CATEGORIES.forEach(category => {
-    el.sceneGroups.appendChild(sceneGroup(
-      category.id,
-      category.tagline,
-      SCENES.filter(scene => scene.category === category.id)
-    ));
+  const favorites = (state.sceneFavorites || []).map(id => SCENES.find(scene => scene.id === id)).filter(Boolean);
+  ["recent", "favorites"].forEach(name => {
+    const old = el.sceneGroups.querySelector('.scene-group[data-group="' + name + '"]');
+    if (old) old.remove();
   });
+  const top = [];
+  if (favorites.length) top.push(sceneGroup("favorites", "pinned by you", favorites));
+  if (recent.length) top.push(sceneGroup("recent", "picked lately", recent));
+  top.reverse().forEach(section => el.sceneGroups.prepend(section));
+  syncSceneFavButtons();
   syncSceneFilterCounts();
   filterScenes(state.sceneFilter, false);
 }
 
+function syncSceneFavButtons() {
+  if (!el.sceneGroups) return;
+  const favs = state.sceneFavorites || [];
+  el.sceneGroups.querySelectorAll(".scene-option").forEach(option => {
+    const button = option.querySelector(".scene-fav");
+    if (!button) return;
+    const id = option.dataset.scene;
+    const pinned = favs.includes(id);
+    const scene = SCENES.find(item => item.id === id);
+    const name = scene ? scene.name : id;
+    button.setAttribute("aria-pressed", String(pinned));
+    button.setAttribute("aria-label", (pinned ? "Remove " : "Add ") + name + (pinned ? " from favorites" : " to favorites"));
+    button.title = pinned ? "Pinned · click to unpin" : "Pin to favorites";
+  });
+}
 
 function syncSceneFilterCounts() {
   el.sceneFilters.forEach(button => {
     const mode = button.dataset.sceneFilter;
     const count = mode === "all" ? SCENES.length
-      : SCENES.filter(scene => scene.category === mode).length;
+      : mode === "favorites" ? (state.sceneFavorites || []).length
+        : SCENES.filter(scene => scene.category === mode).length;
     button.textContent = mode + " ";
     const span = document.createElement("span");
     span.className = "count";
@@ -5610,7 +6399,8 @@ function highlightScene(id) {
   el.sceneGroups.querySelectorAll(".scene-option").forEach(option => {
     const active = option.dataset.scene === id;
     option.classList.toggle("active", active);
-    option.setAttribute("aria-pressed", String(active));
+    const pick = option.querySelector(".scene-pick");
+    if (pick) pick.setAttribute("aria-pressed", String(active));
   });
 }
 
@@ -5700,6 +6490,20 @@ function chooseScene(id) {
   applyScene(id);
   closeScenes();
   showToast(SCENES.find(s => s.id === id).name + " ✨");
+}
+
+function toggleSceneFavorite(id) {
+  if (!SCENES.some(scene => scene.id === id)) return;
+  const had = (state.sceneFavorites || []).includes(id);
+  state.sceneFavorites = had
+    ? state.sceneFavorites.filter(item => item !== id)
+    : [id, ...(state.sceneFavorites || [])].slice(0, 40);
+  persist();
+  buildScenes();
+  highlightScene(state.scene);
+  if (state.sceneFilter === "favorites" && !state.sceneFavorites.length) filterScenes("all");
+  const scene = SCENES.find(item => item.id === id);
+  showToast((had ? "unpinned " : "pinned ") + (scene ? scene.name : "scene") + " ★");
 }
 
 /* ---------- prayer times: offline math first, online when it can ---------- */
@@ -6519,8 +7323,9 @@ function formatDuration(seconds) {
 function formatLongDuration(seconds) {
   const s = Math.max(0, Math.round(Number(seconds) || 0));
   if (s < 60) return s + "s";
-  const h = Math.floor(s / 3600);
-  const m = Math.round((s % 3600) / 60);
+  const totalMinutes = Math.round(s / 60);
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
   if (h > 0) return h + "h" + (m ? " " + m + "m" : "");
   return m + "m";
 }
@@ -6535,6 +7340,7 @@ let lastMediaKey = "";
 let lastPlaybackState = "";
 let lastTaskValue = "";
 let lastTimerHint = "";
+let lastPrayerPaint = 0;
 
 function announce(message) {
   if (!el.srStatus) return;
@@ -6544,12 +7350,13 @@ function announce(message) {
 
 function updateFavicon(time) {
   if (!el.favicon) return;
+  const baseKey = time + state.mode + state.running + state.scene;
+  if (baseKey === lastFavicon) return;
   const style = getComputedStyle(el.body);
   const accentVar = state.mode === "focus" ? "--accent" : "--accent-2";
   const accent = style.getPropertyValue(accentVar).trim() || "#86e6bd";
   const ink = style.getPropertyValue("--on-accent").trim() || "#0b1f1a";
-  const key = time + accent + ink + state.running;
-  if (key === lastFavicon) return;
+  const key = baseKey + accent + ink;
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
     '<rect width="64" height="64" rx="16" fill="' + accent + '"/>' +
     '<text x="31" y="44" font-family="sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="' + ink + '">' + time.slice(0, 2) + '</text>' +
@@ -6692,11 +7499,11 @@ function render() {
     button.setAttribute("aria-pressed", String(active));
   });
 
-  const visualCompleted = state.mode === "focus" ? state.completed : state.completed + 1;
+  const visualCompleted = state.completed;
   const inCycle = visualCompleted % state.beforeLong;
   const filled = inCycle || (visualCompleted ? state.beforeLong : 0);
   [...el.pips.children].forEach((pip, i) => pip.classList.toggle("done", i < filled));
-  el.pips.setAttribute("aria-label", filled + " of " + state.beforeLong + " focus sessions done");
+  el.pips.setAttribute("aria-label", filled + " of " + state.beforeLong + " focus sessions in this round");
   el.pips.classList.toggle("long-next", state.beforeLong > 1 && inCycle === state.beforeLong - 1);
   const statsText = state.stats.sessions + "/" + state.dailyGoal + " today · " + Math.round(state.stats.focusSeconds / 60) + " min focus";
   if (el.todayStats && statsText !== lastStatsText) {
@@ -6704,9 +7511,27 @@ function render() {
     lastStatsText = statsText;
   }
   renderEstimate();
-  renderPrayer();
+  const paintNow = Date.now();
+  if (paintNow - lastPrayerPaint >= 900) {
+    lastPrayerPaint = paintNow;
+    renderPrayer();
+  }
+  updateBreath();
   renderBreakIdea();
   syncMediaSession();
+}
+
+function updateBreath() {
+  const timer = el.timer;
+  if (!timer) return;
+  const on = state.breathGuide && state.running && state.mode !== "focus";
+  timer.classList.toggle("breathing", on);
+  if (!on || !el.breathLabel) return;
+  const target = Math.max(1, state.targetSeconds || state.durations[state.mode]);
+  const elapsed = Math.max(0, target - state.remaining);
+  const phase = elapsed % 14;
+  const word = phase < 4 ? "breathe in" : phase < 8 ? "hold" : "breathe out";
+  if (el.breathLabel.textContent !== word) el.breathLabel.textContent = word;
 }
 
 function flushActive(now = Date.now(), forceHidden = false) {
@@ -6721,7 +7546,28 @@ function flushActive(now = Date.now(), forceHidden = false) {
   }
 }
 
+let tickWorker = null;
+function startTicker() {
+  stopTicker();
+  state.ticker = setInterval(tick, 250);
+  try {
+    // a tiny background worker keeps ticking when the tab is hidden and timers slow down
+    if (!tickWorker && typeof Worker !== "undefined") {
+      const src = "let t=null;onmessage=function(e){if(e.data&&e.data.run){clearInterval(t);t=setInterval(function(){postMessage(1)},250)}else{clearInterval(t);t=null}};";
+      tickWorker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+      tickWorker.onmessage = () => { if (state.running) tick(); };
+    }
+    if (tickWorker) tickWorker.postMessage({ run: true });
+  } catch { tickWorker = null; }
+}
+function stopTicker() {
+  clearInterval(state.ticker);
+  state.ticker = null;
+  try { if (tickWorker) tickWorker.postMessage({ run: false }); } catch { /* ignore */ }
+}
+
 function tick() {
+  if (!state.running) return;
   flushActive();
   state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
   if (state.remaining <= 0) finish();
@@ -6731,6 +7577,8 @@ function tick() {
 function start() {
   if (state.running) return;
   skipUndo = null;
+  clearResetUndo();
+  stopAmbiencePreview();
   unlockAudio();
   const fresh = !state.sessionStartedAt;
   if (fresh) {
@@ -6743,7 +7591,7 @@ function start() {
   state.running = true;
   state.activeTracked = true;
   state.lastActiveAt = Date.now();
-  state.ticker = setInterval(tick, 250);
+  startTicker();
   el.body.classList.add("is-running");
   syncAmbience();
   updateWakeLock();
@@ -6766,8 +7614,7 @@ function stop() {
   if (state.running) state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
   state.running = false;
   state.lastActiveAt = 0;
-  clearInterval(state.ticker);
-  state.ticker = null;
+  stopTicker();
   el.body.classList.remove("is-running");
   syncAmbience();
   updateWakeLock();
@@ -6795,6 +7642,7 @@ function setMode(mode, clearTarget = false) {
     delete state.savedTargets[mode];
   }
   state.mode = mode;
+  if (mode === "focus" && state.completed >= state.beforeLong) state.completed = 0;
   state.remaining = state.savedRemaining[mode] ?? state.durations[mode];
   state.targetSeconds = Math.max(state.remaining, state.savedTargets[mode] ?? state.durations[mode]);
   announce(mode + " mode, " + formatTime(state.remaining) + " remaining");
@@ -6802,7 +7650,38 @@ function setMode(mode, clearTarget = false) {
   render();
 }
 
+let resetUndo = null;
+let resetUndoTimer;
+function clearResetUndo() {
+  resetUndo = null;
+  clearTimeout(resetUndoTimer);
+}
+function clearSkipUndo() {
+  skipUndo = null;
+  clearTimeout(skipUndoTimer);
+}
 function resetTimer() {
+  if (state.running) state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
+  const hadProgress = state.remaining < state.durations[state.mode] - 1 || state.activeSeconds > 1 || state.running;
+  if (hadProgress) {
+    resetUndo = {
+      snapshot: JSON.parse(JSON.stringify({
+        mode: state.mode,
+        remaining: state.remaining,
+        targetSeconds: state.targetSeconds,
+        savedRemaining: state.savedRemaining,
+        savedTargets: state.savedTargets,
+        activeSeconds: state.activeSeconds,
+        unbrokenSeconds: state.unbrokenSeconds,
+        sessionStartedAt: state.sessionStartedAt,
+      })),
+    };
+    clearTimeout(resetUndoTimer);
+    resetUndoTimer = setTimeout(() => { resetUndo = null; }, 8000);
+  } else {
+    clearResetUndo();
+  }
+  clearSkipUndo();
   stop();
   state.sessionStartedAt = 0;
   state.activeSeconds = 0;
@@ -6814,6 +7693,28 @@ function resetTimer() {
   announce(state.mode + " timer reset");
   persist();
   render();
+  if (resetUndo) showToast("fresh start", { label: "undo", onClick: undoReset, duration: 8000 });
+  else showToast("fresh start");
+}
+function undoReset() {
+  if (!resetUndo) { showToast("nothing to undo"); return; }
+  const snap = resetUndo.snapshot;
+  clearResetUndo();
+  stop();
+  state.mode = snap.mode;
+  state.remaining = snap.remaining;
+  state.targetSeconds = snap.targetSeconds;
+  state.savedRemaining = snap.savedRemaining;
+  state.savedTargets = snap.savedTargets;
+  state.activeSeconds = snap.activeSeconds;
+  state.unbrokenSeconds = snap.unbrokenSeconds;
+  state.sessionStartedAt = snap.sessionStartedAt;
+  state.endAt = 0;
+  render();
+  syncAmbience();
+  updateWakeLock();
+  persist();
+  showToast("reset undone ✨");
 }
 
 function extendSession(minutes) {
@@ -6889,10 +7790,39 @@ function claimFinish() {
   } catch { return true; }
 }
 
+function addFocusCredit(startMs, endMs, seconds) {
+  const secs = Math.max(0, Math.round(Number(seconds) || 0));
+  if (secs <= 0) return 0;
+  const end = Math.max(0, Number(endMs) || Date.now());
+  const start = Math.max(0, Math.min(end, Number(startMs) || end));
+  const startKey = dateKeyFrom(new Date(start));
+  const endKey = dateKeyFrom(new Date(end));
+  const today = state.stats.date;
+  if (startKey === endKey) {
+    const day = state.history[endKey] || { sessions: 0, focusSeconds: 0 };
+    day.focusSeconds += secs;
+    state.history[endKey] = day;
+    return endKey === today ? secs : 0;
+  }
+  const midnight = new Date(start);
+  midnight.setHours(24, 0, 0, 0);
+  const cut = Math.max(start, Math.min(end, midnight.getTime()));
+  const span = end - start;
+  const before = span > 0 ? Math.min(secs, Math.round(secs * (cut - start) / span)) : 0;
+  const after = secs - before;
+  [[startKey, before], [endKey, after]].forEach(([key, part]) => {
+    if (part <= 0) return;
+    const day = state.history[key] || { sessions: 0, focusSeconds: 0 };
+    day.focusSeconds += part;
+    state.history[key] = day;
+  });
+  return endKey === today ? after : 0;
+}
+
 function finish(countSession = true, skipped = false, quiet = false, creditAt = null) {
   refreshDay();
   flushActive();
-  const ownsFinish = !quiet && (skipped || claimFinish());
+  const ownsFinish = !quiet && !skipped && claimFinish();
   let goalReached = false;
   let goalHit = false;
   const finishedMode = state.mode;
@@ -6906,7 +7836,7 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   if (wasFocus) {
     if (countSession) {
       const at = creditAt || Date.now();
-      const key = creditAt ? dateKeyFrom(new Date(creditAt)) : state.stats.date;
+      const key = dateKeyFrom(new Date(at));
       // real active focus time: pauses, away time and reload gaps never pad the stats
       const tracked = Math.round(state.activeSeconds);
       const fallback = state.sessionStartedAt && !creditAt
@@ -6915,19 +7845,24 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
       // once active-time tracking is on, never fall back to wall-clock time for a session you were away from
       const creditBase = state.activeTracked ? tracked : (tracked || fallback);
       creditSeconds = Math.max(1, Math.min(creditBase, state.durations.focus + 90 * 60, 4 * 3600));
+      const startWall = state.sessionStartedAt && state.sessionStartedAt < at
+        ? state.sessionStartedAt : at - creditSeconds * 1000;
+      const todayPart = addFocusCredit(startWall, at, creditSeconds);
       const isToday = key === state.stats.date;
       if (isToday) {
         state.stats.sessions += 1;
-        state.stats.focusSeconds += creditSeconds;
+        state.stats.focusSeconds += todayPart;
         goalHit = state.stats.sessions >= state.dailyGoal && state.stats.sessions - 1 < state.dailyGoal;
       }
       const day = state.history[key] || { sessions: 0, focusSeconds: 0 };
       day.sessions += 1;
-      day.focusSeconds += creditSeconds;
       state.history[key] = day;
+      state.lifetime.sessions += 1;
+      state.lifetime.focusSeconds += creditSeconds;
       const task = el.task.value.trim().slice(0, 60);
       if (isToday && task) {
         state.taskDone += 1;
+        state.taskDay = todayKey();
         goalReached = state.taskGoal > 0 && !state.taskCelebrated && state.taskDone >= state.taskGoal;
         if (goalReached) state.taskCelebrated = true;
       }
@@ -6954,11 +7889,11 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
       creditSeconds = Math.max(0, Math.min(creditBase, cap, 4 * 3600));
       if (creditSeconds >= 1) {
         partial = true;
-        const key = state.stats.date;
-        state.stats.focusSeconds += creditSeconds;
-        const day = state.history[key] || { sessions: 0, focusSeconds: 0 };
-        day.focusSeconds += creditSeconds;
-        state.history[key] = day;
+        const startWall = state.sessionStartedAt && state.sessionStartedAt < at
+          ? state.sessionStartedAt : at - creditSeconds * 1000;
+        const todayPart = addFocusCredit(startWall, at, creditSeconds);
+        state.stats.focusSeconds += todayPart;
+        state.lifetime.focusSeconds += creditSeconds;
         const task = el.task.value.trim().slice(0, 60);
         state.sessionLog.unshift({
           at,
@@ -6976,20 +7911,21 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
         if (keys.length > 365) keys.slice(0, keys.length - 365).forEach(k => delete state.history[k]);
       }
     }
-    // advance cycle after the break (short/long) completes, not after focus
-    next = (state.completed + 1) % state.beforeLong === 0 ? "long" : "short";
+    // every focus session moves the cycle forward, finished or skipped
+    state.completed += 1;
+    next = state.completed % state.beforeLong === 0 ? "long" : "short";
     persist();
   } else if (wasLong) {
     state.completed = 0;
     persist();
   } else {
-    state.completed += 1;
+    // a short break leaves the cycle where it is; skipping a break changes nothing
     persist();
   }
   if (!quiet) {
     if (ownsFinish) { chime(wasFocus); pulseTimer(); }
-    triggerSessionRipple();
-    if (state.sceneAuto) applyScene(randomScene(state.scene));
+    if (!skipped) triggerSessionRipple();
+    if (!skipped && state.sceneAuto) applyScene(randomScene(state.scene));
   }
   setMode(next, true);
   state.activeSeconds = 0;
@@ -7001,10 +7937,11 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
   state.breakIdea = next === "focus" || !state.showBreakIdeas
     ? ""
     : pickBreakIdea(next === "long" ? "long" : "short");
+  syncTaskRecent();
   renderBreakIdea();
   persist();
-  const holdPrayer = state.auto && !quiet && !creditAt && next === "focus" ? prayerSoon(12) : null;
-  if (state.auto && !quiet && !creditAt && !holdPrayer) start();
+  const holdPrayer = state.auto && !quiet && !skipped && !creditAt && next === "focus" ? prayerSoon(12) : null;
+  if (state.auto && !quiet && !skipped && !creditAt && !holdPrayer) start();
   const task = el.task.value.trim();
   const adhkar = wasFocus ? adhkarFor(state.stats.sessions) : "";
   const actualMin = Math.round(creditSeconds / 60);
@@ -7015,7 +7952,7 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
     : "";
   const partialNote = partial ? " · " + formatDuration(creditSeconds) + " partial focus banked" : "";
   const message = skipped
-    ? (wasFocus ? ("skipped" + partialNote + " · " + (next === "long" ? "long break next 🌿" : "short break next ☕")) : "skipped · ready when you are")
+    ? (wasFocus ? ("skipped" + partialNote + " · " + (next === "long" ? "long break next 🌿" : "short break next ☕")) : "skipped · focus next 🎯")
     : goalReached ? "task goal reached ✨" + focusNote
       : goalHit ? "daily goal reached ✨" + focusNote
         : (wasFocus
@@ -7034,6 +7971,7 @@ function finish(countSession = true, skipped = false, quiet = false, creditAt = 
 let skipUndo = null;
 let skipUndoTimer;
 function skip() {
+  clearResetUndo();
   skipUndo = {
     snapshot: JSON.parse(JSON.stringify({
       mode: state.mode,
@@ -7043,6 +7981,7 @@ function skip() {
       savedTargets: state.savedTargets,
       stats: state.stats,
       history: state.history,
+      lifetime: state.lifetime,
       sessionLog: state.sessionLog,
       completed: state.completed,
       breakIdea: state.breakIdea,
@@ -7069,6 +8008,7 @@ function undoSkip() {
   state.savedTargets = snap.savedTargets;
   state.stats = snap.stats;
   state.history = snap.history;
+  state.lifetime = snap.lifetime || state.lifetime;
   state.sessionLog = snap.sessionLog;
   state.completed = snap.completed;
   state.breakIdea = snap.breakIdea;
@@ -7141,6 +8081,13 @@ function chime(isFocus, force = false) {
     notes.forEach((freq, i) => tone(freq, at + i * 0.28, 1.5, 0.11 * vol, "sine", 0.09));
     return;
   }
+  if (state.soundStyle === "glass") {
+    const notes = isFocus ? [1046.5, 1318.5, 1568.0, 2093.0] : [1568.0, 1318.5, 1046.5];
+    notes.forEach((freq, i) => {
+      tone(freq, at + i * 0.11, 0.9, (i === notes.length - 1 ? 0.12 : 0.085) * vol, "sine", 0.005, 2.76);
+    });
+    return;
+  }
   const notes = isFocus ? [523.25, 659.25, 783.99, 1046.5] : [783.99, 659.25, 523.25];
   notes.forEach((freq, i) => {
     tone(freq, at + i * 0.14, isFocus ? 1.1 : 0.85, (i === notes.length - 1 ? 0.18 : 0.14) * vol, "sine", 0.025, 2.01);
@@ -7171,12 +8118,101 @@ function noiseBuffer(ctx, seconds, kind) {
   return buffer;
 }
 
+const AMBIENCE_CACHE = new Map();
+
+function ambientBuffer(ctx, kind, seconds) {
+  const key = ctx.sampleRate + "|" + kind + "|" + seconds;
+  const hit = AMBIENCE_CACHE.get(key);
+  if (hit) return hit;
+  const buffer = ["birds", "library", "train"].includes(kind)
+    ? textureBuffer(ctx, seconds, kind)
+    : noiseBuffer(ctx, seconds, kind);
+  if (AMBIENCE_CACHE.size > 24) AMBIENCE_CACHE.clear();
+  AMBIENCE_CACHE.set(key, buffer);
+  return buffer;
+}
+
+// tonal textures made from pure math: birds, page turns and rail clatter
+function textureBuffer(ctx, seconds, kind) {
+  const rate = ctx.sampleRate;
+  const length = Math.floor(rate * seconds);
+  const buffer = ctx.createBuffer(1, length, rate);
+  const data = buffer.getChannelData(0);
+  if (kind === "birds") {
+    let air = 0;
+    for (let i = 0; i < length; i++) {
+      air = (air + 0.06 * (Math.random() * 2 - 1)) / 1.06;
+      data[i] = air * 0.22;
+    }
+    const chirps = [
+      [0.55, 0.16, 3100, 2500], [1.15, 0.11, 3500, 3900],
+      [2.6, 0.18, 2800, 2300], [3.05, 0.1, 4100, 3500],
+      [4.7, 0.15, 3300, 2700], [5.5, 0.12, 3900, 3300],
+    ];
+    chirps.forEach(([start, dur, f0, f1]) => {
+      const from = Math.floor(start * rate);
+      const count = Math.min(length - from, Math.floor(dur * rate));
+      let phase = 0;
+      for (let i = 0; i < count; i++) {
+        const t = i / count;
+        const f = f0 + (f1 - f0) * t;
+        phase += 2 * Math.PI * f / rate;
+        const env = Math.sin(Math.PI * t);
+        data[from + i] += Math.sin(phase) * env * env * 0.16;
+      }
+    });
+    return buffer;
+  }
+  if (kind === "library") {
+    let room = 0;
+    for (let i = 0; i < length; i++) {
+      room = (room + 0.015 * (Math.random() * 2 - 1)) / 1.015;
+      data[i] = room * 1.6;
+    }
+    [[1.7, 0.32], [4.6, 0.26], [6.8, 0.3]].forEach(([start, dur]) => {
+      const from = Math.floor(start * rate);
+      const count = Math.min(length - from - 1, Math.floor(dur * rate));
+      let swell = 0;
+      for (let i = 0; i < count; i++) {
+        const t = i / count;
+        const env = Math.sin(Math.PI * t);
+        swell = (swell + 0.35 * (Math.random() * 2 - 1)) / 1.35;
+        data[from + i] += swell * env * 0.22;
+      }
+    });
+    return buffer;
+  }
+  // train: low rumble with a steady double clack every 0.75 s
+  let rumble = 0;
+  for (let i = 0; i < length; i++) {
+    rumble = (rumble + 0.025 * (Math.random() * 2 - 1)) / 1.025;
+    data[i] = rumble * 1.5;
+  }
+  for (let beat = 0; beat < seconds - 0.05; beat += 0.75) {
+    [0, 0.17].forEach((offset, k) => {
+      const from = Math.floor((beat + offset) * rate);
+      if (from < 0 || from >= length) return;
+      const count = Math.min(length - from - 1, Math.floor(0.11 * rate));
+      for (let i = 0; i < count; i++) {
+        const t = i / rate;
+        const env = Math.exp(-t / 0.03);
+        const thump = Math.sin(2 * Math.PI * (72 - k * 8) * t) * 0.34 + (Math.random() * 2 - 1) * Math.exp(-t / 0.012) * 0.16;
+        data[from + i] += thump * env;
+      }
+    });
+  }
+  return buffer;
+}
+
 function stopAmbience() {
   const nodes = state.ambienceNodes;
   if (!nodes) return;
   state.ambienceNodes = null;
   const cutoff = () => {
-    try { nodes.sources.forEach(src => src.stop()); } catch { /* already stopped */ }
+    Object.values(nodes.layers || {}).forEach(layer => {
+      try { layer.sources.forEach(src => src.stop()); } catch { /* already stopped */ }
+      try { layer.group.disconnect(); } catch { /* ignore */ }
+    });
     try { nodes.master.disconnect(); } catch { /* already disconnected */ }
   };
   if (state.audio) {
@@ -7195,10 +8231,6 @@ function ambienceActive() {
   return AMBIENCE_SOUNDS.some(sound => (state.ambienceMix[sound.id] || 0) > 0);
 }
 
-function ambienceKey() {
-  return AMBIENCE_SOUNDS.filter(sound => (state.ambienceMix[sound.id] || 0) > 0).map(sound => sound.id).join("+");
-}
-
 function syncSceneAmbience() {
   if (!state.ambienceMatch) return;
   const scene = SCENES.find(s => s.id === state.scene);
@@ -7212,31 +8244,50 @@ function syncSceneAmbience() {
   persist();
 }
 
+let ambiencePreview = false;
+function previewWanted() {
+  return ambiencePreview || (state.ambience && (!state.ambienceFollow || state.running));
+}
+function syncPreviewButton() {
+  if (!el.ambiencePreview) return;
+  el.ambiencePreview.setAttribute("aria-pressed", String(ambiencePreview));
+  el.ambiencePreview.textContent = ambiencePreview ? "stop preview" : "preview";
+}
+function stopAmbiencePreview() {
+  if (!ambiencePreview) return;
+  ambiencePreview = false;
+  syncPreviewButton();
+  syncAmbience();
+}
 function ambienceTarget() {
-  return (state.ambience && (!state.ambienceFollow || state.running))
-    ? state.ambienceVolume / 100 * 0.24 : 0;
+  return previewWanted() ? state.ambienceVolume / 100 * 0.24 : 0;
 }
 
-function buildAmbience() {
-  stopAmbience();
+function createAmbienceLayer(id, master) {
   const ctx = state.audio;
-  if (!ctx) return;
-  const master = ctx.createGain();
-  master.gain.value = 0;
-  master.connect(ctx.destination);
+  const group = ctx.createGain();
+  group.gain.value = 0;
+  group.connect(master);
   const sources = [];
-  const layerGains = {};
-  const addLayer = (id, kind, seconds, filters, level, lfo) => {
-    const mix = (state.ambienceMix[id] || 0) / 100;
+  const channels = [];
+  const mix = (state.ambienceMix[id] || 0) / 100;
+  const filter = (type, freq, q) => {
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = freq;
+    if (q != null) f.Q.value = q;
+    return f;
+  };
+  const add = (kind, seconds, filters, level, lfo) => {
     if (mix <= 0) return;
     const src = ctx.createBufferSource();
-    src.buffer = noiseBuffer(ctx, seconds, kind);
+    src.buffer = ambientBuffer(ctx, kind, seconds);
     src.loop = true;
     let node = src;
-    filters.forEach(filter => { node.connect(filter); node = filter; });
+    filters.forEach(f => { node.connect(f); node = f; });
     const gain = ctx.createGain();
     gain.gain.value = level * mix;
-    node.connect(gain).connect(master);
+    node.connect(gain).connect(group);
     if (lfo) {
       const osc = ctx.createOscillator();
       const depth = ctx.createGain();
@@ -7250,88 +8301,100 @@ function buildAmbience() {
     }
     src.start();
     sources.push(src);
-    if (!layerGains[id]) layerGains[id] = [];
-    layerGains[id].push({ gain, base: level, mix });
+    channels.push({ gain, base: level, mix });
   };
+  if (id === "rain") {
+    add("white", 3, [filter("highpass", 450), filter("lowpass", 4200)], 0.7, { rate: 0.12, depth: 0.12, target: "gain" });
+  } else if (id === "wind") {
+    const lp = filter("lowpass", 420, 1.2);
+    add("brown", 4, [lp], 1.1, { rate: 0.08, depth: 220, target: lp.frequency });
+  } else if (id === "fire") {
+    add("brown", 4, [filter("lowpass", 220)], 0.85, { rate: 0.15, depth: 0.12, target: "gain" });
+    add("crackle", 5, [filter("bandpass", 1800, 0.8)], 0.55);
+  } else if (id === "waves") {
+    const lp = filter("lowpass", 900, 0.7);
+    add("brown", 6, [filter("highpass", 90), lp], 1.0, { rate: 0.11, depth: 480, target: lp.frequency });
+    add("white", 4, [filter("bandpass", 1200, 0.5)], 0.22, { rate: 0.09, depth: 0.16, target: "gain" });
+  } else if (id === "night") {
+    const lp = filter("lowpass", 320, 0.9);
+    add("brown", 5, [lp], 0.9, { rate: 0.05, depth: 90, target: lp.frequency });
+    add("white", 3, [filter("bandpass", 4200, 9)], 0.07, { rate: 5.2, depth: 0.06, target: "gain" });
+  } else if (id === "cafe") {
+    const lp = filter("lowpass", 520, 0.8);
+    add("brown", 5, [lp], 0.85, { rate: 0.23, depth: 110, target: lp.frequency });
+    add("white", 4, [filter("bandpass", 620, 1.4)], 0.18, { rate: 0.31, depth: 0.12, target: "gain" });
+  } else if (id === "stream") {
+    add("white", 3, [filter("highpass", 520), filter("bandpass", 1350, 0.8)], 0.5, { rate: 2.1, depth: 0.2, target: "gain" });
+    add("brown", 3, [filter("lowpass", 360, 0.7)], 0.65, { rate: 0.37, depth: 0.15, target: "gain" });
+  } else if (id === "birds") {
+    add("birds", 7, [filter("highpass", 1200)], 0.55);
+  } else if (id === "library") {
+    add("library", 8, [filter("lowpass", 700, 0.6)], 0.5);
+  } else if (id === "train") {
+    add("train", 6, [filter("lowpass", 420, 0.7)], 0.6);
+  }
+  const now = ctx.currentTime;
+  group.gain.cancelScheduledValues(now);
+  group.gain.setValueAtTime(0.0001, now);
+  group.gain.setTargetAtTime(1, now, 0.18);
+  return { group, sources, channels };
+}
 
-  {
-    // rain
-    const hp = ctx.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 450;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 4200;
-    addLayer("rain", "white", 3, [hp, lp], 0.7, { rate: 0.12, depth: 0.12, target: "gain" });
-  }
-  {
-    // wind
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = 1.2;
-    addLayer("wind", "brown", 4, [lp], 1.1, { rate: 0.08, depth: 220, target: lp.frequency });
-  }
-  {
-    // fire
-    const rumble = ctx.createBiquadFilter();
-    rumble.type = "lowpass"; rumble.frequency.value = 220;
-    addLayer("fire", "brown", 4, [rumble], 0.85, { rate: 0.15, depth: 0.12, target: "gain" });
-    const crackle = ctx.createBiquadFilter();
-    crackle.type = "bandpass"; crackle.frequency.value = 1800; crackle.Q.value = 0.8;
-    addLayer("fire", "crackle", 5, [crackle], 0.55);
-  }
-  {
-    // waves
-    const hp = ctx.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 90;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 900; lp.Q.value = 0.7;
-    addLayer("waves", "brown", 6, [hp, lp], 1.0, { rate: 0.11, depth: 480, target: lp.frequency });
-    const surf = ctx.createBiquadFilter();
-    surf.type = "bandpass"; surf.frequency.value = 1200; surf.Q.value = 0.5;
-    addLayer("waves", "white", 4, [surf], 0.22, { rate: 0.09, depth: 0.16, target: "gain" });
-  }
-  {
-    // night
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 320; lp.Q.value = 0.9;
-    addLayer("night", "brown", 5, [lp], 0.9, { rate: 0.05, depth: 90, target: lp.frequency });
-    const chirp = ctx.createBiquadFilter();
-    chirp.type = "bandpass"; chirp.frequency.value = 4200; chirp.Q.value = 9;
-    addLayer("night", "white", 3, [chirp], 0.07, { rate: 5.2, depth: 0.06, target: "gain" });
-  }
-  {
-    // cafe
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = 0.8;
-    addLayer("cafe", "brown", 5, [lp], 0.85, { rate: 0.23, depth: 110, target: lp.frequency });
-    const murmur = ctx.createBiquadFilter();
-    murmur.type = "bandpass"; murmur.frequency.value = 620; murmur.Q.value = 1.4;
-    addLayer("cafe", "white", 4, [murmur], 0.18, { rate: 0.31, depth: 0.12, target: "gain" });
-  }
-  state.ambienceNodes = { master, sources, layerGains };
+function syncAmbienceLayers() {
+  const nodes = state.ambienceNodes;
+  const ctx = state.audio;
+  if (!nodes || !ctx) return;
+  AMBIENCE_SOUNDS.forEach(sound => {
+    const mix = state.ambienceMix[sound.id] || 0;
+    const layer = nodes.layers[sound.id];
+    if (mix > 0 && !layer) {
+      nodes.layers[sound.id] = createAmbienceLayer(sound.id, nodes.master);
+    } else if (mix <= 0 && layer) {
+      delete nodes.layers[sound.id];
+      const now = ctx.currentTime;
+      try {
+        layer.group.gain.cancelScheduledValues(now);
+        layer.group.gain.setTargetAtTime(0, now, 0.08);
+      } catch { /* ignore */ }
+      setTimeout(() => {
+        try { layer.sources.forEach(src => src.stop()); } catch { /* ignore */ }
+        try { layer.group.disconnect(); } catch { /* ignore */ }
+      }, 350);
+    }
+  });
+}
+
+function buildAmbience() {
+  stopAmbience();
+  const ctx = state.audio;
+  if (!ctx) return;
+  const master = ctx.createGain();
+  master.gain.value = 0;
+  master.connect(ctx.destination);
+  state.ambienceNodes = { master, layers: {} };
+  syncAmbienceLayers();
 }
 
 function updateAmbienceGain(id, value) {
   const nodes = state.ambienceNodes;
-  if (!nodes || !nodes.layerGains || !nodes.layerGains[id] || !state.audio) return;
+  if (!nodes || !nodes.layers || !nodes.layers[id] || !state.audio) return;
   const mix = Math.max(0, Math.min(1, value / 100));
-  nodes.layerGains[id].forEach(layer => {
-    layer.mix = mix;
-    layer.gain.gain.setTargetAtTime(layer.base * mix, state.audio.currentTime, 0.1);
+  nodes.layers[id].channels.forEach(channel => {
+    channel.mix = mix;
+    channel.gain.gain.setTargetAtTime(channel.base * mix, state.audio.currentTime, 0.1);
   });
 }
 
 function syncAmbience() {
-  if (!state.ambience || !ambienceActive()) {
+  if ((!state.ambience && !ambiencePreview) || !ambienceActive()) {
     stopAmbience();
     return;
   }
   unlockAudio();
   if (!state.audio) return;
   if (state.audio.state === "suspended") state.audio.resume();
-  const key = ambienceKey();
-  if (!state.ambienceNodes || state.ambienceNodes.key !== key) {
-    buildAmbience();
-    if (state.ambienceNodes) state.ambienceNodes.key = key;
-  }
+  if (!state.ambienceNodes) buildAmbience();
+  else syncAmbienceLayers();
   if (state.ambienceNodes) {
     state.ambienceNodes.master.gain.setTargetAtTime(ambienceTarget(), state.audio.currentTime, 0.25);
   }
@@ -7396,6 +8459,8 @@ function renderHeatmap() {
     el.heatmapMonths.innerHTML = "";
     const columns = Math.ceil((pad + days.length) / 7);
     let lastLabel = "";
+    let lastLabelEl = null;
+    let lastLabelCol = -9;
     for (let c = 0; c < columns; c++) {
       const slot = document.createElement("span");
       slot.className = "heat-month";
@@ -7410,15 +8475,20 @@ function renderHeatmap() {
         const name = labelDay.toLocaleDateString(undefined, { month: "short" });
         if (name !== lastLabel) {
           lastLabel = name;
+          // labels sit one column apart when a month changes in the first week; keep only the newer one so they never overlap
+          if (lastLabelEl && c - lastLabelCol < 2) lastLabelEl.remove();
           const label = document.createElement("i");
           label.textContent = name;
           slot.appendChild(label);
+          lastLabelEl = label;
+          lastLabelCol = c;
         }
       }
       el.heatmapMonths.appendChild(slot);
     }
   }
-  const max = Math.max(1, ...Object.values(state.history).map(entry => entry.sessions));
+  const windowKeys = days.map(d => dateKeyFrom(d));
+  const max = Math.max(1, ...windowKeys.map(key => (state.history[key] || {}).sessions || 0));
   days.forEach(d => {
     const key = dateKeyFrom(d);
     const entry = state.history[key] || { sessions: 0, focusSeconds: 0 };
@@ -7459,6 +8529,8 @@ function renderRecap() {
   let seconds = 0;
   let bestKey = "";
   let bestSeconds = 0;
+  let prevSessions = 0;
+  for (let i = 13; i >= 7; i--) prevSessions += (state.history[dateKeyOffset(i)] || {}).sessions || 0;
   days.forEach(key => {
     const entry = state.history[key] || { sessions: 0, focusSeconds: 0 };
     sessions += entry.sessions;
@@ -7485,7 +8557,8 @@ function renderRecap() {
     const focus = Number(entry.active) || (Number(entry.minutes) || 0) * 60;
     if (focus <= 0) return;
     if (entry.task) taskSeconds.set(entry.task, (taskSeconds.get(entry.task) || 0) + focus);
-    hourSeconds[new Date(entry.at).getHours()] += focus;
+    const startAt = Number(entry.start) > 0 ? Number(entry.start) : new Date(entry.at).getTime() - focus * 1000;
+    hourSeconds[new Date(startAt).getHours()] += focus;
   });
   const chips = document.createElement("div");
   chips.className = "recap-chips";
@@ -7513,6 +8586,10 @@ function renderRecap() {
       const h12 = bestHour % 12 || 12;
       addChip("best hour · ", h12 + (bestHour < 12 ? "am" : "pm"));
     }
+  }
+  const weekDiff = sessions - prevSessions;
+  if (weekDiff !== 0 && (sessions > 0 || prevSessions > 0)) {
+    addChip("vs last week · ", (weekDiff > 0 ? "+" : "−") + Math.abs(weekDiff) + " session" + (Math.abs(weekDiff) === 1 ? "" : "s"));
   }
   if (chips.children.length) el.historyRecap.appendChild(chips);
 }
@@ -7589,15 +8666,38 @@ function restoreTaskFromLog(entry) {
   if (!entry || !entry.task) return;
   el.task.value = entry.task;
   lastTaskValue = entry.task;
+  const sameDay = dateKeyFrom(new Date(entry.at)) === todayKey();
   state.taskGoal = entry.goal || 0;
-  state.taskDone = entry.done || 0;
-  state.taskCelebrated = state.taskGoal > 0 && state.taskDone >= state.taskGoal;
+  state.taskDone = sameDay ? (entry.done || 0) : 0;
+  state.taskCelebrated = sameDay && state.taskGoal > 0 && state.taskDone >= state.taskGoal;
+  state.taskDay = todayKey();
   lastTitle = "";
+  syncTaskRecent();
   persist();
   render();
   closeHistory();
   showToast("task restored ✨");
   el.task.focus();
+}
+
+function syncTaskRecent() {
+  if (!el.taskRecent) return;
+  const seen = new Set();
+  const names = [];
+  const add = name => {
+    const text = String(name || "").trim().slice(0, 60);
+    if (!text || seen.has(text.toLowerCase())) return;
+    seen.add(text.toLowerCase());
+    names.push(text);
+  };
+  add(el.task ? el.task.value : "");
+  state.sessionLog.forEach(entry => add(entry.task));
+  el.taskRecent.innerHTML = "";
+  names.slice(0, 12).forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    el.taskRecent.appendChild(option);
+  });
 }
 
 function renderDayCard() {
@@ -7640,9 +8740,9 @@ function renderDayCard() {
       ? formatLongDuration(entry.focusSeconds) + " focused · " + entry.sessions + " session" + (entry.sessions === 1 ? "" : "s")
       : "no sessions on this day";
   el.dayCard.append(head, stats);
-  const moments = state.sessionLog
-    .filter(item => dateKeyFrom(new Date(item.at)) === selectedHeatDay)
-    .slice(0, 8);
+  const allMoments = state.sessionLog
+    .filter(item => dateKeyFrom(new Date(item.at)) === selectedHeatDay);
+  const moments = allMoments.slice(0, 8);
   if (moments.length) {
     const list = document.createElement("div");
     list.className = "day-card-list";
@@ -7666,6 +8766,13 @@ function renderDayCard() {
       list.appendChild(row);
     });
     el.dayCard.appendChild(list);
+    if (allMoments.length > moments.length) {
+      const more = document.createElement("p");
+      more.className = "day-card-more";
+      const rest = allMoments.length - moments.length;
+      more.textContent = "and " + rest + " earlier session" + (rest === 1 ? "" : "s");
+      el.dayCard.appendChild(more);
+    }
   } else if (!entry.sessions && entry.focusSeconds < 60) {
     const empty = document.createElement("p");
     empty.className = "day-card-empty";
@@ -7738,20 +8845,24 @@ function renderHistory() {
   }
 
   let streak = 0;
-  let offset = (state.history[dateKeyOffset(0)]?.sessions || 0) ? 0 : 1;
-  while (offset < 366 && (state.history[dateKeyOffset(offset)]?.sessions || 0) > 0) {
+  const hasFocus = key => {
+    const entry = state.history[key];
+    return !!entry && (entry.sessions > 0 || entry.focusSeconds >= 60);
+  };
+  let offset = hasFocus(dateKeyOffset(0)) ? 0 : 1;
+  while (offset < 366 && hasFocus(dateKeyOffset(offset))) {
     streak++;
     offset++;
   }
-  const totals = Object.values(state.history).reduce((acc, e) => {
+  const totals = state.lifetime || Object.values(state.history).reduce((acc, e) => {
     acc.sessions += e.sessions;
-    acc.minutes += e.focusSeconds;
+    acc.focusSeconds += e.focusSeconds;
     return acc;
-  }, { sessions: 0, minutes: 0 });
+  }, { sessions: 0, focusSeconds: 0 });
   const stats = [
     [streak + "d", "streak"],
     [String(totals.sessions), "sessions"],
-    [formatLongDuration(totals.minutes), "total focus"],
+    [formatLongDuration(totals.focusSeconds), "total focus"],
   ];
   el.historySummary.innerHTML = "";
   stats.forEach(([value, label]) => {
@@ -7813,7 +8924,7 @@ function renderHistory() {
       name.textContent = hasTask ? entry.task : "a quiet focus session";
       const mins = document.createElement("span");
       mins.className = "log-mins";
-      mins.textContent = actualLabel;
+      mins.textContent = actualLabel + (entry.partial ? " · partial" : "");
       if (unbrokenText) {
         const mark = document.createElement("span");
         mark.className = "log-mark";
@@ -7926,6 +9037,8 @@ function syncPresets() {
 }
 
 function updateDurations(progressOverride = null) {
+  clearSkipUndo();
+  clearResetUndo();
   const wasRunning = state.running;
   const previous = Math.max(1, state.targetSeconds || state.durations[state.mode]);
   const progress = progressOverride != null
@@ -7977,7 +9090,7 @@ function buttonLabel(key) {
 
 let focusReturn = null;
 function allSheets() {
-  return [el.backdrop, el.scenesBackdrop, el.historyBackdrop, el.moreBackdrop, el.helpBackdrop, el.prayerBackdrop, el.ideasBackdrop].filter(Boolean);
+  return [el.backdrop, el.scenesBackdrop, el.historyBackdrop, el.moreBackdrop, el.helpBackdrop, el.prayerBackdrop, el.ideasBackdrop, el.welcomeBackdrop].filter(Boolean);
 }
 function openSheets() {
   return allSheets().filter(b => !b.hidden);
@@ -8046,7 +9159,7 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.5.4 · your rhythm" : "keyboard friends";
+  el.helpSubtitle.textContent = isNew ? "v1.6.0 · steady & cozy" : "keyboard friends";
   if (isNew && state.seenVersion !== CURRENT_VERSION) {
     state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
@@ -8071,6 +9184,13 @@ function openHistory() { selectedHeatDay = ""; renderHistory(); openDialog(el.hi
 function closeHistory() { closeDialog(el.historyBackdrop); }
 function openMore() { openDialog(el.moreBackdrop, el.moreBtn); }
 function closeMore() { closeDialog(el.moreBackdrop); }
+function openWelcome() { openDialog(el.welcomeBackdrop, el.moreBtn); }
+function closeWelcome() {
+  if (!el.welcomeBackdrop || el.welcomeBackdrop.hidden) return;
+  state.welcomed = true;
+  persist();
+  closeDialog(el.welcomeBackdrop);
+}
 
 function syncSettingsControls() {
   el.focusMin.value = state.durations.focus / 60;
@@ -8084,6 +9204,8 @@ function syncSettingsControls() {
   el.away.setAttribute("aria-checked", String(state.awayPause));
   el.notify.setAttribute("aria-checked", String(state.notify));
   el.sceneAuto.setAttribute("aria-checked", String(state.sceneAuto));
+  if (el.motionToggle) el.motionToggle.setAttribute("aria-checked", String(state.motion === "calm"));
+  if (el.breathToggle) el.breathToggle.setAttribute("aria-checked", String(state.breathGuide));
   el.ambience.setAttribute("aria-checked", String(state.ambience));
   el.ambienceVolume.value = state.ambienceVolume;
   el.ambienceFollow.setAttribute("aria-checked", String(state.ambienceFollow));
@@ -8096,6 +9218,8 @@ function syncSettingsControls() {
   syncPresets();
   el.sakeenah.setAttribute("aria-checked", String(state.sakeenah));
   syncPrayerInputs();
+  syncPreviewButton();
+  syncBackupRow();
 }
 
 function openSettings() {
@@ -8108,7 +9232,69 @@ function closeSettings() {
   clearArmed = false;
   clearTimeout(clearTimer);
   el.clearData.textContent = "clear ✕";
+  resetRestoreArm();
+  stopAmbiencePreview();
   closeDialog(el.backdrop);
+}
+
+let restoreArmed = false;
+let restoreTimer;
+let pendingBackup = null;
+function syncBackupRow() {
+  if (!el.backupSub || !el.restoreBackup) return;
+  const list = readBackups();
+  const latest = list[0];
+  if (latest) {
+    const when = new Date(latest.at);
+    const size = Math.max(1, Math.round(latest.json.length / 1024));
+    el.backupSub.textContent = "saved " + when.toLocaleDateString([], { month: "short", day: "numeric" }) + " " +
+      when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · " + size + " KB";
+    el.restoreBackup.disabled = false;
+  } else {
+    el.backupSub.textContent = "none yet · kept on this device";
+    el.restoreBackup.disabled = true;
+  }
+  el.restoreBackup.textContent = restoreArmed ? "sure? click again" : "restore ↺";
+}
+function resetRestoreArm() {
+  restoreArmed = false;
+  pendingBackup = null;
+  clearTimeout(restoreTimer);
+  if (el.restoreBackup) el.restoreBackup.textContent = "restore ↺";
+}
+function restoreLatestBackup() {
+  if (!restoreArmed) {
+    const list = readBackups();
+    if (!list.length) { showToast("no backup saved yet"); return; }
+    pendingBackup = list[0];
+    restoreArmed = true;
+    if (el.restoreBackup) el.restoreBackup.textContent = "sure? click again";
+    clearTimeout(restoreTimer);
+    restoreTimer = setTimeout(resetRestoreArm, 4000);
+    return;
+  }
+  const backup = pendingBackup;
+  resetRestoreArm();
+  if (!backup) return;
+  try {
+    const current = localStorage.getItem(STORE_KEY);
+    // the restored state stays as the newest backup, so restoring never eats the only good copy
+    const rot = Date.now();
+    const list = [{ at: rot, json: backup.json }];
+    if (current && current !== backup.json) list.push({ at: rot, json: current });
+    readBackups().forEach(item => {
+      if (list.length < 3 && !list.some(kept => kept.json === item.json)) list.push(item);
+    });
+    silent = true;
+    localStorage.setItem(BACKUP_KEY, JSON.stringify(list));
+    localStorage.setItem(STORE_KEY, backup.json);
+    try { localStorage.removeItem(STORE_KEY + "-finish"); } catch { /* ignore */ }
+    showToast("backup restored — reloading ✨");
+    setTimeout(() => location.reload(), 600);
+  } catch {
+    silent = false;
+    showToast("couldn't restore the backup");
+  }
 }
 
 function buildPips() {
@@ -8162,6 +9348,7 @@ function setFocusMode(active, moveFocus = false) {
 
 applyScene(state.scene, false);
 setFocusMode(state.focusMode);
+applyMotion();
 syncChangelogBadge();
 syncRingButtons();
 syncSoundButtons();
@@ -8170,6 +9357,7 @@ syncPresets();
 buildPrayerOptions();
 el.task.value = saved.task || "";
 lastTaskValue = el.task.value;
+syncTaskRecent();
 const bootAwayPaused = clean.timer.running && state.awayPause && clean.timer.mode === "focus";
 if (bootAwayPaused) {
   // step away, clock waits: restore the paused session instead of running or finishing it
@@ -8190,10 +9378,15 @@ render();
 renderIdeaBadge();
 ready = true;
 if (bootAwayPaused) persist();
+syncBackupRow();
+syncPreviewButton();
+syncStorageWarning();
 el.ambienceVolume.value = state.ambienceVolume;
 syncPrayerInputs();
 renderPrayer();
 setInterval(prayerHeartbeat, 15000);
+if (loadNote) showToast(loadNote);
+if (!state.welcomed) openWelcome();
 const bootLocation = prayerLocation();
 if (navigator.onLine && state.prayer.source !== "offline" && bootLocation &&
     (!state.prayer.cache || state.prayer.cache.date !== prayerDateKey() || state.prayer.cache.key !== prayerCacheKey(bootLocation))) {
@@ -8205,7 +9398,7 @@ if (clean.timer.running && !bootAwayPaused && Date.now() < clean.timer.endAt) {
   state.sessionStartedAt = Date.now() - Math.max(0, (state.durations[state.mode] - state.remaining) * 1000);
   state.activeTracked = true;
   state.lastActiveAt = Date.now();
-  state.ticker = setInterval(tick, 250);
+  startTicker();
   el.body.classList.add("is-running");
   syncAmbience();
   updateWakeLock();
@@ -8226,9 +9419,9 @@ if (el.timer) {
     toggle();
   });
 }
-el.reset.addEventListener("click", () => { resetTimer(); showToast("fresh start"); });
+el.reset.addEventListener("click", resetTimer);
 el.skip.addEventListener("click", skip);
-el.modes.forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
+el.modes.forEach(button => button.addEventListener("click", () => { clearSkipUndo(); clearResetUndo(); setMode(button.dataset.mode); }));
 document.querySelector(".modes").addEventListener("keydown", event => {
   const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1
     : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
@@ -8284,6 +9477,11 @@ if (el.closeHelp) el.closeHelp.addEventListener("click", closeHelp);
 if (el.helpBackdrop) el.helpBackdrop.addEventListener("click", (e) => { if (e.target === el.helpBackdrop) closeHelp(); });
 if (el.exitFocus) el.exitFocus.addEventListener("click", toggleFocus);
 if (el.exportData) el.exportData.addEventListener("click", exportData);
+if (el.restoreBackup) el.restoreBackup.addEventListener("click", restoreLatestBackup);
+if (el.storageExport) el.storageExport.addEventListener("click", exportData);
+if (el.closeWelcome) el.closeWelcome.addEventListener("click", closeWelcome);
+if (el.welcomeStart) el.welcomeStart.addEventListener("click", closeWelcome);
+if (el.welcomeBackdrop) el.welcomeBackdrop.addEventListener("click", event => { if (event.target === el.welcomeBackdrop) closeWelcome(); });
 if (el.importData) el.importData.addEventListener("click", () => el.importFile && el.importFile.click());
 if (el.importFile) el.importFile.addEventListener("change", (e) => {
   const file = e.target.files && e.target.files[0];
@@ -8362,6 +9560,18 @@ el.sceneAuto.addEventListener("click", () => {
   el.sceneAuto.setAttribute("aria-checked", String(state.sceneAuto));
   persist();
 });
+if (el.motionToggle) el.motionToggle.addEventListener("click", () => {
+  state.motion = state.motion === "calm" ? "full" : "calm";
+  el.motionToggle.setAttribute("aria-checked", String(state.motion === "calm"));
+  applyMotion();
+  persist();
+});
+if (el.breathToggle) el.breathToggle.addEventListener("click", () => {
+  state.breathGuide = !state.breathGuide;
+  el.breathToggle.setAttribute("aria-checked", String(state.breathGuide));
+  render();
+  persist();
+});
 
 el.ambience.addEventListener("click", () => {
   state.ambience = !state.ambience;
@@ -8382,6 +9592,19 @@ if (el.ambienceClear) el.ambienceClear.addEventListener("click", () => {
   renderAmbienceLayers();
   syncAmbience();
   persist();
+});
+if (el.ambiencePreview) el.ambiencePreview.addEventListener("click", () => {
+  ambiencePreview = !ambiencePreview;
+  if (ambiencePreview) {
+    if (!ambienceActive()) {
+      state.ambienceMix = { ...state.ambienceMix, rain: state.ambienceMix.rain || 55 };
+      renderAmbienceLayers();
+      persist();
+    }
+    unlockAudio(true);
+  }
+  syncPreviewButton();
+  syncAmbience();
 });
 if (el.ambienceSave) el.ambienceSave.addEventListener("click", () => {
   state.sceneMixes = { ...(state.sceneMixes || {}), [state.scene]: { ...state.ambienceMix } };
@@ -8435,7 +9658,13 @@ el.clearData.addEventListener("click", () => {
     }, 4000);
     return;
   }
-  try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
+  // stop the unload save from writing the old state straight back after the wipe
+  silent = true;
+  try {
+    writeBackup(true);
+    localStorage.removeItem(STORE_KEY);
+    localStorage.removeItem(STORE_KEY + "-finish");
+  } catch { /* ignore */ }
   location.reload();
 });
 el.ringButtons.forEach(button => button.addEventListener("click", () => {
@@ -8707,10 +9936,10 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (event.code === "Space") { event.preventDefault(); toggle(); return; }
-  if (key === "r") { resetTimer(); showToast("fresh start"); return; }
-  if (key === "1") { setMode("focus"); return; }
-  if (key === "2") { setMode("short"); return; }
-  if (key === "3") { setMode("long"); return; }
+  if (key === "r") { resetTimer(); return; }
+  if (key === "1") { clearSkipUndo(); clearResetUndo(); setMode("focus"); return; }
+  if (key === "2") { clearSkipUndo(); clearResetUndo(); setMode("short"); return; }
+  if (key === "3") { clearSkipUndo(); clearResetUndo(); setMode("long"); return; }
   if (key === "i") { openIdeas(); return; }
   if (key === "+" || key === "=") { extendSession(5); return; }
   if (key === "-" || key === "_") { extendSession(-5); return; }
@@ -8738,7 +9967,7 @@ let preMute = null;
 let tabNoticeShown = false;
 window.addEventListener("storage", event => {
   if (event.key !== STORE_KEY) return;
-  if (event.newValue === null) { location.reload(); return; }
+  if (event.newValue === null) { silent = true; location.reload(); return; }
   let incoming;
   try { incoming = JSON.parse(event.newValue); } catch { return; }
   if (!incoming || typeof incoming !== "object") return;
@@ -8754,8 +9983,7 @@ window.addEventListener("storage", event => {
     state.unbrokenSeconds = Math.min(4 * 3600, Math.max(0, Math.round(Number(incoming.timer.unbrokenSeconds) || 0)));
     state.activeTracked = true;
     state.running = false;
-    clearInterval(state.ticker);
-    state.ticker = null;
+    stopTicker();
     el.body.classList.remove("is-running");
     syncAmbience();
     updateWakeLock();
@@ -8767,28 +9995,10 @@ window.addEventListener("storage", event => {
     }
     return;
   }
-  if (!state.running) {
-    const fresh = normalize(incoming, state.scene);
-    if (fresh.stats.date === state.stats.date) {
-      state.stats = {
-        ...state.stats,
-        sessions: Math.max(state.stats.sessions, fresh.stats.sessions),
-        focusSeconds: Math.max(state.stats.focusSeconds, fresh.stats.focusSeconds),
-      };
-      Object.keys(fresh.history).forEach(k => {
-        const cur = state.history[k] || { sessions: 0, focusSeconds: 0 };
-        state.history[k] = {
-          sessions: Math.max(cur.sessions, fresh.history[k].sessions),
-          focusSeconds: Math.max(cur.focusSeconds, fresh.history[k].focusSeconds),
-        };
-      });
-      const seen = new Set(state.sessionLog.map(entry => entry.at));
-      fresh.sessionLog.forEach(entry => { if (!seen.has(entry.at)) state.sessionLog.push(entry); });
-      state.sessionLog.sort((a, b) => b.at - a.at);
-      state.sessionLog = state.sessionLog.slice(0, 400);
-    }
-    adoptSharedSettings(fresh);
-  }
+  const fresh = normalize(incoming, state.scene);
+  mergeProgressFrom(fresh);
+  if (state.running) applyLooseSettings(fresh);
+  else adoptSharedSettings(fresh);
 });
 </script>
 </body>
