@@ -149,34 +149,15 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
   90%  { opacity: .7; }
   100% { transform: translate3d(-140vw, 0, 0); opacity: 0; }
 }
-@keyframes leaf-fall {
-  0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
-  12%  { opacity: .9; }
-  88%  { opacity: .7; }
-  100% { transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(var(--rot, 420deg)); opacity: 0; }
-}
-@keyframes bubble-rise {
-  0%   { transform: translate3d(0, 0, 0) scale(.75); opacity: 0; }
-  12%  { opacity: .75; }
-  88%  { opacity: .6; }
-  100% { transform: translate3d(var(--drift, 14px), -112vh, 0) scale(1.15); opacity: 0; }
-}
-@keyframes ember-rise {
-  0%   { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
-  20%  { opacity: .9; }
-  75%  { opacity: .65; }
-  100% { transform: translate3d(var(--drift, 16px), -42vh, 0) scale(1.2); opacity: 0; }
-}
-@keyframes petal-drift {
-  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-  15%  { opacity: .85; }
-  85%  { opacity: .6; }
-  100% { transform: translate3d(var(--drift, 30px), 108vh, 0) rotate(var(--rot, 260deg)); opacity: 0; }
-}
-
 /* --- the scene stage: four depth layers, crossfaded on change --- */
 .art { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .scene-layer { position: absolute; inset: 0; opacity: 1; transition: opacity .75s ease; }
+.scene-layer::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(58% 52% at var(--lx, 30%) var(--ly, 14%), var(--wash, transparent), transparent 72%),
+    linear-gradient(180deg, transparent 64%, var(--floor, transparent) 100%);
+}
 .scene-drift { position: absolute; inset: 0; animation: scene-drift 44s ease-in-out infinite alternate; }
 .layer {
   position: absolute; inset: 0; pointer-events: none;
@@ -253,6 +234,17 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
   background: repeating-linear-gradient(0deg, transparent 0 var(--gap, 18px), var(--c1) var(--gap, 18px) calc(var(--gap, 18px) + 2px), transparent calc(var(--gap, 18px) + 2px) calc(var(--gap, 18px) * 2));
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%);
   mask-image: linear-gradient(180deg, transparent, #000 45%);
+}
+.p-books {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 34px, var(--c3, #20150e) 34px 40px),
+    repeating-linear-gradient(90deg, var(--c1) 0 7px, transparent 7px 10px, var(--c2) 10px 17px, transparent 17px 21px, var(--c1) 21px 29px, transparent 29px 34px);
+  opacity: var(--o, 1);
+}
+.p-awning {
+  background: repeating-linear-gradient(90deg, var(--c1) 0 22px, var(--c2) 22px 44px);
+  clip-path: var(--clip, polygon(0 0, 100% 0, 94% 100%, 6% 100%));
+  opacity: var(--o, 1);
 }
 .p-line { height: var(--h, 2px); background: linear-gradient(90deg, transparent, var(--c1) 30%, var(--c1) 70%, transparent); }
 .p-rail {
@@ -349,602 +341,124 @@ body.is-ending .scene-vignette { opacity: calc(var(--vignette, .5) * .82); }
   100% { transform: translate3d(-38vw, 20vh, 0); opacity: 0; }
 }
 
-/* --- particles: rain, snow, fireflies, dust, steam --- */
+/* --- weather: every particle lives inside its own clipped little sky --- */
+.weather-host {
+  position: absolute;
+  left: var(--wx, 0%); top: var(--wy, 0%);
+  width: var(--ww, 100%); height: var(--wh, 100%);
+  overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+}
 .particle {
   position: absolute;
-  top: var(--top, -12%);
   pointer-events: none;
   opacity: 0;
-  will-change: transform, opacity;
+  will-change: transform, opacity, top;
 }
 .particle.rain {
-  width: 1.5px; height: var(--h, 70px);
-  background: linear-gradient(180deg, transparent, rgba(215, 238, 255, .62));
+  width: 1.5px; height: var(--h, 64px);
+  margin-left: -0.75px;
+  background: linear-gradient(180deg, transparent, rgba(215, 238, 255, .68));
   animation: particle-fall var(--dur, 2s) linear var(--delay, 0s) infinite;
 }
 .particle.snow {
-  width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
-  background: rgba(255, 255, 255, .85);
-  animation: particle-snow var(--dur, 4s) linear var(--delay, 0s) infinite;
+  width: var(--s, 3px); height: var(--s, 3px); margin-left: calc(var(--s, 3px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, rgba(255, 255, 255, .72) 65%, transparent 100%);
+  animation: particle-snow var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
 }
 .particle.fireflies, .particle.dust {
-  --top: 68%;
-  width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
+  width: var(--s, 3px); height: var(--s, 3px); margin: calc(var(--s, 3px) / -2) 0 0 calc(var(--s, 3px) / -2);
+  border-radius: 50%;
   background: var(--c1, var(--accent-2));
-  box-shadow: 0 0 9px var(--c1, var(--accent));
+  box-shadow: 0 0 10px var(--c1, var(--accent));
   animation: particle-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 .particle.steam {
-  --top: 56%;
-  width: var(--w, 40px); height: var(--h, 80px); border-radius: 50%;
-  background: radial-gradient(circle, var(--c1, rgba(255, 235, 210, .35)), transparent 70%);
-  filter: blur(12px);
-  animation: particle-steam var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+  width: var(--s, 48px); height: calc(var(--s, 48px) * 1.7); margin-left: calc(var(--s, 48px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c1, rgba(255, 238, 218, .34)), transparent 70%);
+  filter: blur(13px);
+  animation: particle-steam-rise var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+.particle.leaves, .particle.petals {
+  width: var(--w, 11px); height: var(--h, 7px); margin-left: calc(var(--w, 11px) / -2);
+  border-radius: 80% 12% 80% 12%;
+  animation: particle-spin var(--dur, 9s) linear var(--delay, 0s) infinite;
 }
 .particle.leaves {
-  width: var(--w, 12px); height: var(--h, 8px);
-  border-radius: 80% 10% 80% 10%;
   background: var(--c1, #d98c4a);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
-  animation: leaf-fall var(--dur, 9s) linear var(--delay, 0s) infinite;
-}
-.particle.bubbles, .particle.embers { top: var(--top, 96%); }
-.particle.bubbles {
-  width: var(--s, 6px); height: var(--s, 6px); border-radius: 50%;
-  border: 1px solid var(--c1, rgba(190, 245, 240, .7));
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .7), transparent 60%);
-  animation: bubble-rise var(--dur, 7s) linear var(--delay, 0s) infinite;
-}
-.particle.embers {
-  width: var(--s, 2.5px); height: var(--s, 2.5px); border-radius: 50%;
-  background: var(--c1, #ffb56b);
-  box-shadow: 0 0 8px var(--c1, #ff9a4a);
-  animation: ember-rise var(--dur, 5s) ease-out var(--delay, 0s) infinite;
 }
 .particle.petals {
-  width: var(--w, 9px); height: var(--h, 6px);
-  border-radius: 80% 20% 80% 20%;
   background: var(--c1, rgba(255, 205, 215, .85));
-  animation: petal-drift var(--dur, 10s) linear var(--delay, 0s) infinite;
+  border-radius: 80% 20% 80% 20%;
+}
+.particle.bubbles {
+  width: var(--s, 6px); height: var(--s, 6px); margin-left: calc(var(--s, 6px) / -2);
+  border-radius: 50%;
+  border: 1px solid var(--c1, rgba(190, 245, 240, .72));
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .75), transparent 60%);
+  animation: particle-rise var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+.particle.embers {
+  width: var(--s, 2.5px); height: var(--s, 2.5px); margin-left: calc(var(--s, 2.5px) / -2);
+  border-radius: 50%;
+  background: var(--c1, #ffb56b);
+  box-shadow: 0 0 8px var(--c1, #ff9a4a);
+  animation: particle-rise var(--dur, 5s) ease-out var(--delay, 0s) infinite;
+}
+.particle.mist {
+  width: var(--w, 240px); height: var(--h, 140px);
+  top: 34%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--c1, rgba(235, 245, 245, .28)), transparent 70%);
+  filter: blur(18px);
+  animation: particle-mist var(--dur, 20s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 @keyframes particle-fall {
-  0%   { transform: translate3d(0, var(--start, -12vh), 0); opacity: 0; }
-  15%  { opacity: .75; }
-  85%  { opacity: .55; }
-  100% { transform: translate3d(var(--drift, 0px), var(--fall, 112vh), 0); opacity: 0; }
+  0%   { top: -12%; transform: translate3d(0, 0, 0); opacity: 0; }
+  12%  { opacity: var(--alpha, .75); }
+  86%  { opacity: var(--alpha, .75); }
+  100% { top: 108%; transform: translate3d(var(--drift, 4px), 0, 0); opacity: 0; }
 }
 @keyframes particle-snow {
-  0%   { transform: translate3d(0, var(--start, -10vh), 0); opacity: 0; }
-  12%  { opacity: .85; }
-  88%  { opacity: .6; }
-  100% { transform: translate3d(var(--drift, 20px), var(--fall, 108vh), 0); opacity: 0; }
+  0%   { top: -8%; transform: translate3d(0, 0, 0); opacity: 0; }
+  14%  { opacity: var(--alpha, .9); }
+  86%  { opacity: var(--alpha, .9); }
+  100% { top: 108%; transform: translate3d(var(--drift, 16px), 0, 0); opacity: 0; }
+}
+@keyframes particle-spin {
+  0%   { top: -10%; transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  12%  { opacity: var(--alpha, .85); }
+  86%  { opacity: var(--alpha, .8); }
+  100% { top: 108%; transform: translate3d(var(--drift, 28px), 0, 0) rotate(var(--rot, 300deg)); opacity: 0; }
+}
+@keyframes particle-rise {
+  0%   { top: 108%; transform: translate3d(0, 0, 0) scale(.7); opacity: 0; }
+  14%  { opacity: var(--alpha, .8); }
+  82%  { opacity: var(--alpha, .62); }
+  100% { top: -16%; transform: translate3d(var(--drift, 12px), 0, 0) scale(1.15); opacity: 0; }
+}
+@keyframes particle-steam-rise {
+  0%   { top: 110%; transform: translate3d(0, 0, 0) scale(.8); opacity: 0; }
+  22%  { opacity: var(--alpha, .72); }
+  78%  { opacity: var(--alpha, .5); }
+  100% { top: -24%; transform: translate3d(var(--drift, 14px), 0, 0) scale(1.35); opacity: 0; }
 }
 @keyframes particle-float {
-  from { transform: translate3d(0, 10vh, 0) scale(.7); opacity: .25; }
-  to   { transform: translate3d(var(--drift, 18px), -18vh, 0) scale(1.15); opacity: .9; }
+  from { transform: translate3d(0, 10px, 0) scale(.7); opacity: .15; }
+  to   { transform: translate3d(var(--drift, 18px), -28px, 0) scale(1.15); opacity: var(--alpha, .9); }
 }
-@keyframes particle-steam {
-  from { transform: translate3d(0, 6vh, 0) scale(.9); opacity: .18; }
-  to   { transform: translate3d(var(--drift, -12px), -18vh, 0) scale(1.2); opacity: .7; }
+@keyframes particle-mist {
+  from { transform: translate3d(-18%, 2%, 0) scale(.9); opacity: .08; }
+  to   { transform: translate3d(18%, -2%, 0) scale(1.2); opacity: var(--alpha, .5); }
 }
 
 /* ============================================================
    scenes — each name is a whole little world
    ============================================================ */
-
-body[data-scene="midnight-mint"] {
-  --bg: linear-gradient(150deg, #081415 0%, #0e2626 52%, #071419 100%);
-  --ink: #eaf9f3; --muted: #94b3ab;
-  --panel: rgba(12, 31, 30, .80); --line: rgba(163, 240, 210, .14);
-  --accent: #86e6bd; --accent-2: #b9fff0; --track: rgba(180, 255, 225, .10);
-  --glow-a: rgba(91, 220, 175, .26); --glow-b: rgba(78, 122, 190, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 0, 0, .42);
-  --on-accent: #0b1f1a;
-}
-body[data-scene="honey-lamp"] {
-  --bg: linear-gradient(150deg, #24170f 0%, #523518 55%, #2c1c0d 100%);
-  --ink: #fff3de; --muted: #d9bb96;
-  --panel: rgba(54, 36, 21, .80); --line: rgba(255, 210, 150, .16);
-  --accent: #ffc879; --accent-2: #ffe6b8; --track: rgba(255, 213, 160, .12);
-  --glow-a: rgba(255, 186, 92, .30); --glow-b: rgba(205, 106, 48, .22);
-  --chip: rgba(255, 255, 255, .06); --shadow: 0 30px 80px rgba(22, 9, 0, .44);
-  --on-accent: #2a1908;
-}
-body[data-scene="rainy-window"] {
-  --bg: linear-gradient(155deg, #0d1927 0%, #213e58 55%, #14222f 100%);
-  --ink: #e9f4ff; --muted: #a3bed4;
-  --panel: rgba(17, 37, 56, .80); --line: rgba(190, 226, 255, .15);
-  --accent: #9ed8f5; --accent-2: #d4f0ff; --track: rgba(200, 235, 255, .10);
-  --glow-a: rgba(112, 180, 224, .30); --glow-b: rgba(84, 121, 168, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 24, .44);
-  --on-accent: #10283a;
-}
-body[data-scene="cocoa-evening"] {
-  --bg: linear-gradient(150deg, #17100d 0%, #3b2820 55%, #1d1310 100%);
-  --ink: #f9ebdf; --muted: #c6a996;
-  --panel: rgba(43, 29, 24, .82); --line: rgba(240, 205, 180, .14);
-  --accent: #e6b48d; --accent-2: #ffddc0; --track: rgba(245, 215, 190, .10);
-  --glow-a: rgba(198, 137, 91, .26); --glow-b: rgba(112, 74, 58, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(16, 7, 3, .46);
-  --on-accent: #2b1a12;
-}
-body[data-scene="matcha-cloud"] {
-  --bg: linear-gradient(150deg, #eaf1e3 0%, #d3e4cb 52%, #f4f5e9 100%);
-  --ink: #22372a; --muted: #4a614f;
-  --panel: rgba(255, 255, 255, .72); --line: rgba(42, 82, 54, .12);
-  --accent: #4e9a70; --accent-2: #2f6f4e; --accent-text: #2f6f4e; --track: rgba(50, 110, 70, .12);
-  --glow-a: rgba(150, 205, 155, .34); --glow-b: rgba(224, 214, 150, .28);
-  --chip: rgba(255, 255, 255, .58); --shadow: 0 30px 80px rgba(60, 90, 60, .18);
-  --on-accent: #102419;
-}
-body[data-scene="rose-steam"] {
-  --bg: linear-gradient(150deg, #f5e7e6 0%, #e7c7cd 52%, #f9eff1 100%);
-  --ink: #403037; --muted: #6d4e58;
-  --panel: rgba(255, 250, 250, .74); --line: rgba(120, 70, 80, .12);
-  --accent: #c76f84; --accent-2: #9c4f66; --accent-text: #9c4f66; --track: rgba(160, 90, 110, .12);
-  --glow-a: rgba(230, 160, 175, .36); --glow-b: rgba(200, 180, 210, .28);
-  --chip: rgba(255, 255, 255, .58); --shadow: 0 30px 80px rgba(110, 60, 75, .18);
-  --on-accent: #2c121a;
-}
-body[data-scene="cairo-dusk"] {
-  --bg: linear-gradient(155deg, #0a1e22 0%, #164044 52%, #0c1d27 100%);
-  --ink: #f6f1de; --muted: #aabdb4;
-  --panel: rgba(11, 40, 43, .82); --line: rgba(240, 205, 140, .16);
-  --accent: #efc979; --accent-2: #ffe7ae; --track: rgba(245, 215, 155, .10);
-  --glow-a: rgba(224, 170, 80, .28); --glow-b: rgba(70, 160, 150, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 16, 18, .46);
-  --on-accent: #2b2009;
-}
-body[data-scene="lavender-haze"] {
-  --bg: linear-gradient(150deg, #e9e5f5 0%, #cec6e8 52%, #f3f0fa 100%);
-  --ink: #332d48; --muted: #574e73;
-  --panel: rgba(255, 255, 255, .72); --line: rgba(80, 65, 125, .13);
-  --accent: #7858bc; --accent-2: #6246a3; --accent-text: #6246a3; --track: rgba(110, 85, 170, .12);
-  --glow-a: rgba(178, 156, 230, .36); --glow-b: rgba(200, 200, 245, .30);
-  --chip: rgba(255, 255, 255, .58); --shadow: 0 30px 80px rgba(70, 55, 110, .18);
-  --on-accent: #ffffff;
-}
-body[data-scene="ocean-cabin"] {
-  --bg: linear-gradient(155deg, #061a2b 0%, #0d3c50 52%, #062230 100%);
-  --ink: #e6f6ff; --muted: #9ab9c9;
-  --panel: rgba(9, 38, 52, .80); --line: rgba(150, 225, 255, .15);
-  --accent: #6fd4d0; --accent-2: #a7f0e6; --track: rgba(160, 240, 235, .10);
-  --glow-a: rgba(90, 200, 205, .28); --glow-b: rgba(50, 120, 170, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 12, 24, .46);
-  --on-accent: #06252a;
-}
-body[data-scene="peach-terrace"] {
-  --bg: linear-gradient(150deg, #f8ede3 0%, #f3cfb8 52%, #f9eade 100%);
-  --ink: #4a332c; --muted: #785447;
-  --panel: rgba(255, 250, 246, .74); --line: rgba(150, 90, 60, .13);
-  --accent: #e39170; --accent-2: #c96a4f; --accent-text: #b0553c; --track: rgba(190, 110, 80, .12);
-  --glow-a: rgba(245, 175, 140, .34); --glow-b: rgba(220, 150, 170, .26);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(130, 70, 50, .16);
-  --on-accent: #2b170e;
-}
-body[data-scene="snow-lodge"] {
-  --bg: linear-gradient(155deg, #d9e9f2 0%, #b9d4e6 50%, #eaf3f8 100%);
-  --ink: #24384a; --muted: #486275;
-  --panel: rgba(255, 255, 255, .74); --line: rgba(50, 90, 120, .13);
-  --accent: #6ba6cc; --accent-2: #3d7fa8; --accent-text: #34739c; --track: rgba(90, 150, 190, .12);
-  --glow-a: rgba(150, 205, 235, .34); --glow-b: rgba(235, 180, 120, .22);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(60, 95, 125, .16);
-  --on-accent: #0e2333;
-}
-body[data-scene="forest-nook"] {
-  --bg: linear-gradient(155deg, #0b1a13 0%, #173c29 52%, #0a1c14 100%);
-  --ink: #e9f6e6; --muted: #9db8a1;
-  --panel: rgba(14, 40, 27, .80); --line: rgba(180, 235, 180, .14);
-  --accent: #9bd67f; --accent-2: #d9f2b0; --track: rgba(180, 230, 170, .10);
-  --glow-a: rgba(120, 200, 110, .26); --glow-b: rgba(210, 170, 80, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 15, 8, .46);
-  --on-accent: #10280d;
-}
-body[data-scene="neon-alley"] {
-  --bg: linear-gradient(155deg, #120b1e 0%, #2a1240 52%, #0d0a1a 100%);
-  --ink: #f7eaff; --muted: #b79acb;
-  --panel: rgba(28, 16, 42, .80); --line: rgba(220, 180, 255, .16);
-  --accent: #e58fd6; --accent-2: #8ad9ff; --track: rgba(220, 170, 255, .10);
-  --glow-a: rgba(220, 110, 210, .28); --glow-b: rgba(90, 170, 230, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(10, 0, 20, .50);
-  --on-accent: #200d28;
-}
-body[data-scene="sunlit-attic"] {
-  --bg: linear-gradient(150deg, #fbf3d9 0%, #f6dfa4 52%, #fff7e2 100%);
-  --ink: #4a3b1f; --muted: #6e5c35;
-  --panel: rgba(255, 252, 240, .74); --line: rgba(140, 105, 40, .13);
-  --accent: #d9a441; --accent-2: #b97c22; --accent-text: #9e6719; --track: rgba(180, 140, 50, .12);
-  --glow-a: rgba(250, 215, 130, .36); --glow-b: rgba(230, 190, 110, .26);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 90, 30, .16);
-  --on-accent: #2c1e08;
-}
-body[data-scene="aurora-glade"] {
-  --bg: linear-gradient(155deg, #07121f 0%, #123044 52%, #0a1626 100%);
-  --ink: #eaf7ff; --muted: #9ab8c8;
-  --panel: rgba(9, 28, 42, .82); --line: rgba(140, 232, 200, .15);
-  --accent: #8ce8c8; --accent-2: #b7a8ff; --track: rgba(150, 235, 215, .10);
-  --glow-a: rgba(110, 220, 190, .26); --glow-b: rgba(130, 120, 220, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 18, .48);
-  --on-accent: #081a1c;
-}
-body[data-scene="night-train"] {
-  --bg: linear-gradient(155deg, #0a1420 0%, #1b2c44 52%, #0d1624 100%);
-  --ink: #f4f0e4; --muted: #a5b4c6;
-  --panel: rgba(15, 28, 42, .82); --line: rgba(244, 192, 122, .15);
-  --accent: #f4c07a; --accent-2: #ffe0ad; --track: rgba(245, 205, 145, .10);
-  --glow-a: rgba(235, 170, 95, .28); --glow-b: rgba(80, 130, 185, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 18, .46);
-  --on-accent: #2a1a08;
-}
-body[data-scene="lantern-market"] {
-  --bg: linear-gradient(155deg, #1a0d12 0%, #3d1a22 52%, #160b12 100%);
-  --ink: #fff0e2; --muted: #d4a79b;
-  --panel: rgba(44, 20, 26, .82); --line: rgba(255, 181, 107, .16);
-  --accent: #ffb56b; --accent-2: #ff7e6b; --track: rgba(255, 185, 120, .10);
-  --glow-a: rgba(255, 155, 90, .30); --glow-b: rgba(205, 75, 75, .22);
-  --chip: rgba(255, 255, 255, .06); --shadow: 0 30px 80px rgba(20, 4, 8, .48);
-  --on-accent: #2d120c;
-}
-body[data-scene="kelp-reef"] {
-  --bg: linear-gradient(155deg, #041c26 0%, #0b4350 52%, #03202b 100%);
-  --ink: #e4fbfa; --muted: #93c2c4;
-  --panel: rgba(7, 38, 48, .82); --line: rgba(124, 224, 216, .15);
-  --accent: #7ce0d8; --accent-2: #b4f4ea; --track: rgba(140, 235, 230, .10);
-  --glow-a: rgba(95, 215, 210, .28); --glow-b: rgba(50, 150, 175, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 14, 20, .48);
-  --on-accent: #05262b;
-}
-body[data-scene="autumn-park"] {
-  --bg: linear-gradient(150deg, #f8eedf 0%, #eccfa8 52%, #faf1e2 100%);
-  --ink: #3e2b1e; --muted: #7d604c;
-  --panel: rgba(255, 250, 242, .76); --line: rgba(150, 90, 50, .13);
-  --accent: #c77b45; --accent-2: #9e4f2e; --accent-text: #9e4f2e; --track: rgba(180, 110, 65, .12);
-  --glow-a: rgba(240, 180, 115, .34); --glow-b: rgba(205, 130, 85, .24);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 70, 35, .16);
-  --on-accent: #2b170c;
-}
-body[data-scene="zen-koi"] {
-  --bg: linear-gradient(150deg, #eef2e8 0%, #d5e5d8 52%, #f4f5ec 100%);
-  --ink: #22392f; --muted: #557266;
-  --panel: rgba(255, 255, 252, .76); --line: rgba(60, 110, 88, .13);
-  --accent: #5d9c83; --accent-2: #3d7a63; --accent-text: #3d7a63; --track: rgba(80, 140, 115, .12);
-  --glow-a: rgba(150, 205, 180, .32); --glow-b: rgba(190, 215, 195, .26);
-  --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(50, 85, 65, .16);
-  --on-accent: #ffffff;
-}
-body[data-scene="mihrab-niche"] {
-  --bg: linear-gradient(155deg, #0a1220 0%, #1a2a44 52%, #0b1526 100%);
-  --ink: #f6efdd; --muted: #b7ae98;
-  --panel: rgba(17, 25, 42, .84); --line: rgba(232, 197, 120, .16);
-  --accent: #e8c578; --accent-2: #ffe9b0; --track: rgba(240, 205, 140, .10);
-  --glow-a: rgba(230, 185, 95, .28); --glow-b: rgba(70, 130, 160, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 18, .50);
-  --on-accent: #2a2008;
-}
-body[data-scene="book-nook"] {
-  --bg: linear-gradient(150deg, #0d1a14 0%, #1d3a2c 55%, #0a1410 100%);
-  --ink: #f4ecdd; --muted: #b3a98f;
-  --panel: rgba(18, 33, 26, .82); --line: rgba(232, 176, 106, .16);
-  --accent: #e8b06a; --accent-2: #f6d9a4; --track: rgba(240, 200, 145, .10);
-  --glow-a: rgba(232, 176, 106, .28); --glow-b: rgba(120, 160, 120, .18);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 6, .46);
-  --on-accent: #2a1c0c;
-}
-body[data-scene="kitchen-morning"] {
-  --bg: linear-gradient(150deg, #fbf3e2 0%, #f6dfae 52%, #fdf7ea 100%);
-  --ink: #453724; --muted: #6f5c3d;
-  --panel: rgba(255, 252, 244, .75); --line: rgba(150, 110, 50, .13);
-  --accent: #e0a93f; --accent-2: #b97f22; --accent-text: #96661a; --track: rgba(180, 140, 50, .12);
-  --glow-a: rgba(250, 210, 120, .36); --glow-b: rgba(200, 220, 170, .26);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 90, 30, .16);
-  --on-accent: #2c1e08;
-}
-body[data-scene="hearthside"] {
-  --bg: linear-gradient(150deg, #140f0c 0%, #2c1d15 55%, #120c0a 100%);
-  --ink: #f8e9da; --muted: #c0a28c;
-  --panel: rgba(37, 24, 18, .84); --line: rgba(255, 154, 92, .16);
-  --accent: #ff9a5c; --accent-2: #ffd0a0; --track: rgba(255, 170, 110, .10);
-  --glow-a: rgba(255, 140, 70, .30); --glow-b: rgba(150, 70, 40, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(12, 4, 0, .50);
-  --on-accent: #2b1106;
-}
-body[data-scene="bamboo-grove"] {
-  --bg: linear-gradient(155deg, #0b1a10 0%, #1d3f22 52%, #091408 100%);
-  --ink: #eef7e4; --muted: #a4b899;
-  --panel: rgba(16, 36, 20, .82); --line: rgba(159, 214, 138, .15);
-  --accent: #9fd68a; --accent-2: #d8e8a8; --track: rgba(180, 230, 160, .10);
-  --glow-a: rgba(140, 210, 120, .26); --glow-b: rgba(220, 200, 120, .18);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 12, 4, .46);
-  --on-accent: #10240a;
-}
-body[data-scene="mushroom-hollow"] {
-  --bg: linear-gradient(155deg, #0a1610 0%, #1b2f1e 55%, #081210 100%);
-  --ink: #f1efe0; --muted: #a8b39a;
-  --panel: rgba(16, 30, 20, .84); --line: rgba(217, 123, 108, .16);
-  --accent: #d97b6c; --accent-2: #e8c9a0; --track: rgba(220, 150, 130, .10);
-  --glow-a: rgba(210, 120, 100, .24); --glow-b: rgba(170, 220, 130, .18);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 6, .48);
-  --on-accent: #2a0f0a;
-}
-body[data-scene="cherry-courtyard"] {
-  --bg: linear-gradient(150deg, #fbf1ee 0%, #f4d7dc 52%, #fdf6f2 100%);
-  --ink: #45323a; --muted: #7a5a63;
-  --panel: rgba(255, 250, 250, .74); --line: rgba(160, 90, 110, .13);
-  --accent: #e8a0b4; --accent-2: #c2708a; --accent-text: #a85873; --track: rgba(190, 120, 140, .12);
-  --glow-a: rgba(245, 180, 195, .36); --glow-b: rgba(220, 200, 230, .26);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 60, 80, .16);
-  --on-accent: #2c121a;
-}
-body[data-scene="lighthouse-cove"] {
-  --bg: linear-gradient(155deg, #061820 0%, #0d3540 52%, #04121a 100%);
-  --ink: #eef7f4; --muted: #9cb8b4;
-  --panel: rgba(8, 30, 34, .84); --line: rgba(244, 208, 138, .15);
-  --accent: #f4d08a; --accent-2: #9fe8d8; --track: rgba(240, 215, 160, .10);
-  --glow-a: rgba(240, 200, 120, .28); --glow-b: rgba(80, 180, 180, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 14, .50);
-  --on-accent: #2a2008;
-}
-body[data-scene="hot-spring"] {
-  --bg: linear-gradient(155deg, #0a1a18 0%, #1c3a34 52%, #081412 100%);
-  --ink: #eef8f2; --muted: #a2b8ae;
-  --panel: rgba(12, 32, 28, .84); --line: rgba(143, 216, 200, .16);
-  --accent: #8fd8c8; --accent-2: #f0dfb8; --track: rgba(160, 225, 210, .10);
-  --glow-a: rgba(120, 210, 190, .26); --glow-b: rgba(220, 190, 130, .18);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 8, .48);
-  --on-accent: #0a2620;
-}
-body[data-scene="rain-pier"] {
-  --bg: linear-gradient(155deg, #0a141c 0%, #1c3444 55%, #081018 100%);
-  --ink: #ecf4fa; --muted: #a0b4c2;
-  --panel: rgba(12, 26, 36, .84); --line: rgba(143, 182, 204, .16);
-  --accent: #8fb6cc; --accent-2: #e8d8a8; --track: rgba(160, 195, 215, .10);
-  --glow-a: rgba(120, 170, 200, .26); --glow-b: rgba(220, 190, 120, .16);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 14, .50);
-  --on-accent: #10222c;
-}
-body[data-scene="meteor-night"] {
-  --bg: linear-gradient(160deg, #0a0d1e 0%, #1a2246 52%, #070a16 100%);
-  --ink: #eef0ff; --muted: #a2a8c8;
-  --panel: rgba(14, 18, 38, .84); --line: rgba(185, 198, 255, .16);
-  --accent: #b9c6ff; --accent-2: #f0e0b0; --track: rgba(190, 200, 255, .10);
-  --glow-a: rgba(150, 165, 255, .26); --glow-b: rgba(220, 190, 130, .16);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 4, 18, .52);
-  --on-accent: #141828;
-}
-body[data-scene="moonrise-field"] {
-  --bg: linear-gradient(160deg, #0c1424 0%, #22304a 55%, #0a1018 100%);
-  --ink: #f6f0dd; --muted: #b0b4a8;
-  --panel: rgba(16, 24, 36, .84); --line: rgba(240, 223, 168, .15);
-  --accent: #f0dfa8; --accent-2: #c8d8e8; --track: rgba(240, 225, 180, .10);
-  --glow-a: rgba(235, 215, 160, .28); --glow-b: rgba(120, 140, 190, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 14, .50);
-  --on-accent: #2a2410;
-}
-body[data-scene="sleepy-village"] {
-  --bg: linear-gradient(160deg, #0a1220 0%, #1e2c40 55%, #081018 100%);
-  --ink: #f2ead8; --muted: #a8b0b8;
-  --panel: rgba(14, 22, 34, .84); --line: rgba(244, 192, 122, .14);
-  --accent: #f4c07a; --accent-2: #9fc4e0; --track: rgba(240, 200, 140, .10);
-  --glow-a: rgba(240, 180, 100, .24); --glow-b: rgba(90, 140, 190, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 14, .50);
-  --on-accent: #2a1a08;
-}
-body[data-scene="rooftop-dusk"] {
-  --bg: linear-gradient(150deg, #2a1630 0%, #6b3048 45%, #1a1024 100%);
-  --ink: #fbeadb; --muted: #c8a0a8;
-  --panel: rgba(38, 20, 40, .84); --line: rgba(242, 160, 122, .16);
-  --accent: #f2a07a; --accent-2: #e8c0e0; --track: rgba(245, 180, 150, .10);
-  --glow-a: rgba(240, 150, 110, .28); --glow-b: rgba(150, 90, 160, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(16, 4, 20, .50);
-  --on-accent: #2c140c;
-}
-body[data-scene="subway-platform"] {
-  --bg: linear-gradient(155deg, #0a1618 0%, #123036 52%, #071214 100%);
-  --ink: #eef6f2; --muted: #9cb4ae;
-  --panel: rgba(10, 26, 28, .84); --line: rgba(127, 212, 216, .16);
-  --accent: #7fd4d8; --accent-2: #ffcf8a; --track: rgba(140, 220, 220, .10);
-  --glow-a: rgba(110, 210, 210, .26); --glow-b: rgba(230, 180, 120, .18);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 8, 10, .52);
-  --on-accent: #06262a;
-}
-body[data-scene="cafe-terrace"] {
-  --bg: linear-gradient(150deg, #1a1426 0%, #3a2a44 52%, #140f1e 100%);
-  --ink: #fbf0e2; --muted: #c0a8b0;
-  --panel: rgba(28, 22, 36, .84); --line: rgba(255, 207, 138, .16);
-  --accent: #ffcf8a; --accent-2: #f0a0b8; --track: rgba(255, 215, 160, .10);
-  --glow-a: rgba(250, 190, 110, .28); --glow-b: rgba(200, 120, 160, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(10, 4, 16, .50);
-  --on-accent: #2a1a08;
-}
-body[data-scene="masjid-courtyard"] {
-  --bg: linear-gradient(155deg, #081020 0%, #182a44 52%, #070d1a 100%);
-  --ink: #f5eeda; --muted: #b4ac96;
-  --panel: rgba(14, 22, 36, .86); --line: rgba(216, 184, 106, .16);
-  --accent: #d8b86a; --accent-2: #9fd0c8; --track: rgba(230, 200, 130, .10);
-  --glow-a: rgba(220, 185, 100, .28); --glow-b: rgba(80, 140, 170, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 16, .50);
-  --on-accent: #2a2008;
-}
-body[data-scene="quran-desk"] {
-  --bg: linear-gradient(150deg, #14100a 0%, #33260f 52%, #100c07 100%);
-  --ink: #f7eedb; --muted: #c4b193;
-  --panel: rgba(30, 24, 14, .84); --line: rgba(230, 192, 122, .16);
-  --accent: #e6c07a; --accent-2: #f6e2b0; --track: rgba(240, 210, 150, .10);
-  --glow-a: rgba(230, 190, 110, .28); --glow-b: rgba(170, 130, 70, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(10, 6, 0, .50);
-  --on-accent: #2a1e08;
-}
-body[data-scene="tea-room"] {
-  --bg: linear-gradient(150deg, #f4efdf 0%, #e2e6cf 52%, #f7f4e8 100%);
-  --ink: #35382a; --muted: #5f6350;
-  --panel: rgba(255, 255, 248, .74); --line: rgba(90, 110, 60, .13);
-  --accent: #a8c49a; --accent-2: #6f8f5e; --accent-text: #567a48; --track: rgba(120, 150, 90, .12);
-  --glow-a: rgba(190, 215, 160, .34); --glow-b: rgba(225, 205, 160, .26);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(70, 85, 50, .16);
-  --on-accent: #17240f;
-}
-body[data-scene="spring-dawn"] {
-  --bg: linear-gradient(150deg, #f9f1ec 0%, #f2d8ce 52%, #f7ece8 100%);
-  --ink: #3a2d30; --muted: #6a5a5e;
-  --panel: rgba(255, 250, 248, .74); --line: rgba(140, 90, 100, .12);
-  --accent: #e8aebf; --accent-2: #d88776; --accent-text: #b86a7a; --track: rgba(210, 140, 150, .14);
-  --glow-a: rgba(255, 205, 190, .34); --glow-b: rgba(255, 220, 210, .30);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(120, 80, 80, .16);
-  --on-accent: #3a1f24;
-}
-body[data-scene="summer-noon"] {
-  --bg: linear-gradient(150deg, #eafaf8 0%, #bfeae3 52%, #eefcfb 100%);
-  --ink: #1f3b3a; --muted: #4f6f6c;
-  --panel: rgba(250, 255, 254, .74); --line: rgba(40, 120, 115, .12);
-  --accent: #5fcfc3; --accent-2: #2fa8a0; --accent-text: #238a84; --track: rgba(60, 170, 160, .14);
-  --glow-a: rgba(140, 230, 220, .34); --glow-b: rgba(255, 235, 170, .24);
-  --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(40, 100, 95, .16);
-  --on-accent: #0f2e2c;
-}
-body[data-scene="monsoon-window"] {
-  --bg: linear-gradient(155deg, #152525 0%, #244a47 55%, #182b2c 100%);
-  --ink: #e8f4f2; --muted: #a6c3bf;
-  --panel: rgba(22, 44, 44, .82); --line: rgba(170, 225, 215, .14);
-  --accent: #8fd3c8; --accent-2: #cfeee8; --track: rgba(170, 230, 220, .10);
-  --glow-a: rgba(120, 200, 185, .24); --glow-b: rgba(90, 150, 170, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 16, 16, .46);
-  --on-accent: #102a28;
-}
-body[data-scene="autumn-dusk"] {
-  --bg: linear-gradient(150deg, #241614 0%, #5a3322 52%, #2a1814 100%);
-  --ink: #fff1e6; --muted: #d8b9a4;
-  --panel: rgba(52, 30, 24, .82); --line: rgba(255, 190, 140, .14);
-  --accent: #f0a060; --accent-2: #ffd0a0; --track: rgba(255, 190, 140, .10);
-  --glow-a: rgba(240, 150, 80, .28); --glow-b: rgba(180, 90, 50, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(20, 8, 4, .48);
-  --on-accent: #2a1608;
-}
-body[data-scene="harvest-kitchen"] {
-  --bg: linear-gradient(150deg, #f6ecd8 0%, #efd3a2 52%, #fbf3e4 100%);
-  --ink: #3b2f1d; --muted: #6a5a40;
-  --panel: rgba(255, 251, 242, .76); --line: rgba(140, 100, 45, .12);
-  --accent: #d9a45a; --accent-2: #b8743a; --accent-text: #a8642a; --track: rgba(190, 140, 70, .14);
-  --glow-a: rgba(255, 220, 150, .34); --glow-b: rgba(240, 190, 120, .24);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(110, 80, 35, .16);
-  --on-accent: #2a1a08;
-}
-body[data-scene="winter-lake"] {
-  --bg: linear-gradient(155deg, #081420 0%, #16314a 55%, #0a1826 100%);
-  --ink: #eaf4ff; --muted: #a8c2d8;
-  --panel: rgba(14, 34, 52, .82); --line: rgba(180, 225, 255, .14);
-  --accent: #9fd0ea; --accent-2: #d8efff; --track: rgba(180, 225, 255, .10);
-  --glow-a: rgba(140, 200, 235, .26); --glow-b: rgba(100, 150, 200, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 24, .48);
-  --on-accent: #10283a;
-}
-body[data-scene="glasshouse-morning"] {
-  --bg: linear-gradient(150deg, #f4f7ea 0%, #dcebd6 52%, #fbf6e9 100%);
-  --ink: #2c3a2b; --muted: #5d705b;
-  --panel: rgba(255, 255, 250, .74); --line: rgba(70, 105, 70, .13);
-  --accent: #7fae7a; --accent-2: #d9a75c; --accent-text: #557f51; --track: rgba(90, 140, 85, .14);
-  --glow-a: rgba(170, 215, 150, .36); --glow-b: rgba(255, 220, 155, .30);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(60, 85, 55, .16);
-  --on-accent: #122414;
-}
-body[data-scene="bakery-dawn"] {
-  --bg: linear-gradient(150deg, #1c120d 0%, #4d2c1a 55%, #24140d 100%);
-  --ink: #fff0df; --muted: #d3b197;
-  --panel: rgba(48, 29, 19, .82); --line: rgba(255, 200, 145, .15);
-  --accent: #f2b36b; --accent-2: #ffdfb0; --track: rgba(255, 210, 160, .11);
-  --glow-a: rgba(240, 165, 90, .30); --glow-b: rgba(180, 105, 60, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(16, 7, 2, .48);
-  --on-accent: #2c1807;
-}
-body[data-scene="orchard-hammock"] {
-  --bg: linear-gradient(150deg, #f2f4df 0%, #d7e6b8 52%, #f7e6b5 100%);
-  --ink: #33422c; --muted: #657353;
-  --panel: rgba(255, 255, 246, .74); --line: rgba(90, 115, 60, .14);
-  --accent: #88a858; --accent-2: #e0a85a; --accent-text: #5d7937; --track: rgba(125, 150, 75, .15);
-  --glow-a: rgba(205, 225, 145, .36); --glow-b: rgba(255, 215, 140, .30);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(75, 95, 45, .16);
-  --on-accent: #1b2610;
-}
-body[data-scene="cloud-forest"] {
-  --bg: linear-gradient(150deg, #e8f2e8 0%, #b8d6c4 52%, #eef6ef 100%);
-  --ink: #1f3b2f; --muted: #4d6b5c;
-  --panel: rgba(250, 255, 252, .74); --line: rgba(45, 100, 75, .13);
-  --accent: #4f9a7a; --accent-2: #2f725c; --accent-text: #2a6b55; --track: rgba(60, 125, 95, .14);
-  --glow-a: rgba(140, 205, 180, .36); --glow-b: rgba(215, 235, 225, .34);
-  --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(40, 85, 65, .17);
-  --on-accent: #0d241b;
-}
-body[data-scene="riad-courtyard"] {
-  --bg: linear-gradient(150deg, #f8efe0 0%, #eed8b8 52%, #fbf4e8 100%);
-  --ink: #3c2f25; --muted: #6e5b48;
-  --panel: rgba(255, 251, 242, .76); --line: rgba(140, 100, 65, .13);
-  --accent: #c68a5a; --accent-2: #3f7b88; --accent-text: #9e6338; --track: rgba(175, 125, 80, .15);
-  --glow-a: rgba(245, 205, 155, .36); --glow-b: rgba(130, 190, 200, .26);
-  --chip: rgba(255, 255, 255, .60); --shadow: 0 30px 80px rgba(110, 75, 40, .16);
-  --on-accent: #2a1a0c;
-}
-body[data-scene="rainy-reading-room"] {
-  --bg: linear-gradient(150deg, #191410 0%, #3a2c22 55%, #1f1712 100%);
-  --ink: #f5e9d8; --muted: #c5ae96;
-  --panel: rgba(45, 34, 26, .82); --line: rgba(240, 205, 165, .14);
-  --accent: #d9a66a; --accent-2: #9cc2d8; --track: rgba(240, 205, 165, .10);
-  --glow-a: rgba(220, 170, 105, .28); --glow-b: rgba(125, 165, 190, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(14, 8, 4, .48);
-  --on-accent: #2b1c0c;
-}
-body[data-scene="record-shop"] {
-  --bg: linear-gradient(150deg, #160f18 0%, #332136 55%, #1b1320 100%);
-  --ink: #f8e9ee; --muted: #c5aeb9;
-  --panel: rgba(43, 28, 46, .82); --line: rgba(245, 180, 205, .14);
-  --accent: #f09a86; --accent-2: #8fd0d8; --track: rgba(240, 165, 180, .10);
-  --glow-a: rgba(240, 150, 135, .28); --glow-b: rgba(130, 195, 210, .24);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(16, 6, 18, .48);
-  --on-accent: #2c1418;
-}
-body[data-scene="laundromat-night"] {
-  --bg: linear-gradient(155deg, #0c1418 0%, #17303a 55%, #101d24 100%);
-  --ink: #e6f4f4; --muted: #9bb8bc;
-  --panel: rgba(15, 35, 42, .82); --line: rgba(155, 225, 225, .14);
-  --accent: #8fd4d0; --accent-2: #f0d28a; --track: rgba(165, 230, 230, .10);
-  --glow-a: rgba(120, 205, 200, .26); --glow-b: rgba(230, 200, 130, .20);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 12, 18, .48);
-  --on-accent: #0d2628;
-}
-body[data-scene="planetarium"] {
-  --bg: linear-gradient(150deg, #070913 0%, #171d44 55%, #0a0d1e 100%);
-  --ink: #edf0ff; --muted: #a6afd3;
-  --panel: rgba(17, 22, 50, .84); --line: rgba(185, 170, 255, .15);
-  --accent: #b9a7f5; --accent-2: #8ed8f0; --track: rgba(185, 175, 255, .10);
-  --glow-a: rgba(150, 135, 240, .30); --glow-b: rgba(100, 175, 220, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(2, 4, 18, .52);
-  --on-accent: #151030;
-}
-body[data-scene="fire-lookout"] {
-  --bg: linear-gradient(150deg, #0a1418 0%, #233029 55%, #161b17 100%);
-  --ink: #f6eedf; --muted: #b7b6a3;
-  --panel: rgba(26, 35, 29, .84); --line: rgba(245, 190, 125, .14);
-  --accent: #f2b56b; --accent-2: #9ed0c8; --track: rgba(245, 195, 130, .10);
-  --glow-a: rgba(235, 155, 85, .28); --glow-b: rgba(95, 160, 150, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(5, 12, 8, .50);
-  --on-accent: #2b1c09;
-}
-body[data-scene="harbor-ferry"] {
-  --bg: linear-gradient(155deg, #0b2030 0%, #1e4a5a 55%, #182b3a 100%);
-  --ink: #eaf6fa; --muted: #a4c2cd;
-  --panel: rgba(13, 39, 52, .82); --line: rgba(170, 230, 240, .14);
-  --accent: #8fd8d0; --accent-2: #ffc98a; --track: rgba(170, 235, 235, .10);
-  --glow-a: rgba(115, 205, 200, .26); --glow-b: rgba(250, 180, 110, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 12, 22, .48);
-  --on-accent: #0b242b;
-}
-body[data-scene="midnight-pool"] {
-  --bg: linear-gradient(150deg, #041822 0%, #0d3a44 55%, #071f2b 100%);
-  --ink: #e4f7f7; --muted: #95c0c4;
-  --panel: rgba(8, 37, 46, .82); --line: rgba(145, 235, 230, .14);
-  --accent: #6fe0d8; --accent-2: #b8fff0; --track: rgba(155, 240, 235, .10);
-  --glow-a: rgba(90, 215, 205, .28); --glow-b: rgba(85, 150, 205, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 18, .50);
-  --on-accent: #06242a;
-}
 
 /* ============================================================
    layout — the timer IS the page, not a little box inside it
@@ -1601,7 +1115,7 @@ footer {
   background: var(--chip);
   text-align: center;
 }
-.history-summary .stat strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.history-summary .stat strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--accent-text, var(--accent)); }
 .history-summary .stat span { display: block; margin-top: 2px; font-size: .66rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 
 /* v1.5.4 — your rhythm: week recap + today's ribbon */
@@ -1736,7 +1250,7 @@ body.has-new .more-grid [data-action="help"]::after {
   box-shadow: 0 6px 18px var(--glow-a);
 }
 .help-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.help-tab .tab-spark { margin-left: 3px; color: var(--accent-2); }
+.help-tab .tab-spark { margin-left: 3px; color: var(--accent-text, var(--accent)); }
 .help-tab.active .tab-spark { color: var(--on-accent); }
 .help-panel[hidden] { display: none; }
 .help-panel .rows { margin-top: 14px; }
@@ -2497,82 +2011,7 @@ body[data-motion="calm"] .timer.breathing .breath-halo { animation: none !import
 
 .day-card-more { margin: 6px 0 0; font-size: .68rem; font-weight: 600; color: var(--muted); }
 
-.particle.mist {
-  width: var(--w, 240px); height: var(--h, 140px);
-  border-radius: 50%;
-  background: radial-gradient(ellipse, var(--c1, rgba(235, 245, 245, .28)), transparent 70%);
-  filter: blur(18px);
-  animation: particle-mist var(--dur, 20s) ease-in-out var(--delay, 0s) infinite alternate;
-}
-@keyframes particle-mist {
-  from { transform: translate3d(-14vw, 4vh, 0) scale(.9); opacity: .1; }
-  to   { transform: translate3d(14vw, -4vh, 0) scale(1.25); opacity: .55; }
-}
-
 /* v1.6 scenes */
-body[data-scene="porch-chimes"] {
-  --bg: linear-gradient(160deg, #1a1218 0%, #4a2a2c 48%, #1c1418 100%);
-  --ink: #fbf0e2; --muted: #c9a990;
-  --panel: rgba(40, 24, 26, .82); --line: rgba(255, 190, 130, .15);
-  --accent: #f0b070; --accent-2: #ffd8a8; --track: rgba(255, 195, 140, .10);
-  --glow-a: rgba(245, 165, 95, .30); --glow-b: rgba(150, 80, 100, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(14, 4, 10, .5);
-  --on-accent: #2c1a0c;
-}
-body[data-scene="winter-window"] {
-  --bg: linear-gradient(155deg, #10121c 0%, #2a2a3e 55%, #12141c 100%);
-  --ink: #f6f0e8; --muted: #b8b6c4;
-  --panel: rgba(24, 24, 38, .84); --line: rgba(190, 210, 240, .15);
-  --accent: #f0b878; --accent-2: #a8c8e8; --track: rgba(200, 220, 245, .10);
-  --glow-a: rgba(245, 185, 115, .28); --glow-b: rgba(120, 165, 210, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(4, 6, 14, .52);
-  --on-accent: #2a1c0a;
-}
-body[data-scene="fern-stream"] {
-  --bg: linear-gradient(150deg, #eff6ea 0%, #cfe6d2 52%, #f4f9f0 100%);
-  --ink: #22362c; --muted: #557064;
-  --panel: rgba(255, 255, 252, .76); --line: rgba(60, 110, 88, .13);
-  --accent: #5fa886; --accent-2: #3d7d64; --accent-text: #33705a; --track: rgba(80, 140, 115, .12);
-  --glow-a: rgba(150, 215, 180, .34); --glow-b: rgba(140, 200, 220, .26);
-  --chip: rgba(255, 255, 255, .62); --shadow: 0 30px 80px rgba(40, 80, 62, .16);
-  --on-accent: #ffffff;
-}
-body[data-scene="cliffside-falls"] {
-  --bg: linear-gradient(155deg, #081a22 0%, #16424c 52%, #061218 100%);
-  --ink: #eaf7f6; --muted: #9cbac0;
-  --panel: rgba(10, 30, 38, .84); --line: rgba(143, 230, 224, .15);
-  --accent: #8fe6e0; --accent-2: #c8f4ee; --track: rgba(150, 235, 230, .10);
-  --glow-a: rgba(110, 220, 215, .28); --glow-b: rgba(60, 140, 170, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 10, 16, .5);
-  --on-accent: #06262a;
-}
-body[data-scene="corner-bookshop"] {
-  --bg: linear-gradient(150deg, #17110d 0%, #33261c 55%, #14100c 100%);
-  --ink: #f7efe2; --muted: #c0ad96;
-  --panel: rgba(36, 27, 20, .84); --line: rgba(232, 176, 106, .16);
-  --accent: #e8b06a; --accent-2: #f2d4a2; --track: rgba(240, 200, 145, .10);
-  --glow-a: rgba(235, 175, 105, .28); --glow-b: rgba(110, 150, 190, .18);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(8, 4, 2, .5);
-  --on-accent: #2a1c0c;
-}
-body[data-scene="fajr-rooftop"] {
-  --bg: linear-gradient(160deg, #f8eee6 0%, #f0c9c0 46%, #d6dcec 100%);
-  --ink: #3e3340; --muted: #6e5d68;
-  --panel: rgba(255, 250, 248, .74); --line: rgba(150, 100, 110, .13);
-  --accent: #d88a72; --accent-2: #8a9ac4; --accent-text: #b2624c; --track: rgba(190, 120, 110, .12);
-  --glow-a: rgba(250, 190, 165, .36); --glow-b: rgba(160, 175, 220, .26);
-  --chip: rgba(255, 255, 255, .6); --shadow: 0 30px 80px rgba(110, 70, 85, .16);
-  --on-accent: #2c1310;
-}
-body[data-scene="coast-train"] {
-  --bg: linear-gradient(155deg, #0a101c 0%, #1a2a44 52%, #0a1018 100%);
-  --ink: #f6f0e2; --muted: #a8b4c4;
-  --panel: rgba(16, 24, 40, .84); --line: rgba(240, 184, 122, .15);
-  --accent: #f0b87a; --accent-2: #8fd0d8; --track: rgba(245, 200, 145, .10);
-  --glow-a: rgba(240, 170, 95, .28); --glow-b: rgba(70, 140, 175, .22);
-  --chip: rgba(255, 255, 255, .05); --shadow: 0 30px 80px rgba(0, 6, 16, .5);
-  --on-accent: #2a1a08;
-}
 </style>
 </head>
 <body data-scene="cairo-dusk" data-light="false" data-mode="focus">
@@ -3116,23 +2555,23 @@ body[data-scene="coast-train"] {
 
       <div id="panel-whatsnew" class="help-panel" role="tabpanel" aria-labelledby="tab-whatsnew" hidden>
         <div class="whatsnew-hero">
-          <div class="hero-copy"><strong>steady &amp; cozy</strong><span>seven new scenes, four new sounds &amp; a safety net for your data</span></div>
-          <span class="version-pill">v1.6.0</span>
+          <div class="hero-copy"><strong>a wider window</strong><span>12 new scenes, a remaster for all 64 originals &amp; weather that stays in its frame</span></div>
+          <span class="version-pill">v1.6.1</span>
         </div>
         <span class="group-label">the big ones</span>
         <div class="whatsnew-grid">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌅</span><div>seven new scenes<em>porch chimes, winter window seat, fern stream, cliffside falls, corner bookshop, fajr rooftop &amp; coast train — tap ♥ to keep a favorite</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎧</span><div>four new sounds<em>stream, birds, library &amp; train — mix them freely and preview the blend</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🛟</span><div>a data safety net<em>a backup is saved every day, restore it in one click, and broken saves recover by themselves</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🪟</span><div>twelve new scenes<em>clay studio, blanket fort, meadow swing, pine ridge, tide pools, iceberg sound, night orchard, clocktower, flower stall, corner diner, library stacks &amp; museum wing — two per shelf</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎨</span><div>all 64 remastered<em>every original scene gets a deeper palette, a focal light wash, calmer depth and weather that finally stays in bounds</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🪶</span><div>a lighter shelf<em>scene previews are now tiny static posters a handful of shapes deep, so the picker opens quickly and stays out of your way</em></div></div>
         </div>
         <span class="group-label">little improvements</span>
         <div class="whatsnew-grid compact">
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🔔</span><div>glass chime<em>a clear ringing chime for your session end</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🫁</span><div>breathing guide<em>a gentle ring that breathes in and out with your break</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌿</span><div>calm motion<em>less movement if you want a quieter screen</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🧠</span><div>recent tasks<em>your past tasks wait in the task box</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">↩️</span><div>undo a reset<em>a stray reset can be taken back, like a skip</em></div></div>
-          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌙</span><div>truer sessions &amp; totals<em>focus across midnight splits cleanly, skips no longer count toward your cycle, and totals &amp; the week chart add up right</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌧️</span><div>weather, contained<em>rain, snow, petals and embers rise and fall inside their own clipped patch instead of drifting across the room</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">👓</span><div>readable light scenes<em>muted and accent text now keep their contrast on every bright palette</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🌿</span><div>truly calm motion<em>pointer parallax rests when calm mode is on</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">💔</span><div>last favorite unpinned<em>an empty favorites shelf falls back to all scenes instead of showing nothing</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🕰️</span><div>time-of-day shuffle<em>the suggestion button now picks scenes that suit the hour</em></div></div>
+          <div class="whatsnew-item"><span class="whatsnew-icon" aria-hidden="true">🎚️</span><div>mixes for every scene<em>new and old scenes alike get a curated starting blend for the sound mixer</em></div></div>
         </div>
       </div>
     </div>
@@ -3229,8 +2668,108 @@ const CLIP = {
   leaf: "polygon(0 50%, 52% 0, 100% 42%, 48% 100%)",
   grass: "polygon(44% 100%, 56% 100%, 62% 55%, 50% 28%, 58% 0, 42% 0, 50% 28%, 38% 55%)",
   tower: "polygon(38% 0, 62% 0, 72% 100%, 28% 100%)",
-  fern: "polygon(50% 100%, 43% 78%, 27% 71%, 43% 67%, 33% 49%, 46% 48%, 41% 30%, 50% 36%, 50% 0, 58% 36%, 66% 28%, 60% 48%, 72% 47%, 63% 66%, 79% 69%, 61% 78%)"
+  fern: "polygon(50% 100%, 43% 78%, 27% 71%, 43% 67%, 33% 49%, 46% 48%, 41% 30%, 50% 36%, 50% 0, 58% 36%, 66% 28%, 60% 48%, 72% 47%, 63% 66%, 79% 69%, 61% 78%)",
+  iceberg: "polygon(6% 100%, 22% 52%, 34% 64%, 52% 12%, 66% 48%, 80% 36%, 100% 100%)",
+  ridges: "polygon(0 66%, 16% 42%, 34% 60%, 52% 30%, 70% 56%, 86% 36%, 100% 54%, 100% 100%, 0 100%)",
+  roofs: "polygon(0 72%, 12% 72%, 12% 52%, 22% 38%, 32% 52%, 32% 66%, 46% 66%, 50% 58%, 62% 58%, 62% 76%, 74% 76%, 74% 46%, 82% 32%, 92% 46%, 92% 70%, 100% 70%, 100% 100%, 0 100%)",
+  bucket: "polygon(6% 0, 94% 0, 84% 100%, 16% 100%)",
+  drape: "polygon(0 0, 100% 0, 100% 74%, 86% 86%, 72% 78%, 58% 92%, 44% 80%, 30% 94%, 16% 82%, 0 90%)"
 };
+
+const SCENE_THEMES = {
+  "midnight-mint": ["linear-gradient(150deg, #081415 0%, #0e2626 52%, #071419 100%)","#0e2626","#eaf9f3","#94b3ab","#86e6bd","#b9fff0","#0b1f1a","#86e6bd",0],
+  "honey-lamp": ["linear-gradient(150deg, #24170f 0%, #523518 55%, #2c1c0d 100%)","#523518","#fff3de","#d9bb96","#ffc879","#ffe6b8","#2a1908","#ffc879",0],
+  "rainy-window": ["linear-gradient(155deg, #0d1927 0%, #213e58 55%, #14222f 100%)","#213e58","#e9f4ff","#a3bed4","#9ed8f5","#d4f0ff","#10283a","#9ed8f5",0],
+  "cocoa-evening": ["linear-gradient(150deg, #17100d 0%, #3b2820 55%, #1d1310 100%)","#3b2820","#f9ebdf","#c6a996","#e6b48d","#ffddc0","#2b1a12","#e6b48d",0],
+  "matcha-cloud": ["linear-gradient(150deg, #eaf1e3 0%, #d3e4cb 52%, #f4f5e9 100%)","#d3e4cb","#22372a","#4a614f","#4e9a70","#2f6f4e","#102419","#35694c",1],
+  "rose-steam": ["linear-gradient(150deg, #f5e7e6 0%, #e7c7cd 52%, #f9eff1 100%)","#e7c7cd","#403037","#6b4c56","#c76f84","#9c4f66","#2c121a","#7b4552",1],
+  "cairo-dusk": ["linear-gradient(155deg, #0a1e22 0%, #164044 52%, #0c1d27 100%)","#164044","#f6f1de","#aabdb4","#efc979","#ffe7ae","#2b2009","#efc979",0],
+  "lavender-haze": ["linear-gradient(150deg, #e9e5f5 0%, #cec6e8 52%, #f3f0fa 100%)","#cec6e8","#332d48","#554d71","#7858bc","#6246a3","#ffffff","#5c4490",1],
+  "ocean-cabin": ["linear-gradient(155deg, #061a2b 0%, #0d3c50 52%, #062230 100%)","#0d3c50","#e6f6ff","#9ab9c9","#6fd4d0","#a7f0e6","#06252a","#6fd4d0",0],
+  "peach-terrace": ["linear-gradient(150deg, #f8ede3 0%, #f3cfb8 52%, #f9eade 100%)","#f3cfb8","#4a332c","#745145","#e39170","#c96a4f","#2b170e","#7b4e3d",1],
+  "snow-lodge": ["linear-gradient(155deg, #d9e9f2 0%, #b9d4e6 50%, #eaf3f8 100%)","#b9d4e6","#24384a","#415869","#6ba6cc","#3d7fa8","#0e2333","#3a596e",1],
+  "forest-nook": ["linear-gradient(155deg, #0b1a13 0%, #173c29 52%, #0a1c14 100%)","#173c29","#e9f6e6","#9db8a1","#9bd67f","#d9f2b0","#10280d","#9bd67f",0],
+  "neon-alley": ["linear-gradient(155deg, #120b1e 0%, #2a1240 52%, #0d0a1a 100%)","#2a1240","#f7eaff","#b79acb","#e58fd6","#8ad9ff","#200d28","#e58fd6",0],
+  "sunlit-attic": ["linear-gradient(150deg, #fbf3d9 0%, #f6dfa4 52%, #fff7e2 100%)","#f6dfa4","#4a3b1f","#6e5c35","#d9a441","#b97c22","#2c1e08","#795b24",1],
+  "aurora-glade": ["linear-gradient(155deg, #07121f 0%, #123044 52%, #0a1626 100%)","#123044","#eaf7ff","#9ab8c8","#8ce8c8","#b7a8ff","#081a1c","#8ce8c8",0],
+  "night-train": ["linear-gradient(155deg, #0a1420 0%, #1b2c44 52%, #0d1624 100%)","#1b2c44","#f4f0e4","#a5b4c6","#f4c07a","#ffe0ad","#2a1a08","#f4c07a",0],
+  "lantern-market": ["linear-gradient(155deg, #1a0d12 0%, #3d1a22 52%, #160b12 100%)","#3d1a22","#fff0e2","#d4a79b","#ffb56b","#ff7e6b","#2d120c","#ffb56b",0],
+  "kelp-reef": ["linear-gradient(155deg, #041c26 0%, #0b4350 52%, #03202b 100%)","#0b4350","#e4fbfa","#93c2c4","#7ce0d8","#b4f4ea","#05262b","#7ce0d8",0],
+  "autumn-park": ["linear-gradient(150deg, #f8eedf 0%, #eccfa8 52%, #faf1e2 100%)","#eccfa8","#3e2b1e","#6b5241","#c77b45","#9e4f2e","#2b170c","#7c4c2b",1],
+  "zen-koi": ["linear-gradient(150deg, #eef2e8 0%, #d5e5d8 52%, #f4f5ec 100%)","#d5e5d8","#22392f","#4c665b","#5d9c83","#3d7a63","#ffffff","#3e6858",1],
+  "mihrab-niche": ["linear-gradient(155deg, #0a1220 0%, #1a2a44 52%, #0b1526 100%)","#1a2a44","#f6efdd","#b7ae98","#e8c578","#ffe9b0","#2a2008","#e8c578",0],
+  "book-nook": ["linear-gradient(150deg, #0d1a14 0%, #1d3a2c 55%, #0a1410 100%)","#1d3a2c","#f4ecdd","#b3a98f","#e8b06a","#f6d9a4","#2a1c0c","#e8b06a",0],
+  "kitchen-morning": ["linear-gradient(150deg, #fbf3e2 0%, #f6dfae 52%, #fdf7ea 100%)","#f6dfae","#453724","#6f5c3d","#e0a93f","#b97f22","#2c1e08","#795b22",1],
+  "hearthside": ["linear-gradient(150deg, #140f0c 0%, #2c1d15 55%, #120c0a 100%)","#2c1d15","#f8e9da","#c0a28c","#ff9a5c","#ffd0a0","#2b1106","#ff9a5c",0],
+  "bamboo-grove": ["linear-gradient(155deg, #0b1a10 0%, #1d3f22 52%, #091408 100%)","#1d3f22","#eef7e4","#a4b899","#9fd68a","#d8e8a8","#10240a","#9fd68a",0],
+  "mushroom-hollow": ["linear-gradient(155deg, #0a1610 0%, #1b2f1e 55%, #081210 100%)","#1b2f1e","#f1efe0","#a8b39a","#d97b6c","#e8c9a0","#2a0f0a","#d97c6d",0],
+  "cherry-courtyard": ["linear-gradient(150deg, #fbf1ee 0%, #f4d7dc 52%, #fdf6f2 100%)","#f4d7dc","#45323a","#75565f","#e8a0b4","#c2708a","#2c121a","#7a545e",1],
+  "lighthouse-cove": ["linear-gradient(155deg, #061820 0%, #0d3540 52%, #04121a 100%)","#0d3540","#eef7f4","#9cb8b4","#f4d08a","#9fe8d8","#2a2008","#f4d08a",0],
+  "hot-spring": ["linear-gradient(155deg, #0a1a18 0%, #1c3a34 52%, #081412 100%)","#1c3a34","#eef8f2","#a2b8ae","#8fd8c8","#f0dfb8","#0a2620","#8fd8c8",0],
+  "rain-pier": ["linear-gradient(155deg, #0a141c 0%, #1c3444 55%, #081018 100%)","#1c3444","#ecf4fa","#a0b4c2","#8fb6cc","#e8d8a8","#10222c","#8fb6cc",0],
+  "meteor-night": ["linear-gradient(160deg, #0a0d1e 0%, #1a2246 52%, #070a16 100%)","#1a2246","#eef0ff","#a2a8c8","#b9c6ff","#f0e0b0","#141828","#b9c6ff",0],
+  "moonrise-field": ["linear-gradient(160deg, #0c1424 0%, #22304a 55%, #0a1018 100%)","#22304a","#f6f0dd","#b0b4a8","#f0dfa8","#c8d8e8","#2a2410","#f0dfa8",0],
+  "sleepy-village": ["linear-gradient(160deg, #0a1220 0%, #1e2c40 55%, #081018 100%)","#1e2c40","#f2ead8","#a8b0b8","#f4c07a","#9fc4e0","#2a1a08","#f4c07a",0],
+  "rooftop-dusk": ["linear-gradient(150deg, #2a1630 0%, #6b3048 45%, #1a1024 100%)","#6b3048","#fbeadb","#cfadb4","#f2a07a","#e8c0e0","#2c140c","#f2a27d",0],
+  "subway-platform": ["linear-gradient(155deg, #0a1618 0%, #123036 52%, #071214 100%)","#123036","#eef6f2","#9cb4ae","#7fd4d8","#ffcf8a","#06262a","#7fd4d8",0],
+  "cafe-terrace": ["linear-gradient(150deg, #1a1426 0%, #3a2a44 52%, #140f1e 100%)","#3a2a44","#fbf0e2","#c0a8b0","#ffcf8a","#f0a0b8","#2a1a08","#ffcf8a",0],
+  "masjid-courtyard": ["linear-gradient(155deg, #081020 0%, #182a44 52%, #070d1a 100%)","#182a44","#f5eeda","#b4ac96","#d8b86a","#9fd0c8","#2a2008","#d8b86a",0],
+  "quran-desk": ["linear-gradient(150deg, #14100a 0%, #33260f 52%, #100c07 100%)","#33260f","#f7eedb","#c4b193","#e6c07a","#f6e2b0","#2a1e08","#e6c07a",0],
+  "tea-room": ["linear-gradient(150deg, #f4efdf 0%, #e2e6cf 52%, #f7f4e8 100%)","#e2e6cf","#35382a","#5f6350","#a8c49a","#6f8f5e","#17240f","#576650",1],
+  "spring-dawn": ["linear-gradient(150deg, #f9f1ec 0%, #f2d8ce 52%, #f7ece8 100%)","#f2d8ce","#3a2d30","#6a5a5e","#e8aebf","#d88776","#3a1f24","#73565f",1],
+  "summer-noon": ["linear-gradient(150deg, #eafaf8 0%, #bfeae3 52%, #eefcfb 100%)","#bfeae3","#1f3b3a","#486663","#5fcfc3","#2fa8a0","#0f2e2c","#306a63",1],
+  "monsoon-window": ["linear-gradient(155deg, #152525 0%, #244a47 55%, #182b2c 100%)","#244a47","#e8f4f2","#a6c3bf","#8fd3c8","#cfeee8","#102a28","#8fd3c8",0],
+  "autumn-dusk": ["linear-gradient(150deg, #241614 0%, #5a3322 52%, #2a1814 100%)","#5a3322","#fff1e6","#d8b9a4","#f0a060","#ffd0a0","#2a1608","#f0a060",0],
+  "harvest-kitchen": ["linear-gradient(150deg, #f6ecd8 0%, #efd3a2 52%, #fbf3e4 100%)","#efd3a2","#3b2f1d","#67573e","#d9a45a","#b8743a","#2a1a08","#70552f",1],
+  "winter-lake": ["linear-gradient(155deg, #081420 0%, #16314a 55%, #0a1826 100%)","#16314a","#eaf4ff","#a8c2d8","#9fd0ea","#d8efff","#10283a","#9fd0ea",0],
+  "glasshouse-morning": ["linear-gradient(150deg, #f4f7ea 0%, #dcebd6 52%, #fbf6e9 100%)","#dcebd6","#2c3a2b","#576855","#7fae7a","#d9a75c","#122414","#4e6b4b",1],
+  "bakery-dawn": ["linear-gradient(150deg, #1c120d 0%, #4d2c1a 55%, #24140d 100%)","#4d2c1a","#fff0df","#d3b197","#f2b36b","#ffdfb0","#2c1807","#f2b36b",0],
+  "orchard-hammock": ["linear-gradient(150deg, #f2f4df 0%, #d7e6b8 52%, #f7e6b5 100%)","#d7e6b8","#33422c","#586448","#88a858","#e0a85a","#1b2610","#536635",1],
+  "cloud-forest": ["linear-gradient(150deg, #e8f2e8 0%, #b8d6c4 52%, #eef6ef 100%)","#b8d6c4","#1f3b2f","#415a4e","#4f9a7a","#2f725c","#0d241b","#305d4a",1],
+  "riad-courtyard": ["linear-gradient(150deg, #f8efe0 0%, #eed8b8 52%, #fbf4e8 100%)","#eed8b8","#3c2f25","#6c5947","#c68a5a","#3f7b88","#2a1a0c","#795537",1],
+  "rainy-reading-room": ["linear-gradient(150deg, #191410 0%, #3a2c22 55%, #1f1712 100%)","#3a2c22","#f5e9d8","#c5ae96","#d9a66a","#9cc2d8","#2b1c0c","#d9a66a",0],
+  "record-shop": ["linear-gradient(150deg, #160f18 0%, #332136 55%, #1b1320 100%)","#332136","#f8e9ee","#c5aeb9","#f09a86","#8fd0d8","#2c1418","#f09a86",0],
+  "laundromat-night": ["linear-gradient(155deg, #0c1418 0%, #17303a 55%, #101d24 100%)","#17303a","#e6f4f4","#9bb8bc","#8fd4d0","#f0d28a","#0d2628","#8fd4d0",0],
+  "planetarium": ["linear-gradient(150deg, #070913 0%, #171d44 55%, #0a0d1e 100%)","#171d44","#edf0ff","#a6afd3","#b9a7f5","#8ed8f0","#151030","#b9a7f5",0],
+  "fire-lookout": ["linear-gradient(150deg, #0a1418 0%, #233029 55%, #161b17 100%)","#233029","#f6eedf","#b7b6a3","#f2b56b","#9ed0c8","#2b1c09","#f2b56b",0],
+  "harbor-ferry": ["linear-gradient(155deg, #0b2030 0%, #1e4a5a 55%, #182b3a 100%)","#1e4a5a","#eaf6fa","#a4c2cd","#8fd8d0","#ffc98a","#0b242b","#8fd8d0",0],
+  "midnight-pool": ["linear-gradient(150deg, #041822 0%, #0d3a44 55%, #071f2b 100%)","#0d3a44","#e4f7f7","#95c0c4","#6fe0d8","#b8fff0","#06242a","#6fe0d8",0],
+  "porch-chimes": ["linear-gradient(160deg, #1a1218 0%, #4a2a2c 48%, #1c1418 100%)","#4a2a2c","#fbf0e2","#c9a990","#f0b070","#ffd8a8","#2c1a0c","#f0b070",0],
+  "winter-window": ["linear-gradient(155deg, #10121c 0%, #2a2a3e 55%, #12141c 100%)","#2a2a3e","#f6f0e8","#b8b6c4","#f0b878","#a8c8e8","#2a1c0a","#f0b878",0],
+  "fern-stream": ["linear-gradient(150deg, #eff6ea 0%, #cfe6d2 52%, #f4f9f0 100%)","#cfe6d2","#22362c","#4d655a","#5fa886","#3d7d64","#ffffff","#3b6953",1],
+  "cliffside-falls": ["linear-gradient(155deg, #081a22 0%, #16424c 52%, #061218 100%)","#16424c","#eaf7f6","#9cbac0","#8fe6e0","#c8f4ee","#06262a","#8fe6e0",0],
+  "corner-bookshop": ["linear-gradient(150deg, #17110d 0%, #33261c 55%, #14100c 100%)","#33261c","#f7efe2","#c0ad96","#e8b06a","#f2d4a2","#2a1c0c","#e8b06a",0],
+  "fajr-rooftop": ["linear-gradient(160deg, #f8eee6 0%, #f0c9c0 46%, #d6dcec 100%)","#f0c9c0","#3e3340","#61525c","#d88a72","#8a9ac4","#2c1310","#774c3f",1],
+  "coast-train": ["linear-gradient(155deg, #0a101c 0%, #1a2a44 52%, #0a1018 100%)","#1a2a44","#f6f0e2","#a8b4c4","#f0b87a","#8fd0d8","#2a1a08","#f0b87a",0],
+  "clay-studio": ["linear-gradient(150deg, #f6eadb 0%, #e7c9ad 52%, #f8efe3 100%)","#e7c9ad","#382a22","#684f42","#b65f3f","#3f7d78","#fff8ef","#81432d",1],
+  "blanket-fort": ["linear-gradient(150deg, #1b1125 0%, #3a2144 52%, #160e20 100%)","#3a2144","#f8eee9","#c3a9bb","#f6bf73","#d58aa9","#28160a","#f6bf73",0],
+  "meadow-swing": ["linear-gradient(150deg, #eef4e4 0%, #d4e3bd 52%, #fbf1d2 100%)","#d4e3bd","#2f3c2d","#54624c","#c9963e","#6f9370","#2b1f08","#775925",1],
+  "pine-ridge": ["linear-gradient(150deg, #f3e7dc 0%, #d7d5cc 52%, #c9d5d0 100%)","#d7d5cc","#2b3438","#505a5f","#b76e4d","#5e7c70","#2f1a10","#7e4c35",1],
+  "tide-pools": ["linear-gradient(155deg, #15343d 0%, #2c5c62 52%, #17343d 100%)","#2c5c62","#f7fcfa","#c1d3cf","#f0a07a","#8fd8cf","#35180d","#f6c5ae",0],
+  "iceberg-sound": ["linear-gradient(155deg, #e9f1f4 0%, #c5dbe4 52%, #f5f0ea 100%)","#c5dbe4","#213845","#475d69","#3e7f9b","#d4a29c","#061f2b","#2f6075",1],
+  "night-orchard": ["linear-gradient(160deg, #0b1424 0%, #172b38 52%, #0a121d 100%)","#172b38","#f2f3e3","#aebda8","#e8dc8a","#9bc98f","#25210a","#e8dc8a",0],
+  "clocktower": ["linear-gradient(160deg, #0a1526 0%, #1b3556 52%, #0a1320 100%)","#1b3556","#f6efd9","#b4bfcf","#f0c878","#9bc4e8","#2a1d08","#f0c878",0],
+  "flower-stall": ["linear-gradient(150deg, #f7e9e5 0%, #dfe5d8 52%, #f7efe7 100%)","#dfe5d8","#2f383c","#576466","#c05c76","#568570","#fff8f5","#97485d",1],
+  "corner-diner": ["linear-gradient(155deg, #140e17 0%, #2a1520 52%, #100d18 100%)","#2a1520","#fff0e2","#c9aeb4","#ff8b78","#7ed6cc","#30100c","#ff8b78",0],
+  "library-stacks": ["linear-gradient(150deg, #17120d 0%, #302318 52%, #120e0a 100%)","#302318","#f8ecdd","#c6b29b","#e4b36e","#9fbf8d","#291b09","#e4b36e",0],
+  "museum-wing": ["linear-gradient(150deg, #f2f0e9 0%, #e2e1d8 52%, #f7f4ed 100%)","#e2e1d8","#252a33","#5b6068","#315d9c","#c4934d","#f7f4ed","#315d9c",1],
+};
+
+// Scene palettes live in one compact table; every UI token is derived from it.
+function buildSceneThemes() {
+  const rules = Object.entries(SCENE_THEMES).map(([id, t]) => {
+    const [bg, base, ink, muted, accent, accent2, onAccent, accentText, isLight] = t;
+    const tokens = isLight
+      ? `--panel:color-mix(in srgb,#fff 76%,transparent);--line:color-mix(in srgb,${base} 18%,transparent);--track:color-mix(in srgb,${accent} 14%,transparent);--glow-a:color-mix(in srgb,${accent} 32%,transparent);--glow-b:color-mix(in srgb,${accent2} 26%,transparent);--chip:rgba(255,255,255,.58);--shadow:0 30px 80px color-mix(in srgb,${base} 28%,transparent);--wash:color-mix(in srgb,${accent2} 18%,transparent);--floor:color-mix(in srgb,${base} 24%,transparent);`
+      : `--panel:color-mix(in srgb,${base} 82%,transparent);--line:color-mix(in srgb,${accent} 18%,transparent);--track:color-mix(in srgb,${accent} 12%,transparent);--glow-a:color-mix(in srgb,${accent} 28%,transparent);--glow-b:color-mix(in srgb,${accent2} 21%,transparent);--chip:rgba(255,255,255,.055);--shadow:0 30px 80px color-mix(in srgb,${base} 58%,#000);--wash:color-mix(in srgb,${accent2} 13%,transparent);--floor:rgba(0,0,0,.26);`;
+    return `body[data-scene="${id}"]{--bg:${bg};--base:${base};--ink:${ink};--muted:${muted};--accent:${accent};--accent-2:${accent2};--accent-text:${accentText};--on-accent:${onAccent};${tokens}}`;
+  });
+  const style = document.createElement("style");
+  style.id = "scene-themes";
+  style.textContent = rules.join("\n");
+  document.head.appendChild(style);
+}
+buildSceneThemes();
 
 const SCENES = [
   {
@@ -5164,7 +4703,303 @@ const SCENES = [
       ],
       weather: [P("weather", 0, 0, null, null, { kind: "dust", y: "30%", c1: "rgba(255,220,170,.55)" })]
     }
-  }
+  },
+  {
+    id: "clay-studio", category: "home", name: "clay studio", swatch: "#b65f3f", ambience: "library",
+    preview: "linear-gradient(135deg, #f6eadb, #d9ab85 58%, #b65f3f)", hint: "clay, sun and a slow wheel", halo: .18, light: true,
+    layers: {
+      far: [
+        P("orb", "78%", "10%", "15%", null, { c1: "#fff3d5", c2: "#f0b37e", glow: "62px" }),
+        P("frame", "67%", "11%", "25%", "42%", { frame: "7px", c1: "rgba(123,89,63,.5)", c2: "rgba(255,246,222,.55)", c3: "rgba(242,185,130,.28)", radius: "10px" }),
+        P("cross", "67%", "11%", "25%", "42%", { bar: "2.5px", c1: "rgba(123,89,63,.46)" })
+      ],
+      mid: [
+        P("beam", "51%", "22%", "38%", "64%", { c1: "rgba(255,225,170,.28)", clip: "polygon(22% 0, 67% 0, 100% 100%, 0 100%)", blur: "9px" }),
+        P("flat", "5%", "49%", "40%", "1.6%", { c1: "rgba(118,82,56,.58)", round: true, radius: "3px" }),
+        P("shape", "8%", "36%", "9%", "13%", { c1: "#c47c59", c2: "#965337", round: true, radius: "38% 38% 44% 44% / 30% 30% 65% 65%" }),
+        P("shape", "21%", "39%", "6%", "10%", { c1: "#e1c3a0", c2: "#bd9672", round: true, radius: "40% 40% 44% 44%" }),
+        P("shape", "31%", "34%", "11%", "15%", { c1: "#668c83", c2: "#3f6964", round: true, radius: "32% 32% 46% 46% / 26% 26% 68% 68%" })
+      ],
+      near: [
+        P("shape", "30%", "62%", "32%", "15%", { c1: "#87594a", c2: "#4a2f2a", round: true, radius: "50%" }),
+        P("flat", "36%", "64%", "20%", "3%", { c1: "#d7b08a", round: true, radius: "50%" }),
+        P("shape", "43%", "53%", "10%", "13%", { c1: "#c98563", c2: "#a15c3e", round: true, radius: "42% 42% 42% 42% / 36% 36% 64% 64%" }),
+        P("flat", "30%", "82%", "32%", "1.2%", { c1: "rgba(98,64,45,.38)", round: true, radius: "50%" }),
+        P("flat", 0, "88%", "100%", "12%", { c1: "rgba(112,78,56,.18)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "53%", w: "33%", y: "30%", h: "48%", c1: "rgba(255,232,185,.75)" })]
+    }
+  },
+  {
+    id: "blanket-fort", category: "home", name: "blanket fort", swatch: "#f6bf73", ambience: "rain",
+    preview: "linear-gradient(135deg, #1b1125, #5a3164 56%, #f6bf73)", hint: "fairy lights and a soft roof", halo: .16,
+    layers: {
+      far: [
+        P("patch", "18%", "26%", "64%", "56%", { c1: "rgba(255,190,120,.18)", blur: "36px" }),
+        P("dots", 0, 0, "100%", "100%", DOTS.motes)
+      ],
+      mid: [
+        P("shape", "4%", 0, "92%", "38%", { c1: "#5a3164", c2: "#2a1838", clip: CLIP.drape }),
+        P("shape", 0, 0, "20%", "66%", { c1: "#2f1c3e", c2: "#150d20", clip: "polygon(0 0, 100% 0, 64% 100%, 0 86%)" }),
+        P("orb", "17%", "22%", "3.2%", null, { c1: "#fff4d0", c2: "#ffc46e", glow: "28px" }),
+        P("orb", "37%", "20%", "2.8%", null, { c1: "#ffe7b8", c2: "#ffb25e", glow: "26px" }),
+        P("orb", "56%", "23%", "3.4%", null, { c1: "#fff1cf", c2: "#f3a45e", glow: "30px" }),
+        P("orb", "77%", "21%", "2.8%", null, { c1: "#ffe8c2", c2: "#ffbe70", glow: "26px" })
+      ],
+      near: [
+        P("shape", "16%", "67%", "31%", "20%", { c1: "#b06b8f", c2: "#6d3d66", round: true, radius: "28% 28% 20% 20% / 34% 34% 18% 18%" }),
+        P("shape", "55%", "69%", "34%", "19%", { c1: "#e2a06f", c2: "#9c5c44", round: true, radius: "30% 30% 18% 18% / 36% 36% 16% 16%" }),
+        P("flat", 0, "86%", "100%", "14%", { c1: "rgba(19,11,27,.62)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "24%", w: "54%", y: "32%", h: "46%", c1: "rgba(255,222,165,.7)" })]
+    }
+  },
+  {
+    id: "meadow-swing", category: "nature", name: "meadow swing", swatch: "#c9963e", ambience: "wind",
+    preview: "linear-gradient(135deg, #eef4e4, #b8d3a2 58%, #c9963e)", hint: "one swing, a whole sky", halo: .2, light: true,
+    layers: {
+      far: [
+        P("orb", "74%", "12%", "16%", null, { c1: "#fff8dc", c2: "#f1d089", glow: "66px" }),
+        P("patch", "10%", "18%", "34%", "11%", { c1: "rgba(255,255,255,.55)", blur: "22px" })
+      ],
+      mid: [
+        P("shape", 0, "68%", "100%", "32%", { c1: "#9fbe84", c2: "#5c805b", round: true, radius: "50% 50% 0 0 / 32% 32% 0 0" }),
+        P("shape", "76%", "38%", "5%", "32%", { c1: "#6d5238", c2: "#3d2d20" }),
+        P("shape", "64%", "12%", "30%", "32%", { c1: "#7fa56f", c2: "#3e6447", round: true, radius: "52% 48% 46% 54% / 56% 58% 42% 44%" }),
+        P("line", "42%", "36%", "37%", "0.45%", { c1: "rgba(72,52,36,.8)", o: "1" }),
+        P("flat", "46%", "36%", "0.35%", "26%", { c1: "rgba(74,58,42,.72)" }),
+        P("flat", "51.4%", "36%", "0.35%", "26%", { c1: "rgba(74,58,42,.72)" }),
+        P("flat", "44.5%", "61.5%", "8.8%", "1.7%", { c1: "#7a5638", round: true, radius: "3px" })
+      ],
+      near: [
+        P("rows", 0, "76%", "100%", "24%", { c1: "rgba(58,95,60,.22)", gap: "20px" }),
+        P("bloom", "18%", "80%", "7%", null, { c1: "#e8c56a", petal: "rgba(255,250,236,.92)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "petals", x: "8%", w: "80%", y: "10%", h: "72%", c1: "rgba(255,248,235,.85)" })]
+    }
+  },
+  {
+    id: "pine-ridge", category: "nature", name: "pine ridge", swatch: "#b76e4d", ambience: "wind",
+    preview: "linear-gradient(135deg, #f3e7dc, #b8c8cb 55%, #b76e4d)", hint: "mist lifting off the pines", halo: .16, light: true,
+    layers: {
+      far: [
+        P("orb", "68%", "20%", "10%", null, { c1: "#fff6e4", c2: "#f0c59e", glow: "54px" }),
+        P("patch", "8%", "26%", "34%", "12%", { c1: "rgba(255,252,245,.58)", blur: "22px" }),
+        P("patch", "42%", "16%", "28%", "10%", { c1: "rgba(255,250,242,.42)", blur: "22px" }),
+        P("shape", 0, "56%", "100%", "44%", { c1: "#b8c8cb", c2: "#7f99a3", clip: CLIP.ridges })
+      ],
+      mid: [
+        P("shape", 0, "64%", "100%", "36%", { c1: "#6f9187", c2: "#3f605f", round: true, radius: "50% 50% 0 0 / 24% 24% 0 0" })
+      ],
+      near: [
+        P("shape", 0, "82%", "100%", "18%", { c1: "#3f6253", c2: "#1d3b35", round: true, radius: "50% 50% 0 0 / 30% 30% 0 0" }),
+        P("shape", "8%", "58%", "10%", "42%", { c1: "#24443d", c2: "#142e2b", clip: CLIP.pine, o: ".92" }),
+        P("shape", "16.5%", "64%", "7%", "36%", { c1: "#2b4c43", c2: "#193531", clip: CLIP.pine, o: ".88" }),
+        P("shape", "86%", "54%", "12%", "46%", { c1: "#1f3f39", c2: "#102826", clip: CLIP.pine, o: ".95" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "mist", x: 0, w: "100%", y: "58%", c1: "rgba(238,246,244,.5)" })]
+    }
+  },
+  {
+    id: "tide-pools", category: "water", name: "tide pools", swatch: "#f0a07a", ambience: "waves",
+    preview: "linear-gradient(135deg, #15343d, #356b6e 55%, #f0a07a)", hint: "the sky, caught in a rock pool", halo: .14,
+    layers: {
+      far: [
+        P("orb", "68%", "24%", "15%", null, { c1: "#ffe0b5", c2: "#e98862", glow: "70px" }),
+        P("patch", "53%", "28%", "38%", "42%", { c1: "rgba(248,160,115,.26)", blur: "30px" }),
+        P("line", 0, "47%", "100%", "2px", { c1: "rgba(255,210,170,.34)" })
+      ],
+      mid: [
+        P("water", 0, "48%", "100%", "52%", { c1: "rgba(170,230,225,.14)", gap: "22px" }),
+        P("shape", 0, "60%", "34%", "40%", { c1: "#17363d", c2: "#0a2028", round: true, radius: "42% 58% 0 0 / 26% 34% 0 0" }),
+        P("shape", "72%", "58%", "28%", "42%", { c1: "#17363d", c2: "#0a2028", round: true, radius: "58% 42% 0 0 / 34% 26% 0 0" }),
+        P("shape", "10%", "68%", "52%", "20%", { c1: "rgba(120,200,198,.42)", c2: "rgba(22,80,88,.55)", round: true, radius: "50%" }),
+        P("patch", "26%", "63%", "22%", "5%", { c1: "rgba(255,190,140,.5)", blur: "8px" }),
+        P("ring", "18%", "68%", "12%", null, { c1: "rgba(226,250,245,.65)", frame: "2px", dur: "8s" }),
+        P("ring", "42%", "72%", "10%", null, { c1: "rgba(226,250,245,.55)", frame: "2px", dur: "10s", delay: "-4s" })
+      ],
+      near: [
+        P("shape", 0, "86%", "100%", "14%", { c1: "rgba(12,36,44,.35)", c2: "rgba(6,22,28,.75)" }),
+        P("bloom", "24%", "80%", "6.4%", null, { c1: "#e88a72", petal: "rgba(255,196,160,.9)" })
+      ]
+    }
+  },
+  {
+    id: "iceberg-sound", category: "water", name: "iceberg sound", swatch: "#3e7f9b", ambience: "waves",
+    preview: "linear-gradient(135deg, #e9f1f4, #c5dbe4 55%, #3e7f9b)", hint: "pale ice on still water", halo: .14, light: true,
+    layers: {
+      far: [
+        P("orb", "20%", "18%", "11%", null, { c1: "#fffaf0", c2: "#f0cdbf", glow: "60px" }),
+        P("patch", "14%", "24%", "34%", "26%", { c1: "rgba(248,214,198,.22)", blur: "30px" }),
+        P("line", 0, "52%", "100%", "2px", { c1: "rgba(235,244,246,.45)" }),
+        P("shape", "52%", "40%", "24%", "16%", { c1: "#dcebf0", c2: "#a4c2cf", clip: CLIP.iceberg, o: ".6" })
+      ],
+      mid: [
+        P("water", 0, "52%", "100%", "48%", { c1: "rgba(100,160,180,.2)", gap: "24px" }),
+        P("shape", "58%", "28%", "28%", "32%", { c1: "#fbfeff", c2: "#9fc3d2", clip: CLIP.iceberg }),
+        P("shape", "61%", "64%", "23%", "22%", { c1: "rgba(225,242,248,.28)", c2: "rgba(120,170,190,.05)", clip: CLIP.iceberg, o: ".8" }),
+        P("shape", "14%", "45%", "14%", "11%", { c1: "#e6f2f6", c2: "#a8c6d3", clip: CLIP.iceberg, o: ".85" })
+      ],
+      near: [
+        P("shape", 0, "82%", "100%", "18%", { c1: "rgba(38,86,104,.36)", c2: "rgba(18,50,68,.78)", round: true, radius: "50% 50% 0 0 / 30% 30% 0 0" }),
+        P("flat", "20%", "82%", "11%", "2.2%", { c1: "rgba(235,247,250,.88)", round: true, radius: "50%" }),
+        P("patch", "16%", "56%", "16%", "10%", { c1: "rgba(255,225,205,.34)", blur: "12px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "mist", x: "8%", w: "84%", y: "54%", c1: "rgba(244,250,252,.4)" })]
+    }
+  },
+  {
+    id: "night-orchard", category: "night", name: "night orchard", swatch: "#e8dc8a", ambience: "night",
+    preview: "linear-gradient(135deg, #0b1424, #1c3a40 55%, #e8dc8a)", hint: "moonlight and fireflies", halo: .16,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("orb", "70%", "14%", "12%", null, { c1: "#fff8dc", c2: "#cdd9e8", glow: "54px" }),
+        P("patch", "64%", "18%", "30%", "34%", { c1: "rgba(200,220,240,.12)", blur: "32px" })
+      ],
+      mid: [
+        P("shape", 0, "70%", "100%", "30%", { c1: "rgba(24,58,46,.75)", c2: "rgba(7,22,20,.95)", round: true, radius: "50% 50% 0 0 / 16% 16% 0 0" }),
+        P("shape", "16%", "36%", "4%", "44%", { c1: "#14271f", c2: "#08130f" }),
+        P("shape", "4%", "18%", "32%", "34%", { c1: "#123326", c2: "#071a14", round: true, radius: "50% 46% 48% 52% / 56% 58% 42% 44%" }),
+        P("shape", "78%", "42%", "3.5%", "36%", { c1: "#14271f", c2: "#08130f" }),
+        P("shape", "68%", "26%", "26%", "28%", { c1: "#123326", c2: "#071a14", round: true, radius: "48% 52% 46% 54% / 54% 48% 52% 46%" }),
+        P("orb", "12%", "27%", "1.8%", null, { c1: "#f2cf7d", c2: "#c98a42", glow: "9px", o: ".92" }),
+        P("orb", "23%", "33%", "1.6%", null, { c1: "#e8c170", c2: "#b9793a", glow: "8px", o: ".9" }),
+        P("orb", "17%", "41%", "1.7%", null, { c1: "#f2cf7d", c2: "#c98a42", glow: "9px", o: ".9" }),
+        P("orb", "76%", "34%", "1.7%", null, { c1: "#e8c170", c2: "#b9793a", glow: "8px", o: ".9" }),
+        P("orb", "84%", "41%", "1.6%", null, { c1: "#f2cf7d", c2: "#c98a42", glow: "8px", o: ".92" })
+      ],
+      near: [
+        P("rows", 0, "84%", "100%", "16%", { c1: "rgba(10,28,20,.5)", gap: "20px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "fireflies", x: "6%", w: "88%", y: "48%", h: "52%", c1: "#e8dc8a" })]
+    }
+  },
+  {
+    id: "clocktower", category: "night", name: "clocktower", swatch: "#f0c878", ambience: "night",
+    preview: "linear-gradient(135deg, #0a1526, #1c3b5e 55%, #f0c878)", hint: "the hour above the roofs", halo: .18,
+    layers: {
+      far: [
+        P("dots", 0, 0, "100%", "100%", DOTS.stars),
+        P("patch", "38%", "14%", "24%", "34%", { c1: "rgba(245,200,120,.18)", blur: "32px" })
+      ],
+      mid: [
+        P("shape", "43vw", "22vh", "14vw", "62vh", { c1: "#243a55", c2: "#0b172b" }),
+        P("shape", "40.5vw", "7vh", "19vw", "17vh", { c1: "#1a304a", c2: "#081422", clip: CLIP.tent }),
+        P("orb", "46vw", "22vh", "8vw", null, { c1: "#fff3cf", c2: "#e8b25d", glow: "42px" }),
+        P("cross", "46vw", "22vh", "8vw", "8vw", { bar: "2px", bx: "50%", by: "50%", c1: "rgba(44,31,18,.78)" }),
+        P("patch", "40%", "48%", "20%", "24%", { c1: "rgba(255,210,130,.2)", blur: "26px" })
+      ],
+      near: [
+        P("shape", 0, "66%", "100%", "34%", { c1: "#14253b", c2: "#070f1b", clip: CLIP.roofs }),
+        P("dots", 0, "68%", "100%", "32%", { dots: "radial-gradient(circle, rgba(250,205,130,.85) 0 3px, transparent 4px)", dotSize: "90px 80px", dotPos: "24px 30px", twinkle: "14s" }),
+        P("flat", 0, "92%", "100%", "8%", { c1: "rgba(4,10,18,.72)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "40%", w: "22%", y: "30%", h: "34%", c1: "rgba(255,220,150,.72)" })]
+    }
+  },
+  {
+    id: "flower-stall", category: "city", name: "flower stall", swatch: "#c05c76", ambience: "birds",
+    preview: "linear-gradient(135deg, #f7e9e5, #dfe5d8 55%, #c05c76)", hint: "first light and fresh buckets", halo: .18, light: true,
+    layers: {
+      far: [
+        P("orb", "16%", "16%", "11%", null, { c1: "#fff6dc", c2: "#f0bd8a", glow: "54px" }),
+        P("patch", "8%", "12%", "34%", "30%", { c1: "rgba(255,244,214,.5)", blur: "28px" })
+      ],
+      mid: [
+        P("awning", "8%", "22%", "56%", "15%", { c1: "#b95772", c2: "#f3dfd2", clip: CLIP.awning, o: ".95" }),
+        P("flat", "10%", "35%", "0.5%", "27%", { c1: "rgba(92,72,66,.55)" }),
+        P("flat", "61.5%", "35%", "0.5%", "27%", { c1: "rgba(92,72,66,.55)" }),
+        P("shape", "6%", "62%", "60%", "10%", { c1: "#8a5748", c2: "#4d2f2a", round: true, radius: "8px 8px 0 0" }),
+        P("shape", "14%", "49%", "12%", "14%", { c1: "#526d78", c2: "#314952", clip: CLIP.bucket }),
+        P("shape", "36%", "51%", "11%", "12%", { c1: "#738c70", c2: "#4b6450", clip: CLIP.bucket }),
+        P("bloom", "10%", "40%", "13%", null, { c1: "#e07892", petal: "rgba(255,214,224,.94)" }),
+        P("bloom", "25%", "44%", "8%", null, { c1: "#e6b45c", petal: "rgba(255,238,190,.92)" }),
+        P("bloom", "34%", "41%", "12%", null, { c1: "#d96e5f", petal: "rgba(255,200,180,.92)" })
+      ],
+      near: [
+        P("flat", 0, "86%", "100%", "14%", { c1: "rgba(74,66,68,.28)" }),
+        P("patch", "22%", "83%", "42%", "8%", { c1: "rgba(255,196,190,.28)", blur: "10px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "petals", x: "6%", w: "58%", y: "22%", h: "62%", c1: "rgba(230,145,165,.78)" })]
+    }
+  },
+  {
+    id: "corner-diner", category: "city", name: "corner diner", swatch: "#ff8b78", ambience: "cafe",
+    preview: "linear-gradient(135deg, #140e17, #3a1c2a 55%, #ff8b78)", hint: "window glow and late coffee", halo: .14,
+    layers: {
+      far: [
+        P("dots", 0, "34%", "100%", "66%", DOTS.bokeh),
+        P("patch", "54%", "14%", "34%", "42%", { c1: "rgba(255,130,140,.2)", blur: "30px" })
+      ],
+      mid: [
+        P("flat", "2%", "20%", "68%", "54%", { c1: "#2a1726" }),
+        P("shape", "8%", "36%", "40%", "22%", { c1: "#ffd58c", c2: "#e85d58", round: true, radius: "12px" }),
+        P("cross", "8%", "36%", "40%", "22%", { bar: "3px", c1: "rgba(62,28,34,.8)" }),
+        P("flat", "52%", "38%", "10%", "36%", { c1: "rgba(255,196,120,.76)", round: true, radius: "12px 12px 0 0" }),
+        P("neon", "61%", "22%", "14%", "8%", { c1: "#ff8fa0", flick: "5.5s" }),
+        P("flat", "6%", "58%", "44%", "2%", { c1: "rgba(255,220,170,.55)" }),
+        P("flat", "2%", "20%", "68%", "5.5%", { c1: "#17101b" }),
+        P("patch", "10%", "62%", "42%", "17%", { c1: "rgba(255,170,110,.28)", blur: "20px" })
+      ],
+      near: [
+        P("flat", 0, "74%", "100%", "26%", { c1: "rgba(13,9,17,.85)" }),
+        P("patch", "12%", "74%", "34%", "16%", { c1: "rgba(255,160,110,.22)", blur: "16px" }),
+        P("patch", "54%", "76%", "12%", "14%", { c1: "rgba(255,130,160,.16)", blur: "14px" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "steam", x: "69%", w: "12%", y: "62%", c1: "rgba(255,235,222,.25)" })]
+    }
+  },
+  {
+    id: "library-stacks", category: "quiet", name: "library stacks", swatch: "#e4b36e", ambience: "library",
+    preview: "linear-gradient(135deg, #17120d, #4b3523 56%, #e4b36e)", hint: "a ladder, a lamp, a quiet aisle", halo: .14,
+    layers: {
+      far: [
+        P("patch", "14%", "8%", "72%", "48%", { c1: "rgba(255,205,130,.18)", blur: "36px" }),
+        P("shape", "37%", "9%", "26%", "64%", { c1: "#5b4129", c2: "#281a10", round: true, radius: "48% 48% 0 0 / 34% 34% 0 0" })
+      ],
+      mid: [
+        P("books", "3%", "15%", "28%", "68%", { c1: "#8f6b45", c2: "#66503a", c3: "#1b120c", o: ".78" }),
+        P("books", "69%", "15%", "28%", "68%", { c1: "#8f6b45", c2: "#5f4b37", c3: "#1b120c", o: ".78" }),
+        P("frame", "37%", "15%", "26%", "58%", { frame: "4px", c1: "rgba(56,36,22,.9)", c2: "rgba(240,200,140,.18)", c3: "rgba(24,16,11,.72)", radius: "48% 48% 0 0 / 32% 32% 0 0" }),
+        P("orb", "42%", "20%", "4.2%", null, { c1: "#fff0c8", c2: "#e8b25f", glow: "32px" }),
+        P("orb", "53%", "14%", "3.6%", null, { c1: "#ffe8bc", c2: "#d99b4f", glow: "28px" })
+      ],
+      near: [
+        P("flat", 0, "83%", "100%", "17%", { c1: "rgba(9,6,4,.86)" }),
+        P("shape", "28%", "74%", "44%", "11%", { c1: "#4c3322", c2: "#1f130c", round: true, radius: "8px 8px 3px 3px" }),
+        P("flat", "36%", "71%", "28%", "5.4%", { c1: "#ead6b6", round: true, radius: "3px 6px 6px 3px" }),
+        P("flat", "49.6%", "71%", "0.5%", "5.4%", { c1: "rgba(86,55,34,.45)" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "34%", w: "32%", y: "22%", h: "54%", c1: "rgba(255,220,160,.65)" })]
+    }
+  },
+  {
+    id: "museum-wing", category: "quiet", name: "museum wing", swatch: "#315d9c", ambience: "library",
+    preview: "linear-gradient(135deg, #f2f0e9, #d7dbe0 55%, #315d9c)", hint: "slow footsteps, one canvas", halo: .16, light: true,
+    layers: {
+      far: [
+        P("frame", "43%", "12%", "26%", "38%", { frame: "7px", c1: "#b08a55", c2: "#315d9c", c3: "#d7b987", radius: "4px" }),
+        P("shape", "46%", "35%", "20%", "12%", { c1: "#6d8bb1", c2: "#294a78", clip: CLIP.hills, o: ".75" }),
+        P("beam", "31%", 0, "40%", "72%", { c1: "rgba(255,248,220,.34)", clip: "polygon(20% 0, 80% 0, 100% 100%, 0 100%)", blur: "10px" })
+      ],
+      mid: [
+        P("flat", "6%", "16%", "2.2%", "56%", { c1: "rgba(45,55,65,.25)" }),
+        P("flat", "91.8%", "16%", "2.2%", "56%", { c1: "rgba(45,55,65,.25)" }),
+        P("patch", "37%", "4%", "36%", "26%", { c1: "rgba(255,246,210,.4)", blur: "22px" }),
+        P("shape", "34%", "70%", "32%", "6.5%", { c1: "#6f5a49", c2: "#3b2e26", round: true, radius: "6px 6px 3px 3px" }),
+        P("flat", "39%", "76.5%", "22%", "2%", { c1: "rgba(40,32,28,.35)" })
+      ],
+      near: [
+        P("shape", 0, "78%", "100%", "22%", { c1: "rgba(205,202,192,.45)", c2: "rgba(145,143,136,.28)" }),
+        P("patch", "34%", "78%", "32%", "12%", { c1: "rgba(255,244,220,.3)", blur: "14px" }),
+        P("flat", "27%", "62%", "1.2%", "14%", { c1: "#8b6d45" }),
+        P("orb", "25.8%", "59%", "2.8%", null, { c1: "#f0d08a", c2: "#a47a3e", glow: "12px" }),
+        P("line", "28%", "66%", "14%", "0.4%", { c1: "rgba(150,120,80,.4)", o: "1" })
+      ],
+      weather: [P("weather", 0, 0, null, null, { kind: "dust", x: "34%", w: "32%", y: "20%", h: "52%", c1: "rgba(255,236,190,.55)" })]
+    }
+  },
 ];
 
 const AMBIENCE_SOUNDS = [
@@ -5222,6 +5057,41 @@ const SCENE_MIX = {
   "corner-bookshop": { library: 50, rain: 30 },
   "fajr-rooftop": { birds: 50, wind: 30 },
   "coast-train": { train: 45, waves: 30 },
+  "midnight-mint": {"wind":40,"night":30,"library":15},
+  "matcha-cloud": {"wind":45,"birds":35,"stream":15},
+  "rose-steam": {"rain":40,"stream":30,"wind":20},
+  "peach-terrace": {"wind":40,"birds":30,"stream":15},
+  "sunlit-attic": {"library":35,"wind":30,"birds":20},
+  "aurora-glade": {"wind":45,"night":40},
+  "autumn-park": {"wind":50,"birds":25,"stream":15},
+  "mihrab-niche": {"wind":35,"library":25},
+  "kitchen-morning": {"birds":35,"cafe":25,"stream":15},
+  "hearthside": {"fire":55,"wind":20,"library":15},
+  "lighthouse-cove": {"waves":55,"wind":35,"birds":15},
+  "rain-pier": {"rain":45,"waves":40,"wind":20},
+  "meteor-night": {"night":55,"wind":30},
+  "moonrise-field": {"night":45,"wind":35,"birds":15},
+  "sleepy-village": {"night":45,"wind":30,"fire":15},
+  "rooftop-dusk": {"wind":40,"cafe":30,"night":20},
+  "cafe-terrace": {"cafe":55,"rain":20,"wind":15},
+  "masjid-courtyard": {"wind":35,"birds":25,"library":20},
+  "summer-noon": {"waves":35,"wind":30,"birds":25},
+  "monsoon-window": {"rain":65,"wind":30},
+  "autumn-dusk": {"wind":45,"fire":30,"night":15},
+  "harvest-kitchen": {"cafe":35,"birds":25,"fire":20},
+  "riad-courtyard": {"stream":35,"birds":25,"wind":25},
+  "clay-studio": {"library":40,"wind":25,"birds":20},
+  "blanket-fort": {"rain":40,"library":35,"fire":15},
+  "meadow-swing": {"wind":50,"birds":35},
+  "pine-ridge": {"wind":45,"birds":25,"stream":15},
+  "tide-pools": {"waves":55,"wind":25,"birds":15},
+  "iceberg-sound": {"waves":45,"wind":45},
+  "night-orchard": {"night":50,"wind":25},
+  "clocktower": {"night":50,"wind":30},
+  "flower-stall": {"birds":40,"rain":25,"cafe":20},
+  "corner-diner": {"cafe":45,"rain":25,"night":20},
+  "library-stacks": {"library":60,"wind":20},
+  "museum-wing": {"library":55,"birds":15,"wind":15},
 };
 
 function sceneMix(scene) {
@@ -5257,7 +5127,7 @@ const PRESETS = {
 
 const STORE_KEY = "cozy-pomodoro-v1";
 const BACKUP_KEY = STORE_KEY + "-backups";
-const CURRENT_VERSION = "1.6.0";
+const CURRENT_VERSION = "1.6.1";
 const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
 const PRAYER_METHODS = {
@@ -5563,7 +5433,18 @@ function dateKeyFrom(date = new Date()) {
 function todayKey() { return dateKeyFrom(); }
 
 function timeOfDayScene() {
-  return SCENES[Math.floor(Math.random() * SCENES.length)].id;
+  const hour = new Date().getHours();
+  const pools = [
+    [5, 11, ["spring-dawn", "bakery-dawn", "glasshouse-morning", "orchard-hammock"]],
+    [11, 17, ["matcha-cloud", "summer-noon", "harbor-ferry", "zen-koi"]],
+    [17, 21, ["cocoa-evening", "rooftop-dusk", "autumn-dusk", "lantern-market"]],
+    [21, 24, ["midnight-mint", "moonrise-field", "sleepy-village", "record-shop"]],
+  ];
+  const pool = hour < 5
+    ? ["midnight-mint", "moonrise-field", "sleepy-village", "record-shop"]
+    : (pools.find(([from, to]) => hour >= from && hour < to) || pools[0])[2];
+  const available = pool.filter(id => SCENES.some(scene => scene.id === id));
+  return (available.length ? available : SCENES.map(scene => scene.id))[Math.floor(Math.random() * (available.length || SCENES.length))];
 }
 
 function randomScene(current, filter) {
@@ -5995,7 +5876,12 @@ function refreshDay() {
 }
 
 function applyMotion() {
-  el.body.dataset.motion = state.motion === "calm" ? "calm" : "full";
+  const calm = state.motion === "calm";
+  el.body.dataset.motion = calm ? "calm" : "full";
+  if (calm && el.art) {
+    el.art.style.setProperty("--px", "0px");
+    el.art.style.setProperty("--py", "0px");
+  }
 }
 
 function mergeProgressFrom(fresh) {
@@ -6180,47 +6066,104 @@ function applyImport(cleanImport) {
 /* ---------- scenes ---------- */
 
 const WEATHER = {
-  rain:      { count: 30, duration: [1.4, 3.0], size: [40, 100] },
-  snow:      { count: 26, duration: [4, 8], size: [2, 5] },
-  fireflies: { count: 18, duration: [5, 10], size: [2, 4] },
-  dust:      { count: 18, duration: [6, 12], size: [2, 3] },
-  steam:     { count: 8,  duration: [6, 11], size: [30, 70] },
-  leaves:    { count: 14, duration: [7, 13], size: [7, 13] },
-  bubbles:   { count: 16, duration: [6, 12], size: [3, 8] },
-  embers:    { count: 14, duration: [3.5, 7], size: [1.5, 3.5] },
-  petals:    { count: 12, duration: [8, 14], size: [5, 9] },
-  mist:      { count: 6, duration: [16, 26], size: [140, 260] }
+  rain:      { count: 16, duration: [1.5, 2.9], size: [34, 86] },
+  snow:      { count: 16, duration: [4.5, 8.5], size: [2.2, 4.6] },
+  fireflies: { count: 10, duration: [4.5, 9], size: [2.6, 4.2] },
+  dust:      { count: 10, duration: [6, 11], size: [1.8, 3.2] },
+  steam:     { count: 6,  duration: [6, 10.5], size: [34, 62] },
+  leaves:    { count: 9,  duration: [7, 12], size: [7, 12] },
+  bubbles:   { count: 10, duration: [6, 11], size: [3, 7] },
+  embers:    { count: 9,  duration: [3.8, 6.8], size: [1.8, 3.4] },
+  petals:    { count: 8,  duration: [8, 13], size: [5, 9] },
+  mist:      { count: 4,  duration: [16, 25], size: [140, 240] }
 };
 
 function varName(name) { return name.replace(/[A-Z]/g, c => "-" + c.toLowerCase()); }
 
+// Every weather entry becomes a clipped host rectangle. Emitters like steam,
+// embers and bubbles are anchored at their base point and rise within the host.
+function weatherBox(kind, bounds) {
+  const b = bounds || {};
+  const num = (value, fallback) => {
+    const n = parseFloat(value);
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const clamp = n => Math.max(0, Math.min(100, n));
+  const x0 = clamp(num(b.x, 0));
+  const w0 = clamp(num(b.w, 100 - x0));
+  if (kind === "steam") {
+    const x = clamp(x0 - 3), w = Math.min(100 - x, w0 + 6);
+    const base = num(b.y, 76);
+    const y = clamp(base - 28);
+    return { x, w, y, h: Math.max(18, Math.min(38, 100 - y, base + 8 - y)) };
+  }
+  if (kind === "embers") {
+    const x = clamp(x0 - 2), w = Math.min(100 - x, w0 + 4);
+    const base = num(b.y, 92);
+    const y = clamp(base - 34);
+    return { x, w, y, h: Math.max(20, Math.min(40, 100 - y, base + 6 - y)) };
+  }
+  if (kind === "dust" || kind === "fireflies") {
+    const base = num(b.y, kind === "dust" ? 42 : 48);
+    const y = clamp(base - 8);
+    return { x: x0, w: w0, y, h: Math.max(18, Math.min(100 - y, num(b.h, 100 - y))) };
+  }
+  if (kind === "bubbles") {
+    const base = num(b.y, 96);
+    const y = clamp(base - 84);
+    return { x: x0, w: w0, y, h: Math.max(24, Math.min(100 - y, base + 12 - y)) };
+  }
+  if (kind === "mist") {
+    const base = num(b.y, 32);
+    const y = clamp(base - 10);
+    return { x: x0, w: w0, y, h: Math.max(24, Math.min(58, 100 - base)) };
+  }
+  const y = clamp(num(b.y, 0));
+  return { x: x0, w: w0, y, h: Math.max(12, Math.min(100 - y, num(b.h, 100 - y))) };
+}
+
 function makeWeather(kind, color, bounds) {
   const cfg = WEATHER[kind];
-  const frag = document.createDocumentFragment();
-  if (!cfg) return frag;
+  const host = document.createElement("span");
+  if (!cfg) return host;
+  host.className = "weather-host weather-" + kind;
+  const box = weatherBox(kind, bounds);
+  host.style.setProperty("--wx", box.x.toFixed(2) + "%");
+  host.style.setProperty("--wy", box.y.toFixed(2) + "%");
+  host.style.setProperty("--ww", box.w.toFixed(2) + "%");
+  host.style.setProperty("--wh", box.h.toFixed(2) + "%");
+  if (color) host.style.setProperty("--c1", color);
   const rand = (a, b) => a + Math.random() * (b - a);
-  const x = bounds && bounds.x != null ? parseFloat(bounds.x) || 0 : 0;
-  const w = bounds && bounds.w != null ? parseFloat(bounds.w) || 100 : 100;
+  const rise = kind === "steam" || kind === "bubbles" || kind === "embers";
+  const float = kind === "fireflies" || kind === "dust";
+  const spin = kind === "leaves" || kind === "petals";
   for (let i = 0; i < cfg.count; i++) {
     const p = document.createElement("span");
     p.className = "particle " + kind;
-    p.style.left = (x + rand(0, w)).toFixed(2) + "%";
-    p.style.setProperty("--dur", rand(cfg.duration[0], cfg.duration[1]).toFixed(2) + "s");
-    p.style.setProperty("--delay", "-" + rand(0, 12).toFixed(2) + "s");
-    p.style.setProperty("--h", rand(cfg.size[0], cfg.size[1]).toFixed(0) + "px");
-    p.style.setProperty("--w", rand(cfg.size[0], cfg.size[1]).toFixed(0) + "px");
-    p.style.setProperty("--s", rand(cfg.size[0], cfg.size[1]).toFixed(1) + "px");
-    p.style.setProperty("--drift", rand(-24, 24).toFixed(0) + "px");
-    p.style.setProperty("--rot", rand(180, 520).toFixed(0) + "deg");
-    if (bounds && bounds.y != null) p.style.setProperty("--top", bounds.y);
-    if (bounds && bounds.h != null) {
-      p.style.setProperty("--fall", bounds.h);
-      p.style.setProperty("--start", "0px");
+    p.style.left = rand(2, 98).toFixed(2) + "%";
+    const dur = rand(cfg.duration[0], cfg.duration[1]);
+    p.style.setProperty("--dur", dur.toFixed(2) + "s");
+    p.style.setProperty("--delay", "-" + rand(0, dur * 1.25).toFixed(2) + "s");
+    p.style.setProperty("--drift", rand(rise ? -18 : -28, rise ? 18 : 28).toFixed(0) + "px");
+    p.style.setProperty("--alpha", rand(kind === "steam" ? .42 : .62, kind === "steam" ? .68 : .95).toFixed(2));
+    if (float) p.style.top = rand(8, 90).toFixed(2) + "%";
+    if (kind === "mist") {
+      p.style.setProperty("--w", rand(cfg.size[0], cfg.size[1]).toFixed(0) + "px");
+      p.style.setProperty("--h", (rand(cfg.size[0], cfg.size[1]) * .62).toFixed(0) + "px");
+    } else if (kind === "rain") {
+      p.style.setProperty("--h", rand(cfg.size[0], cfg.size[1]).toFixed(0) + "px");
+    } else if (kind === "leaves" || kind === "petals") {
+      const s = rand(cfg.size[0], cfg.size[1]);
+      p.style.setProperty("--w", s.toFixed(1) + "px");
+      p.style.setProperty("--h", (s * .62).toFixed(1) + "px");
+      p.style.setProperty("--rot", rand(180, 520).toFixed(0) + "deg");
+    } else {
+      p.style.setProperty("--s", rand(cfg.size[0], cfg.size[1]).toFixed(1) + "px");
+      if (spin) p.style.setProperty("--rot", rand(180, 520).toFixed(0) + "deg");
     }
-    if (color) p.style.setProperty("--c1", color);
-    frag.appendChild(p);
+    host.appendChild(p);
   }
-  return frag;
+  return host;
 }
 
 function makePrim(spec, mini) {
@@ -6243,7 +6186,36 @@ function makePrim(spec, mini) {
   return node;
 }
 
+// Picker thumbnails are tiny: keep only the few shapes that read at 30px.
+function posterPick(list, max) {
+  const score = spec => {
+    const w = parseFloat(spec.w) || 12;
+    const h = parseFloat(spec.h);
+    const area = w * (Number.isFinite(h) ? h : w);
+    const focus = { dots: .4, orb: 3.2, bloom: 2.4, frame: 2.4, neon: 2.2, shape: 1.05, flat: 1, water: .9, aurora: 1.6, beam: .7, patch: .55 }[spec.type] || .7;
+    return area * focus;
+  };
+  return list
+    .map((spec, index) => ({ spec, index, weight: spec.type === "weather" ? -1 : score(spec) }))
+    .filter(item => item.weight >= 0)
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, max)
+    .sort((a, b) => a.index - b.index)
+    .map(item => item.spec);
+}
+
 function buildComposition(scene, host, mini) {
+  if (mini) {
+    [["far", 2], ["mid", 2], ["near", 1]].forEach(([name, max]) => {
+      const picks = posterPick(scene.layers[name] || [], max);
+      if (!picks.length) return;
+      const layer = document.createElement("div");
+      layer.className = "layer layer-" + name;
+      picks.forEach(spec => layer.appendChild(makePrim(spec, true)));
+      host.appendChild(layer);
+    });
+    return;
+  }
   ["far", "mid", "near", "weather"].forEach(name => {
     const layer = document.createElement("div");
     layer.className = "layer layer-" + name;
@@ -6406,8 +6378,10 @@ function highlightScene(id) {
 
 function filterScenes(mode, remember = true) {
   if (!SCENE_FILTERS.includes(mode)) mode = "all";
+  const fallback = mode === "favorites" && !(state.sceneFavorites || []).length;
+  if (fallback) mode = "all";
   state.sceneFilter = mode;
-  if (remember) persist();
+  if (remember || fallback) persist();
   if (el.sceneGroups) {
     [...el.sceneGroups.children].forEach(section => {
       section.hidden = mode !== "all" && section.dataset.group !== mode;
@@ -6418,6 +6392,24 @@ function filterScenes(mode, remember = true) {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
+}
+
+function sceneFocus(scene) {
+  if (scene.focus) return scene.focus;
+  const orbs = [];
+  ["far", "mid", "near"].forEach(name => {
+    (scene.layers[name] || []).forEach(spec => {
+      if (spec.type === "orb") orbs.push(spec);
+    });
+  });
+  if (orbs.length) {
+    orbs.sort((a, b) => (parseFloat(b.w) || 0) - (parseFloat(a.w) || 0));
+    const orb = orbs[0];
+    const x = parseFloat(orb.x) || 0;
+    const w = parseFloat(orb.w) || 12;
+    return { x: Math.max(6, Math.min(94, x + w / 2)), y: Math.max(6, Math.min(70, parseFloat(orb.y) || 16)) };
+  }
+  return { x: 32, y: 16 };
 }
 
 function applyScene(id, animate = true) {
@@ -6462,6 +6454,9 @@ function applyScene(id, animate = true) {
   existing.forEach(layer => layer.remove());
   const incoming = document.createElement("div");
   incoming.className = "scene-layer";
+  const focus = sceneFocus(scene);
+  incoming.style.setProperty("--lx", focus.x.toFixed(1) + "%");
+  incoming.style.setProperty("--ly", focus.y.toFixed(1) + "%");
   const drift = document.createElement("div");
   drift.className = "scene-drift";
   buildComposition(scene, drift, false);
@@ -9159,7 +9154,7 @@ function syncHelpTab(tab) {
   });
   Object.entries(el.helpPanels).forEach(([name, panel]) => { panel.hidden = name !== tab; });
   el.helpTitle.textContent = isNew ? "what's new" : "shortcuts";
-  el.helpSubtitle.textContent = isNew ? "v1.6.0 · steady & cozy" : "keyboard friends";
+  el.helpSubtitle.textContent = isNew ? "v1.6.1 · a wider window" : "keyboard friends";
   if (isNew && state.seenVersion !== CURRENT_VERSION) {
     state.seenVersion = CURRENT_VERSION;
     syncChangelogBadge();
@@ -9848,12 +9843,14 @@ document.addEventListener("fullscreenchange", () => {
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   let parallaxFrame = 0;
   document.addEventListener("pointermove", event => {
-    if (parallaxFrame) return;
+    if (parallaxFrame || (state.motion === "calm" && document.body.dataset.motion === "calm")) return;
     parallaxFrame = requestAnimationFrame(() => {
-      const x = (event.clientX / window.innerWidth - .5) * 14;
-      const y = (event.clientY / window.innerHeight - .5) * 10;
-      el.art.style.setProperty("--px", x.toFixed(2) + "px");
-      el.art.style.setProperty("--py", y.toFixed(2) + "px");
+      if (state.motion !== "calm") {
+        const x = (event.clientX / window.innerWidth - .5) * 14;
+        const y = (event.clientY / window.innerHeight - .5) * 10;
+        el.art.style.setProperty("--px", x.toFixed(2) + "px");
+        el.art.style.setProperty("--py", y.toFixed(2) + "px");
+      }
       parallaxFrame = 0;
     });
   });
